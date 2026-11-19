@@ -8,12 +8,18 @@
  */
 package swagger
 
-// Operation contains the common fields for all Operation API objects. Individual resources that use Operations should populate the `metadata` field with resource-specific information.
+// An asynchronous action on a resource, such as creating, updating, or deleting it, with its state and outcome.
 type Operation struct {
-	CompletedAt string       `json:"completed_at"`
-	Metadata    *interface{} `json:"metadata"`
-	OperationId string       `json:"operation_id"`
-	Result      *interface{} `json:"result,omitempty"`
-	StartedAt   string       `json:"started_at"`
-	State       string       `json:"state"`
+	// When the operation completed, in RFC 3339 format. Empty while the operation is in progress.
+	CompletedAt string `json:"completed_at"`
+	// Details of the operation that depend on the resource, such as the operation's name and the ID of the resource it acts on.
+	Metadata *interface{} `json:"metadata"`
+	// ID of the operation.
+	OperationId string `json:"operation_id"`
+	// Outcome of the operation: the resulting resource, if any, when it succeeds, or an error with a `code` and `message` when it fails. `null` while the operation is in progress.
+	Result *interface{} `json:"result,omitempty"`
+	// When the operation started, in RFC 3339 format.
+	StartedAt string `json:"started_at"`
+	// State of the operation: `IN_PROGRESS`, `SUCCEEDED`, or `FAILED`.
+	State string `json:"state"`
 }

@@ -15265,15 +15265,18 @@
       "description": "IdentityCredential is a sign-in method the user has set up, such as a password, an authenticator app, a security key or single sign-on.",
       "properties": {
         "created_at": {
+          "description": "When the sign-in method was set up, in RFC 3339 format.",
           "format": "date-time",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
         "type": {
+          "description": "Type of the sign-in method: `password`, `totp`, `webauthn`, `lookup_secret` (recovery codes), or `oidc`\n(single sign-on, Google, or GitHub).",
           "type": "string",
           "x-go-name": "Type"
         },
         "updated_at": {
+          "description": "When the sign-in method was last changed, in RFC 3339 format.",
           "format": "date-time",
           "type": "string",
           "x-go-name": "UpdatedAt"
@@ -18754,8 +18757,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/docs/v1alpha5"
     },
     "ListOperationsResponseV1Alpha5": {
+      "description": "The operations that match the filters.",
       "properties": {
         "items": {
+          "description": "Operations that match the filters.",
           "items": {
             "$ref": "#/definitions/Operation"
           },
@@ -19993,32 +19998,38 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "Operation": {
-      "description": "Operation contains the common fields for all Operation API objects.\nIndividual resources that use Operations should populate the `metadata` field\nwith resource-specific information.",
+      "description": "An asynchronous action on a resource, such as creating, updating, or deleting it, with its state and outcome.",
       "properties": {
         "completed_at": {
+          "description": "When the operation completed, in RFC 3339 format. Empty while the operation is in progress.",
           "example": "2021-12-03T19:59:34Z",
           "type": "string",
           "x-go-name": "CompletedAt"
         },
         "metadata": {
+          "description": "Details of the operation that depend on the resource, such as the operation's name and the ID of the\nresource it acts on.",
           "example": "{}",
           "x-go-name": "Metadata"
         },
         "operation_id": {
+          "description": "ID of the operation.",
           "example": "F6EF489C-086E-458D-B812-7962964A28C9",
           "type": "string",
           "x-go-name": "ID"
         },
         "result": {
+          "description": "Outcome of the operation: the resulting resource, if any, when it succeeds, or an error with a `code`\nand `message` when it fails. `null` while the operation is in progress.",
           "example": "{}",
           "x-go-name": "Result"
         },
         "started_at": {
+          "description": "When the operation started, in RFC 3339 format.",
           "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "StartedAt"
         },
         "state": {
+          "description": "State of the operation: `IN_PROGRESS`, `SUCCEEDED`, or `FAILED`.",
           "enum": [
             "IN_PROGRESS",
             "SUCCEEDED",
