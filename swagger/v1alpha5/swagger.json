@@ -1556,7 +1556,7 @@
             "x-go-name": "Surfaces"
           },
           {
-            "description": "Maximum number of entries to return, up to 100. Defaults to 20.",
+            "description": "Maximum number of entries to return, from 1 to 100. Defaults to 20.",
             "example": "20",
             "in": "query",
             "name": "limit",
