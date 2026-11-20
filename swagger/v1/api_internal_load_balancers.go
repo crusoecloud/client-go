@@ -27,7 +27,7 @@ type InternalLoadBalancersApiService service
 /*
 InternalLoadBalancersApiService Creates a load balancer in the project and returns the async operation.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param body
+  - @param body Settings for a new internal load balancer.
   - @param projectId ID of the project.
 
 @return AsyncOperationResponse
@@ -509,7 +509,7 @@ func (a *InternalLoadBalancersApiService) ListLoadBalancers(ctx context.Context,
 InternalLoadBalancersApiService Updates a load balancer in the project and returns the async operation.
 To disable health checking, pass \&quot;health_check\&quot;: {\&quot;port\&quot;: 0}.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param body
+  - @param body Changes to make to an internal load balancer; fields you leave out keep their current values.
   - @param projectId ID of the project that owns the load balancer.
   - @param loadBalancerId ID of the load balancer.
 

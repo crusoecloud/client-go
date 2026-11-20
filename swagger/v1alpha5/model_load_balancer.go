@@ -8,6 +8,7 @@
  */
 package swagger
 
+// An internal load balancer that spreads TCP or UDP traffic sent to its private IP address across backends.
 type LoadBalancer struct {
 	// Load balancing algorithm used to distribute traffic across destinations (for example, random).
 	Algorithm string `json:"algorithm"`

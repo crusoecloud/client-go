@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A partition of an InfiniBand network that isolates the VMs in it from other VMs on that network.
 type IbPartition struct {
 	// ID of the InfiniBand network the partition belongs to.
 	IbNetworkId string `json:"ib_network_id"`

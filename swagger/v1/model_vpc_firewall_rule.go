@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A firewall rule that allows matching traffic to or from resources in a VPC network.
 type VpcFirewallRule struct {
 	// Action applied to traffic that matches the rule: allow or deny.
 	Action string `json:"action"`

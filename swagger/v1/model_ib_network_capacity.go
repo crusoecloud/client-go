@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The capacity an InfiniBand network has available to the project for one instance type.
 type IbNetworkCapacity struct {
 	// Number of slices of the given slice type.
 	Quantity int32 `json:"quantity"`

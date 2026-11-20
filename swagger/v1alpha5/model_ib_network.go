@@ -8,6 +8,7 @@
  */
 package swagger
 
+// An InfiniBand network: the machines on one physical InfiniBand fabric in a location.
 type IbNetwork struct {
 	// Available capacity in the network, broken down by VM slice type.
 	Capacities []IbNetworkCapacity `json:"capacities"`

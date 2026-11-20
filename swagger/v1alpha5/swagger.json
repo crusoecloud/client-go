@@ -8704,6 +8704,7 @@
         "operationId": "createLoadBalancer",
         "parameters": [
           {
+            "description": "Settings for a new internal load balancer.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -8953,6 +8954,7 @@
             "x-go-name": "LoadBalancerID"
           },
           {
+            "description": "Changes to make to an internal load balancer; fields you leave out keep their current values.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -14954,6 +14956,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "HealthCheckOptions": {
+      "description": "Health check settings for an internal load balancer's backends. Send each number as a string.",
       "properties": {
         "failure_count": {
           "description": "Number of allowed failures before considering a backend unhealthy.",
@@ -15080,6 +15083,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "IBNetwork": {
+      "description": "An InfiniBand network: the machines on one physical InfiniBand fabric in a location.",
       "properties": {
         "capacities": {
           "description": "Available capacity in the network, broken down by VM slice type.",
@@ -15118,6 +15122,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "IBNetworkCapacity": {
+      "description": "The capacity an InfiniBand network has available to the project for one instance type.",
       "properties": {
         "quantity": {
           "description": "Number of slices of the given slice type.",
@@ -15141,6 +15146,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "IBPartition": {
+      "description": "A partition of an InfiniBand network that isolates the VMs in it from other VMs on that network.",
       "properties": {
         "ib_network_id": {
           "description": "ID of the InfiniBand network the partition belongs to.",
@@ -15193,6 +15199,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "IPAddresses": {
+      "description": "The private and public IPv4 addresses assigned to a VM's network interface or an internal load balancer.",
       "properties": {
         "private_ipv4": {
           "$ref": "#/definitions/PrivateIPv4Address"
@@ -18442,8 +18449,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListExternalLoadBalancersResponse": {
+      "description": "The external load balancers in a project that match the filters.",
       "properties": {
         "items": {
+          "description": "External load balancers in the project that match the filters.",
           "items": {
             "$ref": "#/definitions/ExternalLoadBalancer"
           },
@@ -18476,6 +18485,7 @@
       "description": "ListIBNetworksResponseV1Alpha5 is the response type for GET requests to the IB Networks endpoint.",
       "properties": {
         "items": {
+          "description": "InfiniBand networks available to you.",
           "items": {
             "$ref": "#/definitions/IBNetwork"
           },
@@ -18493,6 +18503,7 @@
       "description": "ListIBPartitionsResponseV1Alpha5 is the response type for GET requests to the IB Partitions endpoint.",
       "properties": {
         "items": {
+          "description": "InfiniBand partitions in the project.",
           "items": {
             "$ref": "#/definitions/IBPartition"
           },
@@ -18743,8 +18754,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListLoadBalancersResponseV1Alpha5": {
+      "description": "The internal load balancers in a project.",
       "properties": {
         "items": {
+          "description": "Internal load balancers in the project.",
           "items": {
             "$ref": "#/definitions/LoadBalancer"
           },
@@ -19190,6 +19203,7 @@
       "description": "ListVPCFirewallRulesResponseV1Alpha5 is the response type for GET requests to the VPC Firewall Rules endpoint.",
       "properties": {
         "items": {
+          "description": "VPC firewall rules in the project.",
           "items": {
             "$ref": "#/definitions/VPCFirewallRule"
           },
@@ -19207,6 +19221,7 @@
       "description": "ListVPCNetworksResponseV1Alpha5 is the response type for GET requests to the VPC Networks endpoint.",
       "properties": {
         "items": {
+          "description": "VPC networks in the project.",
           "items": {
             "$ref": "#/definitions/VPCNetwork"
           },
@@ -19224,6 +19239,7 @@
       "description": "ListVPCSubnetsResponseV1Alpha5 is the response type for GET requests to the VPC Subnets endpoint.",
       "properties": {
         "items": {
+          "description": "VPC subnets in the project.",
           "items": {
             "$ref": "#/definitions/VPCSubnet"
           },
@@ -19347,6 +19363,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/docs/v1alpha5"
     },
     "LoadBalancer": {
+      "description": "An internal load balancer that spreads TCP or UDP traffic sent to its private IP address across backends.",
       "properties": {
         "algorithm": {
           "description": "Load balancing algorithm used to distribute traffic across destinations (for example, random).",
@@ -19429,6 +19446,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "LoadBalancerNetworkInterface": {
+      "description": "The VPC network and subnet an internal load balancer is attached to.",
       "properties": {
         "network": {
           "description": "ID of the VPC network for the interface.",
@@ -19447,6 +19465,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "LoadBalancersPatchRequestV1Alpha5": {
+      "description": "Changes to make to an internal load balancer; fields you leave out keep their current values.",
       "properties": {
         "destinations": {
           "description": "Backend targets the load balancer forwards traffic to, given as CIDR blocks or resource IDs.",
@@ -19470,6 +19489,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "LoadBalancersPostRequest": {
+      "description": "Settings for a new internal load balancer.",
       "properties": {
         "algorithm": {
           "description": "Load balancing algorithm used to distribute traffic across destinations (for example, random).",
@@ -19820,6 +19840,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "NATGateway": {
+      "description": "A NAT gateway that routes outbound internet traffic from the subnet's VMs that have no public IP address.",
       "properties": {
         "id": {
           "description": "ID of the NAT gateway.",
@@ -19914,6 +19935,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "NetworkTarget": {
+      "description": "A backend of an internal load balancer: a CIDR block or the ID of a VM.",
       "properties": {
         "cidr": {
           "description": "CIDR block, or an IP address that is converted to a CIDR. Mutually exclusive with resource_id.",
@@ -20255,6 +20277,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "PrivateIPv4Address": {
+      "description": "A private IPv4 address in a VPC subnet.",
       "properties": {
         "address": {
           "description": "Private IPv4 address.",
@@ -20467,6 +20490,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "PublicIPv4Address": {
+      "description": "A public IPv4 address and how it's allocated.",
       "properties": {
         "address": {
           "description": "Public IPv4 address.",
@@ -22653,6 +22677,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "VPCFirewallRule": {
+      "description": "A firewall rule that allows matching traffic to or from resources in a VPC network.",
       "properties": {
         "action": {
           "description": "Action applied to traffic that matches the rule: allow or deny.",
@@ -22912,6 +22937,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "VPCNetwork": {
+      "description": "A VPC network, an IPv4 address range that you divide into VPC subnets.",
       "properties": {
         "cidr": {
           "description": "Address range of the VPC network, in CIDR notation.",
@@ -23010,6 +23036,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "VPCSubnet": {
+      "description": "A VPC subnet, which covers part of a VPC network's address range in one location.",
       "properties": {
         "cidr": {
           "description": "Address range of the VPC subnet, in CIDR notation.",
@@ -23696,19 +23723,19 @@
       }
     },
     "getExternalLoadBalancerResponse": {
-      "description": "",
+      "description": "The external load balancer.",
       "schema": {
         "$ref": "#/definitions/ExternalLoadBalancer"
       }
     },
     "getIbNetworkResponse": {
-      "description": "",
+      "description": "The InfiniBand network, with the capacity it has for the project.",
       "schema": {
         "$ref": "#/definitions/IBNetwork"
       }
     },
     "getIbPartitionResponse": {
-      "description": "",
+      "description": "The InfiniBand partition.",
       "schema": {
         "$ref": "#/definitions/IBPartition"
       }
@@ -23774,7 +23801,7 @@
       }
     },
     "getLoadBalancerResponse": {
-      "description": "",
+      "description": "The internal load balancer.",
       "schema": {
         "$ref": "#/definitions/LoadBalancer"
       }
@@ -23852,25 +23879,25 @@
       }
     },
     "getVPCNetworkResponse": {
-      "description": "",
+      "description": "The VPC network.",
       "schema": {
         "$ref": "#/definitions/VPCNetwork"
       }
     },
     "getVpcFirewallRuleResponse": {
-      "description": "",
+      "description": "The VPC firewall rule.",
       "schema": {
         "$ref": "#/definitions/VPCFirewallRule"
       }
     },
     "getVpcSubnetResponse": {
-      "description": "",
+      "description": "The VPC subnet.",
       "schema": {
         "$ref": "#/definitions/VPCSubnet"
       }
     },
     "ibPartitionsPostResponse": {
-      "description": "",
+      "description": "The new InfiniBand partition.",
       "schema": {
         "$ref": "#/definitions/IBPartition"
       }
@@ -23930,19 +23957,19 @@
       }
     },
     "listExternalLoadBalancersResponse": {
-      "description": "",
+      "description": "The external load balancers in the project that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListExternalLoadBalancersResponse"
       }
     },
     "listIBPartitionsResponse": {
-      "description": "",
+      "description": "The InfiniBand partitions in the project.",
       "schema": {
         "$ref": "#/definitions/ListIBPartitionsResponseV1Alpha5"
       }
     },
     "listIbNetworksResponse": {
-      "description": "",
+      "description": "The InfiniBand networks available to you, with the capacity each has for the project.",
       "schema": {
         "$ref": "#/definitions/ListIBNetworksResponseV1Alpha5"
       }
@@ -24002,13 +24029,13 @@
       }
     },
     "listLoadBalancersResponse": {
-      "description": "",
+      "description": "The internal load balancers in the project.",
       "schema": {
         "$ref": "#/definitions/ListLoadBalancersResponseV1Alpha5"
       }
     },
     "listNvlinkDomainsResponse": {
-      "description": "",
+      "description": "The NVLink domains that have nodes available to the project.",
       "schema": {
         "$ref": "#/definitions/NvlinkDomainsSummaryListResponse"
       }
@@ -24098,19 +24125,19 @@
       }
     },
     "listVPCNetworksResponse": {
-      "description": "",
+      "description": "The VPC networks in the project.",
       "schema": {
         "$ref": "#/definitions/ListVPCNetworksResponseV1Alpha5"
       }
     },
     "listVpcFirewallRulesResponse": {
-      "description": "",
+      "description": "The VPC firewall rules in the project.",
       "schema": {
         "$ref": "#/definitions/ListVPCFirewallRulesResponseV1Alpha5"
       }
     },
     "listVpcSubnetsResponse": {
-      "description": "",
+      "description": "The VPC subnets in the project.",
       "schema": {
         "$ref": "#/definitions/ListVPCSubnetsResponseV1Alpha5"
       }
@@ -24327,13 +24354,13 @@
       }
     },
     "vpcNetworkPostResponse": {
-      "description": "",
+      "description": "The new VPC network.",
       "schema": {
         "$ref": "#/definitions/VPCNetworkPostResponse"
       }
     },
     "vpcSubnetPostResponse": {
-      "description": "",
+      "description": "The new VPC subnet.",
       "schema": {
         "$ref": "#/definitions/VPCSubnetPostResponse"
       }

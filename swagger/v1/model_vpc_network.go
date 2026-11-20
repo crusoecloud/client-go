@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A VPC network, an IPv4 address range that you divide into VPC subnets.
 type VpcNetwork struct {
 	// Address range of the VPC network, in CIDR notation.
 	Cidr string `json:"cidr"`

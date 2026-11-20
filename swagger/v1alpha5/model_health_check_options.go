@@ -8,6 +8,7 @@
  */
 package swagger
 
+// Health check settings for an internal load balancer's backends. Send each number as a string.
 type HealthCheckOptions struct {
 	// Number of allowed failures before considering a backend unhealthy.
 	FailureCount string `json:"failure_count,omitempty"`

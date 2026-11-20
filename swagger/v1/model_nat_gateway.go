@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A NAT gateway that routes outbound internet traffic from the subnet's VMs that have no public IP address.
 type NatGateway struct {
 	// ID of the NAT gateway.
 	Id string `json:"id"`
