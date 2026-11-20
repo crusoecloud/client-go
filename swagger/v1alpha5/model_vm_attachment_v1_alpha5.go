@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A VM a disk is attached to, and how it's attached.
 type VmAttachmentV1Alpha5 struct {
 	AttachmentType string `json:"attachment_type"`
 	Mode           string `json:"mode,omitempty"`

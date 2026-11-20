@@ -28,7 +28,7 @@ type SnapshotsApiService service
 SnapshotsApiService Creates a disk snapshot in the project and returns the async operation.
 A successful response from this resource will contain the async operation.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param body
+  - @param body The disk snapshot to create, from a disk in the same project.
   - @param projectId ID of the project.
 
 @return AsyncOperationResponse
@@ -523,7 +523,7 @@ func (a *SnapshotsApiService) ListDiskSnapshots(ctx context.Context, projectId s
 SnapshotsApiService Renames a disk snapshot in the project and returns the updated snapshot.
 A successful response from this resource will contain the updated snapshot.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param body
+  - @param body The new name for a disk snapshot.
   - @param projectId ID of the project that owns the disk snapshot.
   - @param snapshotId ID of the disk snapshot.
 

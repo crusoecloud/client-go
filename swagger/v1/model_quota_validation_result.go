@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A project's S3 bucket quota: how many buckets the project can have, how many it has, and whether it's at the limit.
 type QuotaValidationResult struct {
 	// Amount of quota consumed by current usage.
 	ActualUsed int64 `json:"ActualUsed,omitempty"`

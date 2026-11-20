@@ -11121,6 +11121,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "The disk to create. Set either `snapshot_id`, or `size` and `location`. A `persistent-ssd` disk is 1 GiB to 10 TiB.\nA `shared-volume` disk is at least 1 TiB and doesn't accept `block_size` or `snapshot_id`.\nWhen you set `snapshot_id`, the API ignores `size`, `location`, and `block_size`.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -11363,6 +11364,7 @@
             "x-go-name": "DiskID"
           },
           {
+            "description": "The new size of a disk. A `persistent-ssd` disk can't shrink, and can grow up to 10 TiB.\nA `shared-volume` disk can grow or shrink, down to 1 TiB.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -11477,8 +11479,7 @@
         ],
         "responses": {
           "200": {
-            "$ref": "#/responses/getS3BucketResponse",
-            "description": "// Returns the created bucket"
+            "$ref": "#/responses/getS3BucketResponse"
           },
           "400": {
             "$ref": "#/responses/badReqError"
@@ -11689,8 +11690,7 @@
         ],
         "responses": {
           "200": {
-            "$ref": "#/responses/getS3BucketResponse",
-            "description": "// Returns the updated bucket"
+            "$ref": "#/responses/getS3BucketResponse"
           },
           "400": {
             "$ref": "#/responses/badReqError"
@@ -11747,8 +11747,7 @@
         ],
         "responses": {
           "200": {
-            "$ref": "#/responses/getS3BucketResponse",
-            "description": "// Returns the updated bucket"
+            "$ref": "#/responses/getS3BucketResponse"
           },
           "400": {
             "$ref": "#/responses/badReqError"
@@ -11797,8 +11796,7 @@
         ],
         "responses": {
           "200": {
-            "$ref": "#/responses/getS3BucketResponse",
-            "description": "// Returns the updated bucket"
+            "$ref": "#/responses/getS3BucketResponse"
           },
           "400": {
             "$ref": "#/responses/badReqError"
@@ -11873,6 +11871,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "The disk snapshot to create, from a disk in the same project.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -12115,6 +12114,7 @@
             "x-go-name": "SnapshotID"
           },
           {
+            "description": "The new name for a disk snapshot.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -13852,6 +13852,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "DiskAttachment": {
+      "description": "A disk to attach to a VM, and how to attach it.",
       "properties": {
         "attachment_type": {
           "description": "Role the disk plays for the VM: os or data.",
@@ -13988,10 +13989,12 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "DiskModeType": {
+      "description": "Access mode a disk is attached with: `read-write` or `read-only`.",
       "type": "string",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "DiskSnapshot": {
+      "description": "A snapshot of a disk, which you can create new disks from.",
       "properties": {
         "block_size": {
           "description": "Block size of the disk snapshot, in bytes: 512 or 4096.",
@@ -14049,6 +14052,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "DiskSnapshotPatchRequest": {
+      "description": "The new name for a disk snapshot.",
       "properties": {
         "name": {
           "description": "New name for the disk snapshot.",
@@ -14064,6 +14068,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "DiskSnapshotPostRequestV1": {
+      "description": "The disk snapshot to create, from a disk in the same project.",
       "properties": {
         "disk_id": {
           "description": "ID of the disk to snapshot.",
@@ -14113,6 +14118,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "DiskV1": {
+      "description": "A disk in a project.",
       "properties": {
         "attached_to": {
           "description": "VMs the disk is currently attached to.",
@@ -14212,6 +14218,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "DisksPatchRequest": {
+      "description": "The new size of a disk. A `persistent-ssd` disk can't shrink, and can grow up to 10 TiB.\nA `shared-volume` disk can grow or shrink, down to 1 TiB.",
       "properties": {
         "size": {
           "description": "New storage capacity for the disk, given as a size and unit in the format [Size][Unit], for example 100GiB or 1TiB.",
@@ -14227,6 +14234,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "DisksPostRequestV1": {
+      "description": "The disk to create. Set either `snapshot_id`, or `size` and `location`. A `persistent-ssd` disk is 1 GiB to 10 TiB.\nA `shared-volume` disk is at least 1 TiB and doesn't accept `block_size` or `snapshot_id`.\nWhen you set `snapshot_id`, the API ignores `size`, `location`, and `block_size`.",
       "properties": {
         "block_size": {
           "description": "Block size for the new disk, in bytes: 512 or 4096.",
@@ -18348,8 +18356,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/docs/v1"
     },
     "ListDiskSnapshotsResponseV1": {
+      "description": "The disk snapshots in a project.",
       "properties": {
         "items": {
+          "description": "Disk snapshots in the project.",
           "items": {
             "$ref": "#/definitions/DiskSnapshot"
           },
@@ -18367,6 +18377,7 @@
       "description": "ListDisksResponseV1 is the response type for GET requests to the disks endpoint.",
       "properties": {
         "items": {
+          "description": "Disks in the project that match the filters.",
           "items": {
             "$ref": "#/definitions/DiskV1"
           },
@@ -18924,6 +18935,7 @@
       "description": "ListS3KeysResponse is the response type for GET requests to the S3 access keys endpoint.",
       "properties": {
         "items": {
+          "description": "Your S3 access keys in the organization.",
           "items": {
             "$ref": "#/definitions/S3Key"
           },
@@ -20440,6 +20452,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "QuotaValidationResult": {
+      "description": "A project's S3 bucket quota: how many buckets the project can have, how many it has, and whether it's at the limit.",
       "properties": {
         "ActualUsed": {
           "description": "Amount of quota consumed by current usage.",
@@ -22570,6 +22583,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "VMAttachmentV1": {
+      "description": "A VM a disk is attached to, and how it's attached.",
       "properties": {
         "attachment_type": {
           "$ref": "#/definitions/VMAttachmentType"
@@ -23450,7 +23464,7 @@
       }
     },
     "createS3KeyResponse": {
-      "description": "",
+      "description": "The S3 access key you created. It includes the secret key, which the API doesn't return again.",
       "schema": {
         "$ref": "#/definitions/CreateS3KeyResponse"
       }
@@ -23628,7 +23642,7 @@
       }
     },
     "getDiskResponse": {
-      "description": "",
+      "description": "The disk.",
       "schema": {
         "$ref": "#/definitions/DiskV1"
       }
@@ -23736,19 +23750,19 @@
       }
     },
     "getS3BucketResponse": {
-      "description": "",
+      "description": "The S3 bucket.",
       "schema": {
         "$ref": "#/definitions/S3Bucket"
       }
     },
     "getS3BucketsCountResponse": {
-      "description": "",
+      "description": "The number of S3 buckets in the project.",
       "schema": {
         "$ref": "#/definitions/GetS3BucketsCountResponse"
       }
     },
     "getS3BucketsQuotaResponse": {
-      "description": "",
+      "description": "The project's S3 bucket quota and how much of it is used.",
       "schema": {
         "$ref": "#/definitions/QuotaValidationResult"
       }
@@ -23778,7 +23792,7 @@
       }
     },
     "getSnapshotResponse": {
-      "description": "",
+      "description": "The disk snapshot.",
       "schema": {
         "$ref": "#/definitions/DiskSnapshot"
       }
@@ -23856,13 +23870,13 @@
       }
     },
     "listDiskSnapshotsResponse": {
-      "description": "",
+      "description": "The disk snapshots in the project.",
       "schema": {
         "$ref": "#/definitions/ListDiskSnapshotsResponseV1"
       }
     },
     "listDisksResponse": {
-      "description": "",
+      "description": "The disks in the project that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListDisksResponseV1"
       }
@@ -23988,19 +24002,19 @@
       }
     },
     "listS3BucketsResponse": {
-      "description": "",
+      "description": "A page of the S3 buckets in the project.",
       "schema": {
         "$ref": "#/definitions/ListS3BucketsResponse"
       }
     },
     "listS3KeysResponse": {
-      "description": "",
+      "description": "Your S3 access keys in the organization.",
       "schema": {
         "$ref": "#/definitions/ListS3KeysResponse"
       }
     },
     "listS3SupportedLocationsResponse": {
-      "description": "",
+      "description": "The locations where object storage is available to you.",
       "schema": {
         "$ref": "#/definitions/ListS3SupportedLocationsResponse"
       }
@@ -24082,7 +24096,7 @@
       }
     },
     "okEmpty": {
-      "description": ""
+      "description": "The request succeeded. The response has no body."
     },
     "organizationsGetResponse": {
       "description": "The organizations you belong to.",

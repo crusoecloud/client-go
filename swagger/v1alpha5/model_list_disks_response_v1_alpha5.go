@@ -10,5 +10,6 @@ package swagger
 
 // ListDisksResponseV1Alpha5 is the response type for GET requests to the disks endpoint.
 type ListDisksResponseV1Alpha5 struct {
+	// Disks in the project that match the filters.
 	Items []DiskV1Alpha5 `json:"items"`
 }

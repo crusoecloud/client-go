@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A disk in a project.
 type DiskV1Alpha5 struct {
 	// VMs the disk is currently attached to.
 	AttachedTo []VmAttachmentV1Alpha5 `json:"attached_to"`

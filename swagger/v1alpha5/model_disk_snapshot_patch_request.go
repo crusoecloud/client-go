@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The new name for a disk snapshot.
 type DiskSnapshotPatchRequest struct {
 	// New name for the disk snapshot.
 	Name string `json:"name"`
