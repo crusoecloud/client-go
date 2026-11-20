@@ -10,5 +10,6 @@ package swagger
 
 // ListInstanceGroupsResponse is the resource response type for GET requests to the InstanceGroup endpoint.
 type ListInstanceGroupsResponse struct {
+	// Instance groups in the project.
 	Items []InstanceGroup `json:"items"`
 }

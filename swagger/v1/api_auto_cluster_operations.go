@@ -159,13 +159,13 @@ AutoClusterOperationsApiService Retrieve information about AutoCluster operation
  * @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  * @param projectId Project ID
  * @param optional nil or *AutoClusterOperationsApiListAutoClusterOperationsOpts - Optional Parameters:
-     * @param "ClusterId" (optional.String) -
+     * @param "ClusterId" (optional.String) -  Filters results to operations on the node pools of the Kubernetes cluster with this ID.
      * @param "OperationId" (optional.String) -  Filters results to the operation with this ID.
      * @param "State" (optional.String) -  Filters results to operations in this state.
-     * @param "OperationType" (optional.String) -
-     * @param "RemediationState" (optional.String) -
-     * @param "LowerBound" (optional.String) -
-     * @param "UpperBound" (optional.String) -
+     * @param "OperationType" (optional.String) -  Filters results to operations of this type: &#x60;REPLACE_NODE&#x60;, &#x60;RESET_VM&#x60;, &#x60;RESET_GPU&#x60;, or &#x60;DETECT_ONLY&#x60;.
+     * @param "RemediationState" (optional.String) -  Filters results to operations at this remediation stage: &#x60;PREPARED&#x60; (preparation, such as draining the node, is done), &#x60;VM_REMEDIATED&#x60; (the VM is remediated and healthy), &#x60;PENDING&#x60; (paused, and &#x60;state&#x60; is &#x60;PENDING&#x60;), or &#x60;COMPLETED&#x60; (skipped, and &#x60;state&#x60; is &#x60;SKIPPED&#x60;).
+     * @param "LowerBound" (optional.String) -  Filters results to operations that completed after this time, in RFC 3339 format. Operations still in progress always match.
+     * @param "UpperBound" (optional.String) -  Filters results to operations that started before this time, in RFC 3339 format.
 @return ListOperationsResponseV1
 */
 

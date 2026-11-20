@@ -8,6 +8,8 @@
  */
 package swagger
 
+// The Kubernetes clusters in a project that match the filters.
 type ListKubernetesClustersResponse struct {
+	// Kubernetes clusters that match the filters.
 	Items []KubernetesCluster `json:"items"`
 }

@@ -167,7 +167,7 @@ func (a *KubernetesNodePoolsApiService) CancelNodePoolRotate(ctx context.Context
 /*
 KubernetesNodePoolsApiService Creates a Kubernetes node pool in the project and returns the async operation.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param body
+  - @param body A node pool to create in a Kubernetes cluster.
   - @param projectId ID of the project to create the node pool in.
 
 @return AsyncOperationResponse
@@ -1228,7 +1228,7 @@ func (a *KubernetesNodePoolsApiService) ListNodePools(ctx context.Context, proje
 KubernetesNodePoolsApiService Starts a rotation of a Kubernetes node pool in the project and returns the async operation.
 A successful response returns an async operation you can poll.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param body
+  - @param body Defines how many nodes a node pool rotation replaces at a time and starts the rotation.
   - @param projectId ID of the project that owns the node pool.
   - @param nodePoolId ID of the node pool.
 
@@ -1369,7 +1369,7 @@ func (a *KubernetesNodePoolsApiService) RotateNodePool(ctx context.Context, body
 /*
 KubernetesNodePoolsApiService Updates a Kubernetes node pool in the project and returns the async operation.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param body
+  - @param body Changes to make to a node pool. Fields you leave out keep their current values.
   - @param projectId ID of the project that owns the node pool.
   - @param nodePoolId ID of the node pool.
 

@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A Kubernetes cluster version. In locations where the control plane runs on VMs, pass its `cluster_version_name` as the `version` of a new cluster.
 type KubernetesClustersVersionInfo struct {
 	// Version name of the Crusoe Kubernetes cluster image.
 	ClusterVersionName string `json:"cluster_version_name"`

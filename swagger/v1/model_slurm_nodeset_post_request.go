@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A nodeset to create in a Slurm cluster.
 type SlurmNodesetPostRequest struct {
 	// Count of nodes in the nodeset.
 	Count int64 `json:"count"`

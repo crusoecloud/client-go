@@ -30,7 +30,7 @@ type SlurmNodesetsApiService service
 SlurmNodesetsApiService Create a new slurm nodeset owned by the logged in user.
 A successful response from this resource will contain the async operation.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param body
+  - @param body A nodeset to create in a Slurm cluster.
   - @param projectId ID of the project that owns the Slurm cluster.
   - @param slurmClusterId ID of the Slurm cluster that owns the nodeset.
 
@@ -163,7 +163,7 @@ SlurmNodesetsApiService Delete a nodeset that the logged in user owns.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param projectId ID of the project that owns the Slurm cluster.
   - @param slurmClusterId ID of the Slurm cluster that owns the nodeset.
-  - @param nodesetId
+  - @param nodesetId ID of the nodeset to delete.
 
 @return AsyncOperationResponse
 */
@@ -283,7 +283,7 @@ SlurmNodesetsApiService Retrieve information about a particular slurm nodeset be
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param projectId ID of the project that owns the Slurm cluster.
   - @param slurmClusterId ID of the Slurm cluster that owns the nodeset.
-  - @param nodesetId
+  - @param nodesetId ID of the nodeset.
 
 @return SlurmNodeset
 */
@@ -394,7 +394,7 @@ SlurmNodesetsApiService Retrieve information about slurm nodesets belonging to a
  * @param projectId ID of the project that owns the Slurm cluster.
  * @param slurmClusterId ID of the Slurm cluster that owns the nodesets.
  * @param optional nil or *SlurmNodesetsApiListSlurmNodesetsOpts - Optional Parameters:
-     * @param "Name" (optional.String) -
+     * @param "Name" (optional.String) -  Filters results to the nodeset with this name. The match ignores case.
 @return ListSlurmNodesetsResponse
 */
 
@@ -508,10 +508,10 @@ func (a *SlurmNodesetsApiService) ListSlurmNodesets(ctx context.Context, project
 /*
 SlurmNodesetsApiService Update a nodeset that the logged in user owns.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param body
+  - @param body The new node count for a nodeset.
   - @param projectId ID of the project that owns the Slurm cluster.
   - @param slurmClusterId ID of the Slurm cluster that owns the nodeset.
-  - @param nodesetId
+  - @param nodesetId ID of the nodeset to update.
 
 @return AsyncOperationResponse
 */

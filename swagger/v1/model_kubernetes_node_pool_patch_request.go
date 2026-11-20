@@ -8,6 +8,7 @@
  */
 package swagger
 
+// Changes to make to a node pool. Fields you leave out keep their current values.
 type KubernetesNodePoolPatchRequest struct {
 	// Action to perform on the node pool: RESERVE, UNRESERVE, or UPDATE. RESERVE and UNRESERVE operations are done synchronously, and so will have succeeded with a 200 response. Defaults to UPDATE if no action is specified.
 	Action            string                               `json:"action"`

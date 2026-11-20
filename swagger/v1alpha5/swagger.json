@@ -5933,6 +5933,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "Filters results to operations on the node pools of the Kubernetes cluster with this ID.",
             "example": "e384a1de-81f8-4cb2-b312-a7d88a9bf9cb",
             "in": "query",
             "name": "cluster_id",
@@ -5956,6 +5957,7 @@
             "x-go-name": "State"
           },
           {
+            "description": "Filters results to operations of this type: `REPLACE_NODE`, `RESET_VM`, `RESET_GPU`, or `DETECT_ONLY`.",
             "example": "RESET_VM",
             "in": "query",
             "name": "operation_type",
@@ -5963,6 +5965,7 @@
             "x-go-name": "OperationType"
           },
           {
+            "description": "Filters results to operations at this remediation stage: `PREPARED` (preparation, such as draining the node, is done), `VM_REMEDIATED` (the VM is remediated and healthy), `PENDING` (paused, and `state` is `PENDING`), or `COMPLETED` (skipped, and `state` is `SKIPPED`).",
             "example": "PREPARED",
             "in": "query",
             "name": "remediation_state",
@@ -5970,6 +5973,7 @@
             "x-go-name": "RemediationState"
           },
           {
+            "description": "Filters results to operations that completed after this time, in RFC 3339 format. Operations still in progress always match.",
             "example": "2025-10-01T00:00:00Z",
             "in": "query",
             "name": "lower_bound",
@@ -5977,6 +5981,7 @@
             "x-go-name": "LowerBound"
           },
           {
+            "description": "Filters results to operations that started before this time, in RFC 3339 format.",
             "example": "2025-10-31T23:59:59Z",
             "in": "query",
             "name": "upper_bound",
@@ -6845,6 +6850,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "ID of the Kubernetes cluster the VM belongs to. The cluster must have AutoClusters enabled and can't have a `control_plane_generation` of `2`.",
             "example": "e384a1de-81f8-4cb2-b312-a7d88a9bf9cb",
             "in": "path",
             "name": "cluster_id",
@@ -6853,6 +6859,7 @@
             "x-go-name": "ClusterID"
           },
           {
+            "description": "ID of the VM to remediate. It must be a node in the cluster.",
             "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "vm_id",
@@ -7091,6 +7098,7 @@
         "operationId": "createNodePool",
         "parameters": [
           {
+            "description": "A node pool to create in a Kubernetes cluster.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -7318,6 +7326,7 @@
             "x-go-name": "NodePoolID"
           },
           {
+            "description": "Changes to make to a node pool. Fields you leave out keep their current values.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -7628,6 +7637,7 @@
             "x-go-name": "NodePoolID"
           },
           {
+            "description": "Defines how many nodes a node pool rotation replaces at a time and starts the rotation.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -10372,6 +10382,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "Filters results to Slurm clusters with these names. Names must match exactly.",
             "example": "my-slurm-cluster",
             "in": "query",
             "items": {
@@ -10382,6 +10393,7 @@
             "x-go-name": "Names"
           },
           {
+            "description": "Filters results to Slurm clusters in this location.",
             "example": "us-east-1",
             "in": "query",
             "name": "location",
@@ -10397,6 +10409,7 @@
             "x-go-name": "State"
           },
           {
+            "description": "Filters results to the Slurm clusters with these IDs.",
             "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "query",
             "items": {
@@ -10682,6 +10695,7 @@
             "x-go-name": "SlurmClusterID"
           },
           {
+            "description": "Filters results to the nodeset with this name. The match ignores case.",
             "example": "my-slurm-node-pool",
             "in": "query",
             "name": "name",
@@ -10710,6 +10724,7 @@
         "operationId": "createSlurmNodeset",
         "parameters": [
           {
+            "description": "A nodeset to create in a Slurm cluster.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -10909,6 +10924,7 @@
             "x-go-name": "SlurmClusterID"
           },
           {
+            "description": "ID of the nodeset to delete.",
             "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "nodeset_id",
@@ -10958,6 +10974,7 @@
             "x-go-name": "SlurmClusterID"
           },
           {
+            "description": "ID of the nodeset.",
             "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "nodeset_id",
@@ -11004,6 +11021,7 @@
             "x-go-name": "SlurmClusterID"
           },
           {
+            "description": "ID of the nodeset to update.",
             "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "nodeset_id",
@@ -11012,6 +11030,7 @@
             "x-go-name": "NodesetID"
           },
           {
+            "description": "The new node count for a nodeset.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -15399,6 +15418,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "InstanceDetails": {
+      "description": "A VM in a node pool and whether it uses the node pool's current configuration.",
       "properties": {
         "id": {
           "description": "ID of the instance.",
@@ -16436,6 +16456,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesCancelNodePoolRotateResponse": {
+      "description": "The result of canceling a node pool rotation.",
       "properties": {
         "no_rotate_in_progress": {
           "description": "Whether there was no rotation in progress to cancel.",
@@ -17027,6 +17048,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesClustersVersionInfo": {
+      "description": "A Kubernetes cluster version. In locations where the control plane runs on VMs, pass its `cluster_version_name` as\nthe `version` of a new cluster.",
       "properties": {
         "cluster_version_name": {
           "description": "Version name of the Crusoe Kubernetes cluster image.",
@@ -17066,6 +17088,7 @@
       "description": "KubernetesCreateAddonsResponse is the response to installing add-ons.",
       "properties": {
         "addons": {
+          "description": "Outcome for each add-on in the request, in request order.",
           "items": {
             "$ref": "#/definitions/KubernetesCreatedAddon"
           },
@@ -17124,6 +17147,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesGetNodePoolRotateStatusResponse": {
+      "description": "A node pool's state and the VMs still on an older configuration.",
       "properties": {
         "out_of_sync_instances": {
           "description": "IDs of instances that are out of sync with the node pool configuration.",
@@ -17214,6 +17238,7 @@
       "description": "KubernetesListAddonsResponse lists the add-ons installed on a cluster.",
       "properties": {
         "addons": {
+          "description": "Add-ons installed on the cluster, sorted by `addon_type`.",
           "items": {
             "$ref": "#/definitions/KubernetesInstalledAddon"
           },
@@ -17231,6 +17256,7 @@
       "description": "KubernetesListAvailableAddonsResponse is one page of the available add-ons catalog.",
       "properties": {
         "addons": {
+          "description": "Add-ons on this page that you can install on the cluster, or for the Kubernetes version in the request.",
           "items": {
             "$ref": "#/definitions/KubernetesAvailableAddon"
           },
@@ -17251,6 +17277,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesNodePool": {
+      "description": "A group of nodes in a Kubernetes cluster that share a VM type and configuration.",
       "properties": {
         "autoscaling_config": {
           "$ref": "#/definitions/KubernetesNodePoolAutoscalingConfig"
@@ -17682,6 +17709,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesNodePoolPatchRequest": {
+      "description": "Changes to make to a node pool. Fields you leave out keep their current values.",
       "properties": {
         "action": {
           "default": "UPDATE",
@@ -17786,6 +17814,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesNodePoolPostRequest": {
+      "description": "A node pool to create in a Kubernetes cluster.",
       "properties": {
         "autoscaling_config": {
           "$ref": "#/definitions/KubernetesNodePoolAutoscalingConfig"
@@ -17934,6 +17963,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesNodePoolResponse": {
+      "description": "A node pool operation's `result`: the node pool and details about the outcome.",
       "properties": {
         "details": {
           "$ref": "#/definitions/OperationDetails"
@@ -17949,6 +17979,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesNodePoolRotateStartRequest": {
+      "description": "Defines how many nodes a node pool rotation replaces at a time and starts the rotation.",
       "properties": {
         "count": {
           "description": "Number of nodes to replace at a time when the strategy is 'count'.",
@@ -17997,6 +18028,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesNodePoolsVersionInfo": {
+      "description": "A Kubernetes node pool version. Pass its `node_pool_version_name` as `node_pool_version` when you create or update a\nnode pool.",
       "properties": {
         "node_pool_version_name": {
           "description": "Version name of the Crusoe Kubernetes node pool image.",
@@ -18495,6 +18527,7 @@
       "description": "ListInstanceGroupsResponse is the resource response type for GET\nrequests to the InstanceGroup endpoint.",
       "properties": {
         "items": {
+          "description": "Instance groups in the project.",
           "items": {
             "$ref": "#/definitions/InstanceGroup"
           },
@@ -18555,8 +18588,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListKubernetesClustersResponse": {
+      "description": "The Kubernetes clusters in a project that match the filters.",
       "properties": {
         "items": {
+          "description": "Kubernetes clusters that match the filters.",
           "items": {
             "$ref": "#/definitions/KubernetesCluster"
           },
@@ -18618,6 +18653,7 @@
       "description": "ListKubernetesNodePoolVMsResponse is the response type for\nGET /projects/{project_id}/kubernetes/nodepools/{node_pool_id}/vms.",
       "properties": {
         "items": {
+          "description": "VMs in the node pool, on this page.",
           "items": {
             "$ref": "#/definitions/InstanceV1Alpha5"
           },
@@ -18644,8 +18680,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListKubernetesNodePoolsResponse": {
+      "description": "The node pools in a project that match the filters.",
       "properties": {
         "items": {
+          "description": "Node pools that match the filters.",
           "items": {
             "$ref": "#/definitions/KubernetesNodePool"
           },
@@ -18660,6 +18698,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListKubernetesVersionsResponse": {
+      "description": "The Kubernetes versions available for clusters and node pools in a project.",
       "properties": {
         "kubernetes_cluster_versions": {
           "description": "Available Kubernetes cluster versions.",
@@ -19044,8 +19083,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListSlurmClustersResponse": {
+      "description": "The Slurm clusters in a project that match the filters.",
       "properties": {
         "items": {
+          "description": "Slurm clusters that match the filters.",
           "items": {
             "$ref": "#/definitions/SlurmCluster"
           },
@@ -19060,8 +19101,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListSlurmNodesetsResponse": {
+      "description": "The nodesets in a Slurm cluster that match the filters.",
       "properties": {
         "items": {
+          "description": "Nodesets that match the filters.",
           "items": {
             "$ref": "#/definitions/SlurmNodeset"
           },
@@ -20088,6 +20131,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/schemas/utils/fetch"
     },
     "OperationDetails": {
+      "description": "Details about the outcome of a node pool operation.",
       "properties": {
         "error": {
           "description": "Error associated with the operation. Populated if the operation was a\npartial success on a best-effort basis.",
@@ -21885,6 +21929,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "SlurmNodeset": {
+      "description": "A pool of compute nodes of one VM type in a Slurm cluster.",
       "properties": {
         "count": {
           "description": "Count of nodes that have all slurm replicas running.",
@@ -21984,6 +22029,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "SlurmNodesetPatchRequest": {
+      "description": "The new node count for a nodeset.",
       "properties": {
         "count": {
           "description": "Count of nodes in the nodeset.",
@@ -22000,6 +22046,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "SlurmNodesetPostRequest": {
+      "description": "A nodeset to create in a Slurm cluster.",
       "properties": {
         "count": {
           "description": "Count of nodes in the nodeset.",
@@ -23098,6 +23145,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "VersionDetails": {
+      "description": "The parts of a Kubernetes version.",
       "properties": {
         "BuildVersion": {
           "description": "Build version component.",
@@ -23380,7 +23428,7 @@
       }
     },
     "cancelNodePoolRotateResponse": {
-      "description": "",
+      "description": "Whether there was a rotation to cancel.",
       "schema": {
         "$ref": "#/definitions/KubernetesCancelNodePoolRotateResponse"
       }
@@ -23440,7 +23488,7 @@
       }
     },
     "createAddonsResponse": {
-      "description": "",
+      "description": "The outcome for each add-on in the request, in request order. The installs run in the background: list the cluster's add-ons to follow their `status`.",
       "schema": {
         "$ref": "#/definitions/KubernetesCreateAddonsResponse"
       }
@@ -23452,7 +23500,7 @@
       }
     },
     "createInstanceGroupResponse": {
-      "description": "",
+      "description": "The created instance group.",
       "schema": {
         "$ref": "#/definitions/InstanceGroup"
       }
@@ -23494,7 +23542,7 @@
       }
     },
     "deleteAddonResponse": {
-      "description": "",
+      "description": "Confirms that removing the add-on started. The uninstall runs in the background, and the add-on leaves the cluster's add-on list when the uninstall finishes.",
       "schema": {
         "$ref": "#/definitions/KubernetesDeleteAddonResponse"
       }
@@ -23609,13 +23657,13 @@
       }
     },
     "getAutoClusterOperationResponse": {
-      "description": "",
+      "description": "The AutoClusters operation.",
       "schema": {
         "$ref": "#/definitions/Operation"
       }
     },
     "getAutoClustersConfigResponse": {
-      "description": "",
+      "description": "The cluster's AutoClusters configuration.",
       "schema": {
         "$ref": "#/definitions/AutoClustersConfigResponse"
       }
@@ -23672,7 +23720,7 @@
       }
     },
     "getInstanceGroupResponse": {
-      "description": "",
+      "description": "The instance group.",
       "schema": {
         "$ref": "#/definitions/InstanceGroup"
       }
@@ -23690,31 +23738,31 @@
       }
     },
     "getKubernetesClusterCredentialsResponse": {
-      "description": "",
+      "description": "Credentials for the cluster. With `auth_type` set, the response has `cluster_name` and `kube_config`. Without it, the response has the legacy client certificate fields and no `kube_config`.",
       "schema": {
         "$ref": "#/definitions/KubernetesAuthenticationDetails"
       }
     },
     "getKubernetesClusterPreflightResponse": {
-      "description": "",
+      "description": "For each location, how the control plane of a cluster you create now is hosted. Also lists the Kubernetes versions for the locations where `control_plane_type` is `pod`.",
       "schema": {
         "$ref": "#/definitions/KubernetesClusterPreflightResponse"
       }
     },
     "getKubernetesClusterResponse": {
-      "description": "",
+      "description": "The Kubernetes cluster.",
       "schema": {
         "$ref": "#/definitions/KubernetesCluster"
       }
     },
     "getKubernetesNodePoolNodeResponse": {
-      "description": "",
+      "description": "The node.",
       "schema": {
         "$ref": "#/definitions/KubernetesNodePoolNode"
       }
     },
     "getKubernetesNodePoolResponse": {
-      "description": "",
+      "description": "The node pool.",
       "schema": {
         "$ref": "#/definitions/KubernetesNodePool"
       }
@@ -23732,7 +23780,7 @@
       }
     },
     "getNodePoolRotateStatusResponse": {
-      "description": "",
+      "description": "The node pool's state and the VMs still on an older configuration.",
       "schema": {
         "$ref": "#/definitions/KubernetesGetNodePoolRotateStatusResponse"
       }
@@ -23780,13 +23828,13 @@
       }
     },
     "getSlurmClusterResponse": {
-      "description": "",
+      "description": "The Slurm cluster.",
       "schema": {
         "$ref": "#/definitions/SlurmCluster"
       }
     },
     "getSlurmNodesetResponse": {
-      "description": "",
+      "description": "The nodeset.",
       "schema": {
         "$ref": "#/definitions/SlurmNodeset"
       }
@@ -23798,7 +23846,7 @@
       }
     },
     "getSupportSettingsResponse": {
-      "description": "",
+      "description": "The cluster's support access settings and active support access requests.",
       "schema": {
         "$ref": "#/definitions/KubernetesClusterSupportSettingsResponse"
       }
@@ -23846,19 +23894,19 @@
       }
     },
     "listAddonsResponse": {
-      "description": "",
+      "description": "The add-ons installed on the cluster, with each add-on's reconciled status.",
       "schema": {
         "$ref": "#/definitions/KubernetesListAddonsResponse"
       }
     },
     "listAutoClusterOperationsResponse": {
-      "description": "",
+      "description": "The AutoClusters operations in the project that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListOperationsResponseV1Alpha5"
       }
     },
     "listAvailableAddonsResponse": {
-      "description": "",
+      "description": "One page of the add-ons you can install, for the requested Kubernetes version or the cluster's own version.",
       "schema": {
         "$ref": "#/definitions/KubernetesListAvailableAddonsResponse"
       }
@@ -23906,7 +23954,7 @@
       }
     },
     "listInstanceGroupsResponse": {
-      "description": "",
+      "description": "The instance groups in the project.",
       "schema": {
         "$ref": "#/definitions/ListInstanceGroupsResponse"
       }
@@ -23924,31 +23972,31 @@
       }
     },
     "listKubernetesClustersResponse": {
-      "description": "",
+      "description": "The Kubernetes clusters in the project that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListKubernetesClustersResponse"
       }
     },
     "listKubernetesNodePoolNodesResponse": {
-      "description": "",
+      "description": "One page of the nodes backing the node pool that match the filters. The list is empty for node pools whose `node_pool_generation` isn't `2`.",
       "schema": {
         "$ref": "#/definitions/ListKubernetesNodePoolNodesResponse"
       }
     },
     "listKubernetesNodePoolVMsResponse": {
-      "description": "",
+      "description": "One page of the VMs in the node pool.",
       "schema": {
         "$ref": "#/definitions/ListKubernetesNodePoolVMsResponse"
       }
     },
     "listKubernetesNodePoolsResponse": {
-      "description": "",
+      "description": "The node pools in the project that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListKubernetesNodePoolsResponse"
       }
     },
     "listKubernetesVersionsResponse": {
-      "description": "",
+      "description": "The Kubernetes versions available for clusters and node pools in the project.",
       "schema": {
         "$ref": "#/definitions/ListKubernetesVersionsResponse"
       }
@@ -24038,13 +24086,13 @@
       }
     },
     "listSlurmClustersResponse": {
-      "description": "",
+      "description": "The Slurm clusters in the project that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListSlurmClustersResponse"
       }
     },
     "listSlurmNodesetsResponse": {
-      "description": "",
+      "description": "The nodesets in the Slurm cluster that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListSlurmNodesetsResponse"
       }
@@ -24111,7 +24159,7 @@
       }
     },
     "patchInstanceGroupResponse": {
-      "description": "",
+      "description": "The updated instance group.",
       "schema": {
         "$ref": "#/definitions/InstanceGroup"
       }
@@ -24240,7 +24288,7 @@
       }
     },
     "updateAutoClustersConfigResponse": {
-      "description": "",
+      "description": "The cluster's AutoClusters configuration after the update.",
       "schema": {
         "$ref": "#/definitions/AutoClustersConfigResponse"
       }
@@ -24252,7 +24300,7 @@
       }
     },
     "updateSupportSettingsResponse": {
-      "description": "",
+      "description": "The cluster's support access settings after the update, and active support access requests.",
       "schema": {
         "$ref": "#/definitions/KubernetesClusterSupportSettingsResponse"
       }

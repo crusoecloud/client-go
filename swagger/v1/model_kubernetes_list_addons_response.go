@@ -10,5 +10,6 @@ package swagger
 
 // KubernetesListAddonsResponse lists the add-ons installed on a cluster.
 type KubernetesListAddonsResponse struct {
+	// Add-ons installed on the cluster, sorted by `addon_type`.
 	Addons []KubernetesInstalledAddon `json:"addons"`
 }

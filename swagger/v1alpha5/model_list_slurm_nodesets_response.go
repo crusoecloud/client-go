@@ -8,6 +8,8 @@
  */
 package swagger
 
+// The nodesets in a Slurm cluster that match the filters.
 type ListSlurmNodesetsResponse struct {
+	// Nodesets that match the filters.
 	Items []SlurmNodeset `json:"items"`
 }

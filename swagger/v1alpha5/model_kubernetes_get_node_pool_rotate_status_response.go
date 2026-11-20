@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A node pool's state and the VMs still on an older configuration.
 type KubernetesGetNodePoolRotateStatusResponse struct {
 	// IDs of instances that are out of sync with the node pool configuration.
 	OutOfSyncInstances []string `json:"out_of_sync_instances"`

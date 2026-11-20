@@ -10,6 +10,7 @@ package swagger
 
 // KubernetesCreateAddonsResponse is the response to installing add-ons.
 type KubernetesCreateAddonsResponse struct {
+	// Outcome for each add-on in the request, in request order.
 	Addons []KubernetesCreatedAddon `json:"addons"`
 	// Correlation ID for the install operation.
 	OperationId string `json:"operation_id,omitempty"`

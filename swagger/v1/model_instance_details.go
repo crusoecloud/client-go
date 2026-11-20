@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A VM in a node pool and whether it uses the node pool's current configuration.
 type InstanceDetails struct {
 	// ID of the instance.
 	Id string `json:"id"`

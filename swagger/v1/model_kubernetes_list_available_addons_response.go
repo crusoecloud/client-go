@@ -10,6 +10,7 @@ package swagger
 
 // KubernetesListAvailableAddonsResponse is one page of the available add-ons catalog.
 type KubernetesListAvailableAddonsResponse struct {
+	// Add-ons on this page that you can install on the cluster, or for the Kubernetes version in the request.
 	Addons []KubernetesAvailableAddon `json:"addons"`
 	// Token for the next page of results; empty when there are no more.
 	NextPageToken string `json:"next_page_token,omitempty"`

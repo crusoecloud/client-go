@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The result of canceling a node pool rotation.
 type KubernetesCancelNodePoolRotateResponse struct {
 	// Whether there was no rotation in progress to cancel.
 	NoRotateInProgress bool `json:"no_rotate_in_progress"`

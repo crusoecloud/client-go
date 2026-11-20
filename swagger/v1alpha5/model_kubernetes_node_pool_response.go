@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A node pool operation's `result`: the node pool and details about the outcome.
 type KubernetesNodePoolResponse struct {
 	Details  *OperationDetails   `json:"details,omitempty"`
 	NodePool *KubernetesNodePool `json:"node_pool"`
