@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A container registry repository's storage use and size limit.
 type RepositoryQuota struct {
 	// Timestamp at which the usage data was last computed, in RFC3339 format.
 	LastRequestedTimestampUtc string `json:"last_requested_timestamp_utc,omitempty"`

@@ -112,6 +112,7 @@
         "operationId": "createCcrToken",
         "parameters": [
           {
+            "description": "The alias and expiration time for a new container registry token.",
             "in": "body",
             "name": "Body",
             "schema": {
@@ -2549,6 +2550,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "The settings for a new container registry repository.",
             "in": "body",
             "name": "Body",
             "schema": {
@@ -2702,6 +2704,7 @@
             "x-go-name": "RepositoryID"
           },
           {
+            "description": "The username and password for an upstream registry. The password is never returned.",
             "in": "body",
             "name": "Body",
             "schema": {
@@ -7902,6 +7905,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "Type of resource to query metrics for, for example `shareddisk`. The service ignores it for now.",
             "example": "shareddisk",
             "in": "query",
             "name": "resource_type",
@@ -13042,6 +13046,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "CCRTokenRequest": {
+      "description": "The alias and expiration time for a new container registry token.",
       "properties": {
         "alias": {
           "description": "Alias for the new token, used to identify it.",
@@ -13060,6 +13065,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "CCRTokenResponse": {
+      "description": "A new container registry token.",
       "properties": {
         "token": {
           "description": "Token used to authenticate to the container registry.",
@@ -13110,6 +13116,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "CcrImage": {
+      "description": "An image in a container registry repository. Other endpoints take its `name` as `image_id`.",
       "properties": {
         "manifest_count": {
           "description": "Number of manifests in the image.",
@@ -13782,11 +13789,13 @@
       "description": "DiagnosticResponse is the REST response for creating a diagnostic.",
       "properties": {
         "already_pending": {
+          "description": "Whether the VM already had a pending diagnostic report, which the request returns instead of starting a new one.",
           "example": false,
           "type": "boolean",
           "x-go-name": "AlreadyPending"
         },
         "id": {
+          "description": "ID of the diagnostic report. When `already_pending` is `true`, it's the ID of the report that was already pending.",
           "example": "123e4567-e89b-12d3-a456-426614174000",
           "type": "string",
           "x-go-name": "ID"
@@ -13803,6 +13812,7 @@
       "description": "DiagnosticStatusResponse is the REST response for diagnostic status.",
       "properties": {
         "created_at": {
+          "description": "When the diagnostic report was created, in RFC 3339 format.",
           "example": "2024-01-15T10:30:00Z",
           "type": "string",
           "x-go-name": "CreatedAt"
@@ -13814,16 +13824,19 @@
           "x-go-name": "ErrorMessage"
         },
         "status": {
+          "description": "Status of the diagnostic report: `pending`, `running`, `completed`, `failed`, or `timeout`.\nYou can download the report once it's `completed`.",
           "example": "completed",
           "type": "string",
           "x-go-name": "Status"
         },
         "type": {
+          "description": "Type of the diagnostic report: `nvidia_bug_report` or `amd_bug_report`.",
           "example": "nvidia_bug_report",
           "type": "string",
           "x-go-name": "Type"
         },
         "updated_at": {
+          "description": "When the diagnostic report was last updated, in RFC 3339 format.",
           "example": "2024-01-15T10:35:00Z",
           "type": "string",
           "x-go-name": "UpdatedAt"
@@ -18126,21 +18139,25 @@
       "description": "LatestDiagnosticResponse is the REST response for latest diagnostic.",
       "properties": {
         "created_at": {
+          "description": "When the report was created, in RFC 3339 format. Set only when `has_diagnostic` is `true`.",
           "example": "2024-01-15T10:30:00Z",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
         "has_diagnostic": {
+          "description": "Whether the VM has a completed diagnostic report. When `false`, the other fields are left out.",
           "example": true,
           "type": "boolean",
           "x-go-name": "HasDiagnostic"
         },
         "id": {
+          "description": "ID of the VM's most recent completed diagnostic report. Set only when `has_diagnostic` is `true`.",
           "example": "123e4567-e89b-12d3-a456-426614174000",
           "type": "string",
           "x-go-name": "ID"
         },
         "updated_at": {
+          "description": "When the report was last updated, in RFC 3339 format. Set only when `has_diagnostic` is `true`.",
           "example": "2024-01-15T10:35:00Z",
           "type": "string",
           "x-go-name": "UpdatedAt"
@@ -18286,6 +18303,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListCcrImagesResponse": {
+      "description": "A page of the images in a container registry repository.",
       "properties": {
         "items": {
           "description": "List of images.",
@@ -18710,6 +18728,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListManifestsResponse": {
+      "description": "A page of an image's manifests.",
       "properties": {
         "items": {
           "description": "List of manifests.",
@@ -18823,6 +18842,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListRepositoriesResponse": {
+      "description": "A page of the container registry repositories in a project.",
       "properties": {
         "items": {
           "description": "List of repositories.",
@@ -19044,6 +19064,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListSupportedLocationsResponse": {
+      "description": "The locations that can host container registry repositories.",
       "properties": {
         "items": {
           "description": "List of locations where the container registry is available.",
@@ -19062,6 +19083,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListSupportedProvidersResponse": {
+      "description": "The upstream registry providers that pull-through-cache repositories support.",
       "properties": {
         "items": {
           "description": "List of supported upstream registry providers.",
@@ -19615,6 +19637,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "Manifest": {
+      "description": "A manifest: one version of an image, identified by its digest, with the tags that point to it.",
       "properties": {
         "digest": {
           "description": "Content-addressable digest that uniquely identifies the manifest.",
@@ -19953,6 +19976,7 @@
       "description": "This is the standard format for prometheus query responses;\nsee also https://prometheus.io/docs/prometheus/latest/querying/api/",
       "properties": {
         "data": {
+          "description": "Result of the query, with its `resultType` (`matrix`, `vector`, `scalar`, or `string`) and the `result` itself.",
           "example": "{}",
           "x-go-name": "Data"
         },
@@ -19977,6 +20001,7 @@
           "x-go-name": "Infos"
         },
         "status": {
+          "description": "Status of the query: `success`, or `error` if it failed.",
           "example": "success",
           "type": "string",
           "x-go-name": "Status"
@@ -20515,6 +20540,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/docs/v1"
     },
     "Repository": {
+      "description": "A container registry repository in a project.",
       "properties": {
         "created_at": {
           "description": "Creation timestamp of the repository, in RFC3339 format.",
@@ -20570,6 +20596,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "RepositoryQuota": {
+      "description": "A container registry repository's storage use and size limit.",
       "properties": {
         "last_requested_timestamp_utc": {
           "description": "Timestamp at which the usage data was last computed, in RFC3339 format.",
@@ -20594,6 +20621,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "RepositoryRequest": {
+      "description": "The settings for a new container registry repository.",
       "properties": {
         "location": {
           "description": "Location to create the repository in.",
@@ -22391,6 +22419,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "UpstreamRegistry": {
+      "description": "The upstream registry that a pull-through-cache repository caches images from.",
       "properties": {
         "provider": {
           "description": "Provider of the upstream registry.",
@@ -22411,6 +22440,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "UpstreamRegistryCredentials": {
+      "description": "The username and password for an upstream registry. The password is never returned.",
       "properties": {
         "password": {
           "description": "Password used to authenticate to the upstream registry.",
@@ -23348,49 +23378,49 @@
       }
     },
     "ccrListImagesResponse": {
-      "description": "",
+      "description": "A page of the images in the repository.",
       "schema": {
         "$ref": "#/definitions/ListCcrImagesResponse"
       }
     },
     "ccrListManifestsResponse": {
-      "description": "",
+      "description": "A page of the image's manifests.",
       "schema": {
         "$ref": "#/definitions/ListManifestsResponse"
       }
     },
     "ccrListRepositoriesResponse": {
-      "description": "",
+      "description": "A page of the container registry repositories in the project.",
       "schema": {
         "$ref": "#/definitions/ListRepositoriesResponse"
       }
     },
     "ccrListSupportedLocationsResponse": {
-      "description": "",
+      "description": "The locations that can host container registry repositories.",
       "schema": {
         "$ref": "#/definitions/ListSupportedLocationsResponse"
       }
     },
     "ccrListSupportedProvidersResponse": {
-      "description": "",
+      "description": "The upstream registry providers that pull-through-cache repositories support.",
       "schema": {
         "$ref": "#/definitions/ListSupportedProvidersResponse"
       }
     },
     "ccrRepositoryQuotaResponse": {
-      "description": "",
+      "description": "The repository's storage use and size limit.",
       "schema": {
         "$ref": "#/definitions/RepositoryQuota"
       }
     },
     "ccrRepositoryResponse": {
-      "description": "",
+      "description": "The container registry repository.",
       "schema": {
         "$ref": "#/definitions/Repository"
       }
     },
     "ccrTokenResponse": {
-      "description": "",
+      "description": "The new container registry token.",
       "schema": {
         "$ref": "#/definitions/CCRTokenResponse"
       }
@@ -23402,7 +23432,7 @@
       }
     },
     "createDiagnosticResponse": {
-      "description": "",
+      "description": "The diagnostic report that the request started, or the one already pending for the VM.",
       "schema": {
         "$ref": "#/definitions/DiagnosticResponse"
       }
@@ -23462,7 +23492,7 @@
       }
     },
     "downloadDiagnosticResponse": {
-      "description": "",
+      "description": "The diagnostic report file, gzip-compressed (`application/gzip`).",
       "schema": {
         "items": {
           "format": "uint8",
@@ -23586,7 +23616,7 @@
       }
     },
     "getDiagnosticStatusResponse": {
-      "description": "",
+      "description": "The diagnostic report's status.",
       "schema": {
         "$ref": "#/definitions/DiagnosticStatusResponse"
       }
@@ -23676,7 +23706,7 @@
       }
     },
     "getLatestCompletedDiagnosticResponse": {
-      "description": "",
+      "description": "The VM's most recent completed diagnostic report, if it has one.",
       "schema": {
         "$ref": "#/definitions/LatestDiagnosticResponse"
       }
@@ -24135,7 +24165,7 @@
       }
     },
     "scrapeMetricsResponse": {
-      "description": ""
+      "description": "The project's metrics in Prometheus text format, or in OpenMetrics 1.0 text format when `format` is `openmetrics`. The body is gzip-compressed when `compress` is `true`."
     },
     "serverError": {
       "description": "Error Internal Server",
@@ -24172,7 +24202,7 @@
       }
     },
     "timeseriesResponse": {
-      "description": "",
+      "description": "The query result, in the Prometheus query API format.",
       "schema": {
         "$ref": "#/definitions/ObservabilityMetrics"
       }

@@ -31,7 +31,7 @@ CcrApiService Creates a container registry repository in the project and returns
  * @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  * @param projectId ID of the project to create the repository in.
  * @param optional nil or *CcrApiCreateCcrRepositoryOpts - Optional Parameters:
-     * @param "Body" (optional.Interface of RepositoryRequest) -
+     * @param "Body" (optional.Interface of RepositoryRequest) -  The settings for a new container registry repository.
 @return Repository
 */
 
@@ -168,7 +168,7 @@ func (a *CcrApiService) CreateCcrRepository(ctx context.Context, projectId strin
 CcrApiService Creates a limited-scope token for authenticating to the container registry and returns it.
  * @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  * @param optional nil or *CcrApiCreateCcrTokenOpts - Optional Parameters:
-     * @param "Body" (optional.Interface of CcrTokenRequest) -
+     * @param "Body" (optional.Interface of CcrTokenRequest) -  The alias and expiration time for a new container registry token.
 @return CcrTokenResponse
 */
 
@@ -1618,7 +1618,7 @@ Updates the username and password credentials for the upstream registry of a pul
  * @param projectId ID of the project that owns the repository.
  * @param repositoryId ID of the repository.
  * @param optional nil or *CcrApiUpdateCcrRepositoryCredentialsOpts - Optional Parameters:
-     * @param "Body" (optional.Interface of UpstreamRegistryCredentials) -
+     * @param "Body" (optional.Interface of UpstreamRegistryCredentials) -  The username and password for an upstream registry. The password is never returned.
 
 */
 

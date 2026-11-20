@@ -325,7 +325,7 @@ func (a *ObservabilityApiService) QueryTimeseriesRange(ctx context.Context, proj
 ObservabilityApiService Query timeseries for a resource.
  * @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  * @param projectId ID of the project to query metrics for.
- * @param resourceType
+ * @param resourceType Type of resource to query metrics for, for example &#x60;shareddisk&#x60;. The service ignores it for now.
  * @param start Start timestamp, inclusive.
  * @param end End timestamp, inclusive.
  * @param step Query resolution step width in duration format or float number of seconds.

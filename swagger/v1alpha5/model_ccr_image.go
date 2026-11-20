@@ -12,6 +12,7 @@ import (
 	"time"
 )
 
+// An image in a container registry repository. Other endpoints take its `name` as `image_id`.
 type CcrImage struct {
 	// Number of manifests in the image.
 	ManifestCount int64 `json:"manifest_count,omitempty"`

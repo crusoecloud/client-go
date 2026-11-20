@@ -12,6 +12,7 @@ import (
 	"time"
 )
 
+// A manifest: one version of an image, identified by its digest, with the tags that point to it.
 type Manifest struct {
 	// Content-addressable digest that uniquely identifies the manifest.
 	Digest string `json:"digest,omitempty"`

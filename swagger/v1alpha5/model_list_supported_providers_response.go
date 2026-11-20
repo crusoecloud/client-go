@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The upstream registry providers that pull-through-cache repositories support.
 type ListSupportedProvidersResponse struct {
 	// List of supported upstream registry providers.
 	Items []string `json:"items,omitempty"`

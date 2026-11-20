@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The upstream registry that a pull-through-cache repository caches images from.
 type UpstreamRegistry struct {
 	// Provider of the upstream registry.
 	Provider                    string                       `json:"provider,omitempty"`

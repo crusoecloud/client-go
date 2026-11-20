@@ -12,6 +12,7 @@ import (
 	"time"
 )
 
+// A container registry repository in a project.
 type Repository struct {
 	// Creation timestamp of the repository, in RFC3339 format.
 	CreatedAt time.Time `json:"created_at,omitempty"`

@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A new container registry token.
 type CcrTokenResponse struct {
 	// Token used to authenticate to the container registry.
 	Token string `json:"token,omitempty"`

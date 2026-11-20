@@ -10,10 +10,14 @@ package swagger
 
 // DiagnosticStatusResponse is the REST response for diagnostic status.
 type DiagnosticStatusResponse struct {
+	// When the diagnostic report was created, in RFC 3339 format.
 	CreatedAt string `json:"created_at"`
 	// Failure detail, populated when status is \"failed\" or \"timeout\".
 	ErrorMessage string `json:"error_message,omitempty"`
-	Status       string `json:"status"`
-	Type_        string `json:"type"`
-	UpdatedAt    string `json:"updated_at"`
+	// Status of the diagnostic report: `pending`, `running`, `completed`, `failed`, or `timeout`. You can download the report once it's `completed`.
+	Status string `json:"status"`
+	// Type of the diagnostic report: `nvidia_bug_report` or `amd_bug_report`.
+	Type_ string `json:"type"`
+	// When the diagnostic report was last updated, in RFC 3339 format.
+	UpdatedAt string `json:"updated_at"`
 }

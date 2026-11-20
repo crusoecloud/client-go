@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A page of the images in a container registry repository.
 type ListCcrImagesResponse struct {
 	// List of images.
 	Items []CcrImage `json:"items,omitempty"`

@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A page of the container registry repositories in a project.
 type ListRepositoriesResponse struct {
 	// List of repositories.
 	Items []Repository `json:"items,omitempty"`
