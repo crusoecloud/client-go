@@ -8,6 +8,7 @@
  */
 package swagger
 
+// How new VMs use reservations: set `id` to use a specific one, or set `selection_strategy`.
 type ReservationSpecification struct {
 	// ID of the reservation to use for the VM. Incompatible with selection_strategy.
 	Id string `json:"id,omitempty"`

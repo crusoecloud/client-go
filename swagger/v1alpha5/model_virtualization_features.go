@@ -8,6 +8,7 @@
  */
 package swagger
 
+// Virtualization features of a VM, such as nested virtualization.
 type VirtualizationFeatures struct {
 	// Whether nested virtualization is enabled, allowing a VM to run inside this VM.
 	NestedVirtualization bool `json:"nested_virtualization,omitempty"`

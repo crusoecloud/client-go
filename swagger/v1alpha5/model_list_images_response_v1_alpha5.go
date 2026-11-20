@@ -10,5 +10,6 @@ package swagger
 
 // ListImagesResponseV1Alpha5 is the resource response type for GET requests to the Images endpoint.
 type ListImagesResponseV1Alpha5 struct {
+	// Images that match the request, except images without tags and Crusoe images for VM types you don't have access to. Standard organizations get only the Crusoe images tagged `latest`, with `latest` as their only tag.
 	Items []Image `json:"items"`
 }

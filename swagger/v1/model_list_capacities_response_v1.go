@@ -8,6 +8,8 @@
  */
 package swagger
 
+// Available capacity for VM types, by location.
 type ListCapacitiesResponseV1 struct {
+	// Available capacity, one entry per VM type and location. VM types you don't have access to aren't listed.
 	Items []CapacityV1 `json:"items"`
 }

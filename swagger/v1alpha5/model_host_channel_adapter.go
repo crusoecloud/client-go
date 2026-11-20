@@ -8,10 +8,13 @@
  */
 package swagger
 
+// A VM's host channel adapter (HCA), with the transport network and partition it's in.
 type HostChannelAdapter struct {
 	// Globally unique identifier (GUID) of the host channel adapter.
-	Guid          string `json:"guid"`
-	IbNetworkId   string `json:"ib_network_id"`
+	Guid string `json:"guid"`
+	// Deprecated: use `transport_network_id`, which has the same value.
+	IbNetworkId string `json:"ib_network_id"`
+	// Deprecated: use `transport_partition_id`, which has the same value.
 	IbPartitionId string `json:"ib_partition_id"`
 	// ID of the transport network the host channel adapter is attached to.
 	TransportNetworkId string `json:"transport_network_id"`

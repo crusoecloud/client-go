@@ -29,7 +29,7 @@ type VMsApiService service
 /*
 VMsApiService Creates multiple VMs in the project and returns the async operation.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param body
+  - @param body A request to create one or more VMs from an instance template, given by ID or inline.
   - @param projectId ID of the project.
 
 @return AsyncOperationResponse

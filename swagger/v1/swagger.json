@@ -22,6 +22,7 @@
         "operationId": "listSliceCapacities",
         "parameters": [
           {
+            "description": "Filters results to these VM types, such as `a100.2x`. The request fails if none of the names exists.",
             "example": "[a100.1x, a100.2x]",
             "in": "query",
             "items": {
@@ -32,6 +33,7 @@
             "x-go-name": "ProductNames"
           },
           {
+            "description": "Filters results to these locations, such as `us-northcentral1-a`. The request fails if any of them doesn't exist.",
             "example": "[us-northcentral1-a, us-northcentral1-b]",
             "in": "query",
             "items": {
@@ -3870,6 +3872,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "A request to create one or more VMs from an instance template, given by ID or inline.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -4083,6 +4086,7 @@
             "x-go-name": "State"
           },
           {
+            "description": "Filters results to operations that are in progress or that completed after this time, in RFC 3339 format.",
             "example": "2021-12-03T19:58:34Z",
             "in": "query",
             "name": "lower_time_bound",
@@ -12608,6 +12612,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/schemas/utils/fetch"
     },
     "AttachedDiskV1": {
+      "description": "A disk attached to a VM.",
       "properties": {
         "attachment_type": {
           "description": "How the disk is attached to the VM: os (boot disk) or data.",
@@ -12966,6 +12971,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "BulkCreateLocationInfo": {
+      "description": "A location to create VMs in, with the subnet and transport partition to use there.",
       "properties": {
         "ib_partition_id": {
           "description": "Deprecated: Use transport_partition_id instead.",
@@ -12998,6 +13004,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "BulkInstancePostRequestV1": {
+      "description": "A request to create one or more VMs from an instance template, given by ID or inline.",
       "properties": {
         "count": {
           "description": "Number of VMs to create. If multiple locations are specified, this is the number of VMs\ncreated in each location.",
@@ -13098,8 +13105,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "CapacityV1": {
+      "description": "Available capacity for one VM type in one location.",
       "properties": {
         "location": {
+          "description": "Location the capacity is in.",
           "example": "us-east",
           "type": "string",
           "x-go-name": "Location"
@@ -13112,6 +13121,7 @@
           "x-go-name": "NumSlices"
         },
         "quantity": {
+          "description": "Number of VMs of this type that fit in the location now, on hosts that are unreserved or reserved\nfor your projects. The API can cap the count at `1`, so read any value above `0` as available.",
           "example": 8,
           "format": "uint32",
           "type": "integer",
@@ -13124,6 +13134,7 @@
           "x-go-name": "QuotaType"
         },
         "type": {
+          "description": "Name of the VM type.",
           "example": "a100.2x",
           "type": "string",
           "x-go-name": "Type"
@@ -15037,6 +15048,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "HostChannelAdapter": {
+      "description": "A VM's host channel adapter (HCA), with the transport network and partition it's in.",
       "properties": {
         "guid": {
           "description": "Globally unique identifier (GUID) of the host channel adapter.",
@@ -15045,10 +15057,12 @@
           "x-go-name": "GUID"
         },
         "ib_network_id": {
+          "description": "Deprecated: use `transport_network_id`, which has the same value.",
           "type": "string",
           "x-go-name": "IBNetworkID"
         },
         "ib_partition_id": {
+          "description": "Deprecated: use `transport_partition_id`, which has the same value.",
           "type": "string",
           "x-go-name": "IBPartitionID"
         },
@@ -15360,6 +15374,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "Image": {
+      "description": "An OS image to create VMs from: a Crusoe image or a custom image created from one of your disks.",
       "properties": {
         "created_at": {
           "description": "Creation timestamp of the image, in RFC3339 format.",
@@ -15634,6 +15649,7 @@
           "x-go-name": "Disks"
         },
         "ib_partition_id": {
+          "description": "Deprecated: use `transport_partition_id`, which has the same value.",
           "type": "string",
           "x-go-name": "IBPartition"
         },
@@ -15914,6 +15930,7 @@
           "x-go-name": "BillingType"
         },
         "commitment_end": {
+          "description": "Always empty. Commitments are no longer supported.",
           "type": "string",
           "x-go-name": "CommitmentEnd"
         },
@@ -18334,8 +18351,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/docs/v1"
     },
     "ListCapacitiesResponseV1": {
+      "description": "Available capacity for VM types, by location.",
       "properties": {
         "items": {
+          "description": "Available capacity, one entry per VM type and location. VM types you don't have access to aren't listed.",
           "items": {
             "$ref": "#/definitions/CapacityV1"
           },
@@ -18521,6 +18540,7 @@
       "description": "ListImagesResponseV1 is the resource response type for GET requests to the Images endpoint.",
       "properties": {
         "items": {
+          "description": "Images that match the request, except images without tags and Crusoe images for VM types you\ndon't have access to. Standard organizations get only the Crusoe images tagged `latest`, with\n`latest` as their only tag.",
           "items": {
             "$ref": "#/definitions/Image"
           },
@@ -18556,6 +18576,7 @@
       "description": "ListInstanceTemplatesResponseV1 is the resource response type for GET\nrequests to the InstanceTemplates endpoint.",
       "properties": {
         "items": {
+          "description": "Instance templates in the project.",
           "items": {
             "$ref": "#/definitions/InstanceTemplate"
           },
@@ -18573,6 +18594,7 @@
       "description": "ListInstancesResponseV1 is the response type for GET requests to /compute/vms/instances.",
       "properties": {
         "items": {
+          "description": "VMs that match the filters, on this page of results.",
           "items": {
             "$ref": "#/definitions/InstanceV1"
           },
@@ -18772,8 +18794,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListLocationsResponseV1": {
+      "description": "The active locations available to you.",
       "properties": {
         "items": {
+          "description": "Names of the active locations available to you, in no particular order.",
           "example": [
             "us-northcentral1-a"
           ],
@@ -19184,8 +19208,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListTypesResponseV1": {
+      "description": "The VM types available to you.",
       "properties": {
         "items": {
+          "description": "VM types available to you.",
           "items": {
             "$ref": "#/definitions/Type"
           },
@@ -19870,6 +19896,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "NetworkInterface": {
+      "description": "A VM's network interface.",
       "properties": {
         "external_dns_name": {
           "description": "External DNS name of the network interface.",
@@ -20854,6 +20881,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ReservationSpecification": {
+      "description": "How new VMs use reservations: set `id` to use a specific one, or set `selection_strategy`.",
       "properties": {
         "id": {
           "description": "ID of the reservation to use for the VM. Incompatible with selection_strategy.",
@@ -22650,6 +22678,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/devx/go-utils/gatewayx/authn"
     },
     "VMAttachmentType": {
+      "description": "Role a disk plays for the VM it's attached to.",
       "type": "string",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
@@ -23191,6 +23220,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "VirtualizationFeatures": {
+      "description": "Virtualization features of a VM, such as nested virtualization.",
       "properties": {
         "nested_virtualization": {
           "description": "Whether nested virtualization is enabled, allowing a VM to run inside this VM.",
@@ -23387,7 +23417,7 @@
   },
   "responses": {
     "asyncOperationResponse": {
-      "description": "",
+      "description": "The operation that carries out the request. While its `state` is `IN_PROGRESS`, get the operation by its `operation_id` to see when it finishes.",
       "schema": {
         "$ref": "#/definitions/AsyncOperationResponse"
       }
@@ -23461,7 +23491,7 @@
       }
     },
     "capacitiesResponse": {
-      "description": "",
+      "description": "Available capacity for each VM type in each location.",
       "schema": {
         "$ref": "#/definitions/ListCapacitiesResponseV1"
       }
@@ -23533,7 +23563,7 @@
       }
     },
     "createInstanceTemplateResponse": {
-      "description": "",
+      "description": "The instance template you created.",
       "schema": {
         "$ref": "#/definitions/InstanceTemplate"
       }
@@ -23741,7 +23771,7 @@
       }
     },
     "getImageResponse": {
-      "description": "",
+      "description": "The image.",
       "schema": {
         "$ref": "#/definitions/Image"
       }
@@ -23753,13 +23783,13 @@
       }
     },
     "getInstanceResponse": {
-      "description": "",
+      "description": "The VM.",
       "schema": {
         "$ref": "#/definitions/InstanceV1"
       }
     },
     "getInstanceTemplateResponse": {
-      "description": "",
+      "description": "The instance template.",
       "schema": {
         "$ref": "#/definitions/InstanceTemplate"
       }
@@ -23813,7 +23843,7 @@
       }
     },
     "getOperationResponse": {
-      "description": "",
+      "description": "The operation.",
       "schema": {
         "$ref": "#/definitions/Operation"
       }
@@ -23975,7 +24005,7 @@
       }
     },
     "listImagesResponse": {
-      "description": "",
+      "description": "The images that match the request.",
       "schema": {
         "$ref": "#/definitions/ListImagesResponseV1"
       }
@@ -23987,13 +24017,13 @@
       }
     },
     "listInstanceTemplatesResponse": {
-      "description": "",
+      "description": "The instance templates in the project.",
       "schema": {
         "$ref": "#/definitions/ListInstanceTemplatesResponseV1"
       }
     },
     "listInstancesResponse": {
-      "description": "",
+      "description": "The VMs in the project that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListInstancesResponseV1"
       }
@@ -24041,7 +24071,7 @@
       }
     },
     "listOperationsResponse": {
-      "description": "",
+      "description": "The operations that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListOperationsResponseV1"
       }
@@ -24143,7 +24173,7 @@
       }
     },
     "locationsResponse": {
-      "description": "",
+      "description": "The active locations available to you.",
       "schema": {
         "$ref": "#/definitions/ListLocationsResponseV1"
       }
@@ -24285,7 +24315,7 @@
       }
     },
     "syncOperationResponse": {
-      "description": "",
+      "description": "The completed operation.",
       "schema": {
         "$ref": "#/definitions/SyncOperationResponse"
       }
@@ -24309,7 +24339,7 @@
       }
     },
     "typesGetResponse": {
-      "description": "",
+      "description": "The VM types available to you.",
       "schema": {
         "$ref": "#/definitions/ListTypesResponseV1"
       }

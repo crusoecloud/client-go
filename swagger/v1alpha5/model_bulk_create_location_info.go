@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A location to create VMs in, with the subnet and transport partition to use there.
 type BulkCreateLocationInfo struct {
 	// Deprecated: Use transport_partition_id instead.
 	IbPartitionId string `json:"ib_partition_id,omitempty"`

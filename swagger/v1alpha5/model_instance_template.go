@@ -15,8 +15,9 @@ type InstanceTemplate struct {
 	// Custom image to use for all VMs created from this instance template.
 	CustomImageName string `json:"custom_image_name,omitempty"`
 	// Disks attached to all VMs created from this instance template.
-	Disks         []DiskTemplate `json:"disks,omitempty"`
-	IbPartitionId string         `json:"ib_partition_id"`
+	Disks []DiskTemplate `json:"disks,omitempty"`
+	// Deprecated: use `transport_partition_id`, which has the same value.
+	IbPartitionId string `json:"ib_partition_id"`
 	// ID of the instance template.
 	Id string `json:"id"`
 	// OS Image to use for all VMs created from this instance template.

@@ -8,6 +8,8 @@
  */
 package swagger
 
+// The active locations available to you.
 type ListLocationsResponseV1Alpha5 struct {
+	// Names of the active locations available to you, in no particular order.
 	Items []string `json:"items"`
 }

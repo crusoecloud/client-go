@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A disk attached to a VM.
 type AttachedDiskV1Alpha5 struct {
 	// How the disk is attached to the VM: os (boot disk) or data.
 	AttachmentType string `json:"attachment_type"`

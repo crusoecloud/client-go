@@ -163,7 +163,7 @@ This resource retrieves information about the status of asynchronous operations 
  * @param optional nil or *VMOperationsApiListComputeVMsInstancesOperationsOpts - Optional Parameters:
      * @param "ResourceId" (optional.String) -  Filters results to operations on the resource with this ID.
      * @param "State" (optional.Interface of []string) -  Filters results to operations in these states.
-     * @param "LowerTimeBound" (optional.String) -
+     * @param "LowerTimeBound" (optional.String) -  Filters results to operations that are in progress or that completed after this time, in RFC 3339 format.
 @return ListOperationsResponseV1Alpha5
 */
 
