@@ -742,7 +742,8 @@
             "name": "org_id",
             "pattern": "[^/]+",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab"
           },
           {
             "description": "limit is the maximum number of transactions to return. Must be positive if set.",
@@ -1312,7 +1313,8 @@
             "name": "org_id",
             "pattern": "[^/]+",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab"
           },
           {
             "collectionFormat": "multi",
@@ -1323,7 +1325,10 @@
             },
             "name": "projects",
             "required": false,
-            "type": "array"
+            "type": "array",
+            "x-example": [
+              "d8f58dfd-dd86-4ee4-8f01-643e6d0f15bb"
+            ]
           },
           {
             "collectionFormat": "multi",
@@ -1334,7 +1339,11 @@
             },
             "name": "resource_types",
             "required": false,
-            "type": "array"
+            "type": "array",
+            "x-example": [
+              "persistent-ssd",
+              "a40.1x"
+            ]
           },
           {
             "collectionFormat": "multi",
@@ -1345,28 +1354,35 @@
             },
             "name": "regions",
             "required": false,
-            "type": "array"
+            "type": "array",
+            "x-example": [
+              "us-east1",
+              "us-northcentral1"
+            ]
           },
           {
             "description": "start_date is the optional start date (inclusive) of the usage period, formatted YYYY-MM-DD",
             "in": "query",
             "name": "start_date",
             "required": false,
-            "type": "string"
+            "type": "string",
+            "x-example": "2022-07-01"
           },
           {
             "description": "end_date is the optional end date of the usage period, formatted YYYY-MM-DD",
             "in": "query",
             "name": "end_date",
             "required": false,
-            "type": "string"
+            "type": "string",
+            "x-example": "2023-08-08"
           },
           {
             "description": "interval controls how usage is aggregated over the period: \"daily\" (the default) or \"monthly\"",
             "in": "query",
             "name": "interval",
             "required": false,
-            "type": "string"
+            "type": "string",
+            "x-example": "monthly"
           }
         ],
         "responses": {
@@ -1842,7 +1858,8 @@
             "name": "organization_id",
             "pattern": "[^/]+",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab"
           }
         ],
         "responses": {
@@ -1889,7 +1906,8 @@
             "name": "organization_id",
             "pattern": "[^/]+",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab"
           },
           {
             "description": "UpdateOrganizationMFARequest is the request for setting an organization's required MFA methods.",
