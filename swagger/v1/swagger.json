@@ -265,6 +265,7 @@
         "parameters": [
           {
             "description": "Filters results to role bindings for the users with these comma-separated IDs.",
+            "example": "d1e3a8c1-7d2e-4c5b-9f9a-2f5b3e9c1a44",
             "in": "query",
             "name": "user_id",
             "type": "string",
@@ -272,6 +273,7 @@
           },
           {
             "description": "Filters results to role bindings that grant the roles with these comma-separated IDs.",
+            "example": "e893d835-ada1-4b5a-b416-212779e2e7c5",
             "in": "query",
             "name": "role_id",
             "type": "string",
@@ -290,6 +292,7 @@
           },
           {
             "description": "Filters results to role bindings that apply to the organization or project with this ID. Requires `scope_type`.",
+            "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
             "in": "query",
             "name": "scope_object_id",
             "type": "string",
@@ -297,6 +300,7 @@
           },
           {
             "description": "Filters results to role bindings for the principals with these comma-separated IDs, as role bindings return them in\n`principal_id`. Requires `principal_type`.",
+            "example": "d1e3a8c1-7d2e-4c5b-9f9a-2f5b3e9c1a44",
             "in": "query",
             "name": "principal_id",
             "type": "string",
@@ -1264,6 +1268,7 @@
         "parameters": [
           {
             "description": "ID of the organization that owns the S3 access key.",
+            "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
             "in": "path",
             "name": "org_id",
             "required": true,
@@ -2498,6 +2503,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repositories.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2514,6 +2520,7 @@
           },
           {
             "description": "Number of results to return per page.",
+            "example": 50,
             "format": "int32",
             "in": "query",
             "name": "page_size",
@@ -2563,6 +2570,7 @@
         "parameters": [
           {
             "description": "ID of the project to create the repository in.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2608,6 +2616,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2624,6 +2633,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
+            "example": "us-east1",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -2658,6 +2668,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2674,6 +2685,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
+            "example": "us-east1",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -2709,6 +2721,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2762,6 +2775,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2786,6 +2800,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
+            "example": "us-east1",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -2820,6 +2835,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2836,6 +2852,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
+            "example": "us-east1",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -2851,6 +2868,7 @@
           },
           {
             "description": "Number of results to return per page.",
+            "example": 50,
             "format": "int32",
             "in": "query",
             "name": "page_size",
@@ -2902,6 +2920,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2940,6 +2959,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
+            "example": "us-east1",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -2974,6 +2994,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -3005,6 +3026,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
+            "example": "us-east1",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -3020,6 +3042,7 @@
           },
           {
             "description": "Number of results to return per page.",
+            "example": 50,
             "format": "int32",
             "in": "query",
             "name": "page_size",
@@ -3071,6 +3094,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -3087,6 +3111,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
+            "example": "us-east1",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -4687,6 +4712,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -4718,6 +4744,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -4762,6 +4789,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -4804,6 +4832,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -4853,6 +4882,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -4908,6 +4938,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -4941,6 +4972,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -4974,6 +5006,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5031,6 +5064,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5039,6 +5073,7 @@
           },
           {
             "description": "ID of the operation.",
+            "example": "9d968701-ab8b-4ac8-b8cb-68e68eca21e3",
             "in": "path",
             "name": "operation_id",
             "required": true,
@@ -5075,6 +5110,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5109,6 +5145,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5142,6 +5179,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5189,6 +5227,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5236,6 +5275,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the deployments.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5268,6 +5308,7 @@
         "parameters": [
           {
             "description": "ID of the project to deploy the adapter in.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5316,6 +5357,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the deployment.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5358,6 +5400,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the deployment.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5402,6 +5445,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5434,6 +5478,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5478,6 +5523,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5535,6 +5581,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5543,6 +5590,7 @@
           },
           {
             "description": "ID of the operation.",
+            "example": "9d968701-ab8b-4ac8-b8cb-68e68eca21e3",
             "in": "path",
             "name": "operation_id",
             "required": true,
@@ -5579,6 +5627,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5621,6 +5670,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5663,6 +5713,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5718,6 +5769,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5762,6 +5814,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5807,6 +5860,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5851,6 +5905,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -11090,6 +11145,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the disks.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -11098,6 +11154,9 @@
           },
           {
             "description": "Filters results to disks with these IDs.",
+            "example": [
+              "09ae8411-0fbb-411c-898c-2b8f19622ae1"
+            ],
             "in": "query",
             "items": {
               "type": "string"
@@ -11108,6 +11167,7 @@
           },
           {
             "description": "Filters results to disks in this location.",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -12993,6 +13053,7 @@
       "properties": {
         "ib_partition_id": {
           "description": "Deprecated: Use transport_partition_id instead.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "IBPartitionID"
         },
@@ -13010,7 +13071,7 @@
         },
         "transport_partition_id": {
           "description": "ID of the Infiniband or RoCE partition to create the VMs in, if a transport type was\nspecified. Must be in the same location as the VMs.",
-          "example": "09ae8411-0fbb-411c-898c-2b8f19622ae1",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "TransportPartitionID"
         }
@@ -13077,6 +13138,7 @@
         },
         "nvlink_domain_id": {
           "description": "ID of the NVLink domain to create the VMs in.",
+          "example": "550e8400-e29b-41d4-a716-446655440000",
           "type": "string",
           "x-go-name": "NvlinkDomainID"
         },
@@ -13573,11 +13635,13 @@
         },
         "org_id": {
           "description": "Owning organization ID.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "OrgID"
         },
         "project_id": {
           "description": "Owning project ID.",
+          "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
           "type": "string",
           "x-go-name": "ProjectID"
         },
@@ -13791,6 +13855,7 @@
         },
         "operation_id": {
           "description": "ID of the operation that tracks this request.",
+          "example": "9d968701-ab8b-4ac8-b8cb-68e68eca21e3",
           "type": "string",
           "x-go-name": "OperationID"
         },
@@ -13982,6 +14047,9 @@
         },
         "vm_ids": {
           "description": "IDs of the VMs to migrate. At most one of vm_id or vm_ids may be specified. If neither is,\nevery VM in the project is migrated instead.",
+          "example": [
+            "53f9c6f7-b7ec-4041-a790-b684ce14e2ae"
+          ],
           "items": {
             "type": "string"
           },
@@ -14747,6 +14815,7 @@
         },
         "organization_id": {
           "description": "ID of the organization.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "OrganizationID"
         },
@@ -14763,6 +14832,7 @@
         },
         "region": {
           "description": "Region the entry applies to, or `global` for the entry that covers all regions.",
+          "example": "us-east1",
           "type": "string",
           "x-go-name": "Region"
         },
@@ -14792,6 +14862,7 @@
         },
         "organization_id": {
           "description": "ID of the organization.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "OrganizationID"
         },
@@ -14814,6 +14885,7 @@
         },
         "region": {
           "description": "Region the entry applies to.",
+          "example": "us-east1",
           "type": "string",
           "x-go-name": "Region"
         },
@@ -15081,23 +15153,25 @@
         },
         "ib_network_id": {
           "description": "Deprecated: use `transport_network_id`, which has the same value.",
+          "example": "845a5cb1-2a83-46f2-88d1-1dfae0e59a7b",
           "type": "string",
           "x-go-name": "IBNetworkID"
         },
         "ib_partition_id": {
           "description": "Deprecated: use `transport_partition_id`, which has the same value.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "IBPartitionID"
         },
         "transport_network_id": {
           "description": "ID of the transport network the host channel adapter is attached to.",
-          "example": "ca39e669-47ee-456b-968d-303234fbf99f",
+          "example": "845a5cb1-2a83-46f2-88d1-1dfae0e59a7b",
           "type": "string",
           "x-go-name": "TransportNetworkID"
         },
         "transport_partition_id": {
           "description": "ID of the transport partition the host channel adapter is attached to.",
-          "example": "ca39e669-47ee-456b-968d-303234fbf99f",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "TransportPartitionID"
         },
@@ -15682,6 +15756,7 @@
         },
         "ib_partition_id": {
           "description": "Deprecated: use `transport_partition_id`, which has the same value.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "IBPartition"
         },
@@ -15789,7 +15864,7 @@
         },
         "transport_partition_id": {
           "description": "IB or RoCE partition to use for all VMs created from this instance template.\nOnly used for transport-enabled VM types. Empty if template has no location.",
-          "example": "09ae8411-0fbb-411c-898c-2b8f19622ae1",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "TransportPartitionID"
         },
@@ -15843,6 +15918,7 @@
         },
         "ib_partition_id": {
           "description": "Deprecated: Use transport_partition_id instead.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "IBPartition"
         },
@@ -15931,7 +16007,7 @@
         },
         "transport_partition_id": {
           "description": "IB or RoCE partition to use for all VMs created from this instance template.\nShould only be provided for transport-enabled VM types.\nThis is location-specific and must be provided if location is provided.",
-          "example": "09ae8411-0fbb-411c-898c-2b8f19622ae1",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "TransportPartitionID"
         },
@@ -16044,6 +16120,7 @@
         },
         "nvlink_domain_id": {
           "description": "ID of the NVLink domain the VM belongs to, if any.",
+          "example": "550e8400-e29b-41d4-a716-446655440000",
           "type": "string",
           "x-go-name": "NvlinkDomainID"
         },
@@ -16342,6 +16419,7 @@
         },
         "nvlink_domain_id": {
           "description": "ID of the NVLink domain to create the VM in.",
+          "example": "550e8400-e29b-41d4-a716-446655440000",
           "type": "string",
           "x-go-name": "NvlinkDomainID"
         },
@@ -17930,6 +18008,7 @@
         },
         "ib_partition_id": {
           "description": "Deprecated: Use transport_partition_id instead.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "IBPartitionID"
         },
@@ -18023,7 +18102,7 @@
         },
         "transport_partition_id": {
           "description": "ID of the InfiniBand or RoCE partition to create the node pool in. Must be in the\nlocation of the cluster if specified.",
-          "example": "b1f86d1b-42d2-490d-adb0-cc1029abf653",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "TransportPartitionID"
         },
@@ -18300,6 +18379,9 @@
         },
         "reservation_id": {
           "description": "IDs of the organization's reservations, limited to `product_line` when it's set. Includes reservations that aren't\nin effect, such as expired ones.",
+          "example": [
+            "804bf3a2-81f2-4d78-9a9e-dc6a55ed33d8"
+          ],
           "items": {
             "type": "string"
           },
@@ -19414,6 +19496,7 @@
         },
         "project_id": {
           "description": "ID of the project that owns the deployment.",
+          "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
           "type": "string",
           "x-go-name": "ProjectID"
         },
@@ -20357,11 +20440,13 @@
       "properties": {
         "ib_partition_id": {
           "description": "Deprecated: Use transport_partition_id instead.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "IBPartitionID"
         },
         "transport_partition_id": {
           "description": "ID of the transport partition to assign the host channel adapter to.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "TransportPartitionID"
         }
@@ -21018,6 +21103,7 @@
         },
         "org_id": {
           "description": "ID of the organization that owns the role.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "OrgID"
         },
@@ -21042,6 +21128,7 @@
       "properties": {
         "customer_id": {
           "description": "For a user, the same value as `principal_id`; empty for other principals, such as service accounts. Use\n`principal_id` and `principal_type` instead.",
+          "example": "d1e3a8c1-7d2e-4c5b-9f9a-2f5b3e9c1a44",
           "type": "string",
           "x-go-name": "CustomerID"
         },
@@ -21052,6 +21139,7 @@
         },
         "principal_id": {
           "description": "ID of the principal the role is granted to. For a service account, it's the service account's ID. For a user, it's\nthe same value as `customer_id`, not the user's ID.",
+          "example": "d1e3a8c1-7d2e-4c5b-9f9a-2f5b3e9c1a44",
           "type": "string",
           "x-go-name": "PrincipalID"
         },
@@ -21066,6 +21154,7 @@
         },
         "role_id": {
           "description": "ID of the role the binding grants.",
+          "example": "e893d835-ada1-4b5a-b416-212779e2e7c5",
           "type": "string",
           "x-go-name": "RoleID"
         },
@@ -21076,6 +21165,7 @@
         },
         "scope_object_id": {
           "description": "ID of the organization or project the binding applies to.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "ScopeObjectID"
         },
@@ -21103,16 +21193,19 @@
       "properties": {
         "customer_id": {
           "description": "ID of the user in the path, as the user's role bindings return it in `customer_id`, not the user ID.",
+          "example": "d1e3a8c1-7d2e-4c5b-9f9a-2f5b3e9c1a44",
           "type": "string",
           "x-go-name": "CustomerID"
         },
         "role_id": {
           "description": "ID of the role to grant.",
+          "example": "e893d835-ada1-4b5a-b416-212779e2e7c5",
           "type": "string",
           "x-go-name": "RoleID"
         },
         "scope_object_id": {
           "description": "ID of the resource the binding applies to: your organization's ID for `org`, or the ID of one of its projects for\n`project`.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "ScopeObjectID"
         },
@@ -21554,6 +21647,7 @@
         },
         "org_id": {
           "description": "ID of the organization that owns the SSO provider.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "OrganizationID"
         },
@@ -21837,11 +21931,13 @@
       "properties": {
         "role_id": {
           "description": "ID of the role to grant. A service account can't have the `org-admin` role.",
+          "example": "e893d835-ada1-4b5a-b416-212779e2e7c5",
           "type": "string",
           "x-go-name": "RoleID"
         },
         "scope_object_id": {
           "description": "ID of the resource the binding applies to: your organization's ID for `org`, or the ID of one of its projects for\n`project`.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "ScopeObjectID"
         },
@@ -21952,6 +22048,7 @@
         },
         "subnet_id": {
           "description": "The ID of the subnet to deploy the Slurm cluster into.",
+          "example": "cc83ce7b-685c-4775-bdf9-d9fe1fe6b782",
           "type": "string",
           "x-go-name": "SubnetID"
         }
@@ -22102,11 +22199,13 @@
         },
         "subnet_id": {
           "description": "Subnet ID of the nodeset.",
+          "example": "cc83ce7b-685c-4775-bdf9-d9fe1fe6b782",
           "type": "string",
           "x-go-name": "SubnetID"
         },
         "transport_partition_id": {
           "description": "Transport Partition ID of the nodeset.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "TransportPartitionID"
         },
@@ -22491,6 +22590,7 @@
       "properties": {
         "operation_id": {
           "description": "ID of the operation that tracks this request.",
+          "example": "9d968701-ab8b-4ac8-b8cb-68e68eca21e3",
           "type": "string",
           "x-go-name": "OperationID"
         },
