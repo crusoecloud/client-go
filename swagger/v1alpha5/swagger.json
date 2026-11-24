@@ -13594,7 +13594,9 @@
       "properties": {
         "tags": {
           "description": "New set of tags to associate with the custom image.",
-          "example": "[latest]",
+          "example": [
+            "latest"
+          ],
           "items": {
             "type": "string"
           },
@@ -13646,7 +13648,10 @@
         },
         "tags": {
           "description": "Tags to associate with the new custom image.",
-          "example": "22.04,latest",
+          "example": [
+            "22.04",
+            "latest"
+          ],
           "items": {
             "type": "string"
           },
@@ -15396,7 +15401,10 @@
         },
         "locations": {
           "description": "Locations where the image is available.",
-          "example": "[us-east1, us-northcentral1]",
+          "example": [
+            "us-east1",
+            "us-northcentral1"
+          ],
           "items": {
             "type": "string"
           },
@@ -15411,7 +15419,10 @@
         },
         "supported_product_lines": {
           "description": "Product lines this image supports — instance types without their size suffix\n(e.g. \"h100-80gb-sxm-ib\" covers all h100-80gb-sxm-ib.Nx sizes). The values match\nthe product_line query filter. Omitted when no mapping is known (e.g. custom images).",
-          "example": "[h100-80gb-sxm, h100-80gb-sxm-ib]",
+          "example": [
+            "h100-80gb-sxm",
+            "h100-80gb-sxm-ib"
+          ],
           "items": {
             "type": "string"
           },
@@ -15420,7 +15431,10 @@
         },
         "tags": {
           "description": "Tags associated with the image.",
-          "example": "[20.4, latest]",
+          "example": [
+            "20.4",
+            "latest"
+          ],
           "items": {
             "type": "string"
           },
@@ -16108,7 +16122,18 @@
       "properties": {
         "attach_disks": {
           "description": "Disks to attach to the VM.",
-          "example": "[{disk_id: \"09ae8411-0fbb-411c-898c-2b8f19622ae1\", mode: \"read-write\", attachment_type: \"data\"}, {disk_id: \"b1f86d1b-42d2-490d-adb0-cc1029abf653\", mode: \"read-only\", attachment_type: \"data\"}]",
+          "example": [
+            {
+              "attachment_type": "data",
+              "disk_id": "09ae8411-0fbb-411c-898c-2b8f19622ae1",
+              "mode": "read-write"
+            },
+            {
+              "attachment_type": "data",
+              "disk_id": "b1f86d1b-42d2-490d-adb0-cc1029abf653",
+              "mode": "read-only"
+            }
+          ],
           "items": {
             "$ref": "#/definitions/DiskAttachment"
           },
@@ -16233,7 +16258,18 @@
         },
         "disks": {
           "description": "Disks to attach to the new VM.",
-          "example": "[{disk_id: \"09ae8411-0fbb-411c-898c-2b8f19622ae1\", mode: \"read-write\", attachment_type: \"data\"},",
+          "example": [
+            {
+              "attachment_type": "data",
+              "disk_id": "09ae8411-0fbb-411c-898c-2b8f19622ae1",
+              "mode": "read-write"
+            },
+            {
+              "attachment_type": "data",
+              "disk_id": "b1f86d1b-42d2-490d-adb0-cc1029abf653",
+              "mode": "read-only"
+            }
+          ],
           "items": {
             "$ref": "#/definitions/DiskAttachment"
           },
@@ -19444,7 +19480,9 @@
         },
         "protocols": {
           "description": "Network protocols the load balancer handles. One of: tcp, udp.",
-          "example": "[tcp]",
+          "example": [
+            "tcp"
+          ],
           "items": {
             "type": "string"
           },
@@ -19556,7 +19594,9 @@
         },
         "protocols": {
           "description": "Network protocols the load balancer handles. Currently only one of: tcp, udp.",
-          "example": "[tcp]",
+          "example": [
+            "tcp"
+          ],
           "items": {
             "type": "string"
           },
@@ -19649,7 +19689,9 @@
         },
         "locations": {
           "description": "Region names of where the action is performed if applicable",
-          "example": "us-east1",
+          "example": [
+            "us-east1"
+          ],
           "items": {
             "type": "string"
           },
@@ -19700,7 +19742,10 @@
         },
         "target_ids": {
           "description": "The targets of the action",
-          "example": "e384a1de-81f8-4cb2-b312-a7d88a9bf9cb,6ac4d027-ee2a-4c0c-9b6f-e8638a7ae867",
+          "example": [
+            "e384a1de-81f8-4cb2-b312-a7d88a9bf9cb",
+            "6ac4d027-ee2a-4c0c-9b6f-e8638a7ae867"
+          ],
           "items": {
             "type": "string"
           },
@@ -19709,7 +19754,10 @@
         },
         "target_names": {
           "description": "The target names of the action",
-          "example": "vm-test-1,vm-test-2",
+          "example": [
+            "vm-test-1",
+            "vm-test-2"
+          ],
           "items": {
             "type": "string"
           },
@@ -20803,7 +20851,9 @@
         },
         "locations": {
           "description": "Regions the reservation applies to. Empty when it applies to all regions.",
-          "example": "\"us-east1\"",
+          "example": [
+            "us-east1"
+          ],
           "items": {
             "type": "string"
           },
@@ -20824,7 +20874,9 @@
         },
         "projects": {
           "description": "IDs of the projects the reservation applies to.",
-          "example": "\"1a8ebda8-3c68-4ba6-adf6-961c3ec53748\"",
+          "example": [
+            "1a8ebda8-3c68-4ba6-adf6-961c3ec53748"
+          ],
           "items": {
             "type": "string"
           },
@@ -20853,7 +20905,10 @@
         },
         "vm_ids": {
           "description": "IDs of the VMs attached to the reservation.",
-          "example": "1a8ebda8-3c68-4ba6-adf6-961c3ec53748,6f70a988-fac6-4a9c-ae26-cb016d7bec72",
+          "example": [
+            "1a8ebda8-3c68-4ba6-adf6-961c3ec53748",
+            "6f70a988-fac6-4a9c-ae26-cb016d7bec72"
+          ],
           "items": {
             "type": "string"
           },
@@ -22515,7 +22570,9 @@
         },
         "user_ids": {
           "description": "IDs of the users to update. They must be in your organization.",
-          "example": "d62a74a8-e14e-41fd-81b6-9983f7ab9ba8",
+          "example": [
+            "d62a74a8-e14e-41fd-81b6-9983f7ab9ba8"
+          ],
           "items": {
             "type": "string"
           },
@@ -22720,7 +22777,11 @@
         },
         "destination_ports": {
           "description": "Destination ports the rule matches. Each entry is a single port or a port range (for example, 3000-8080).",
-          "example": "[80, 443, 3000-8080]",
+          "example": [
+            "80",
+            "443",
+            "3000-8080"
+          ],
           "items": {
             "type": "string"
           },
@@ -22759,7 +22820,10 @@
         },
         "protocols": {
           "description": "Network protocols the rule matches (for example, tcp, udp).",
-          "example": "[tcp, udp]",
+          "example": [
+            "tcp",
+            "udp"
+          ],
           "items": {
             "type": "string"
           },
@@ -22768,7 +22832,11 @@
         },
         "source_ports": {
           "description": "Source ports the rule matches. Each entry is a single port or a port range (for example, 3000-8080).",
-          "example": "[80, 443, 3000-8080]",
+          "example": [
+            "80",
+            "443",
+            "3000-8080"
+          ],
           "items": {
             "type": "string"
           },
@@ -22821,7 +22889,11 @@
       "properties": {
         "destination_ports": {
           "description": "Destination ports the rule matches. Each entry is a single port or a port range (for example, 3000-8080).\nOmitted or null leaves the destination ports unchanged; an empty list clears them, which a rule\nswitching to icmp requires.",
-          "example": "[80, 443, 3000-8080]",
+          "example": [
+            "80",
+            "443",
+            "3000-8080"
+          ],
           "items": {
             "type": "string"
           },
@@ -22845,7 +22917,10 @@
         },
         "protocols": {
           "description": "Network protocols the rule matches (for example, tcp, udp).",
-          "example": "[tcp, udp]",
+          "example": [
+            "tcp",
+            "udp"
+          ],
           "items": {
             "type": "string"
           },
@@ -22854,7 +22929,11 @@
         },
         "source_ports": {
           "description": "Source ports the rule matches. Each entry is a single port or a port range (for example, 3000-8080).\nOmitted or null leaves the source ports unchanged; an empty list clears them, which a rule\nswitching to icmp requires.",
-          "example": "[80, 443, 3000-8080]",
+          "example": [
+            "80",
+            "443",
+            "3000-8080"
+          ],
           "items": {
             "type": "string"
           },
@@ -22889,7 +22968,11 @@
         },
         "destination_ports": {
           "description": "Destination ports the rule matches. Each entry is a single port or a port range (for example, 3000-8080).",
-          "example": "[80, 443, 3000-8080]",
+          "example": [
+            "80",
+            "443",
+            "3000-8080"
+          ],
           "items": {
             "type": "string"
           },
@@ -22922,7 +23005,10 @@
         },
         "protocols": {
           "description": "Network protocols the rule matches (for example, tcp, udp).",
-          "example": "[tcp, udp]",
+          "example": [
+            "tcp",
+            "udp"
+          ],
           "items": {
             "type": "string"
           },
@@ -22931,7 +23017,11 @@
         },
         "source_ports": {
           "description": "Source ports the rule matches. Each entry is a single port or a port range (for example, 3000-8080).",
-          "example": "[80, 443, 3000-8080]",
+          "example": [
+            "80",
+            "443",
+            "3000-8080"
+          ],
           "items": {
             "type": "string"
           },
@@ -22994,7 +23084,9 @@
         },
         "subnets": {
           "description": "IDs of the subnets that belong to the VPC network. Empty if the network has none.",
-          "example": "[1ce839b7-3fab-46f9-8e54-7a6bb4ac1ffc]",
+          "example": [
+            "1ce839b7-3fab-46f9-8e54-7a6bb4ac1ffc"
+          ],
           "items": {
             "type": "string"
           },
