@@ -10,7 +10,7 @@ package swagger
 
 // InstanceV1 contains identifying information about a vm instance for vms.instances endpoints.
 type InstanceV1 struct {
-	// Billing type of the VM: On-demand, Spot, or PoC. values: On-demand, Spot, PoC
+	// Billing type of the VM: on-demand, reservation, spot, or poc.
 	BillingType string `json:"billing_type,omitempty"`
 	// Always empty. Commitments are no longer supported.
 	CommitmentEnd string `json:"commitment_end,omitempty"`

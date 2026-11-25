@@ -41,6 +41,6 @@ type DeployedModelEntry struct {
 	SupportedParameters []string `json:"supported_parameters,omitempty"`
 	// Tags associated with the model.
 	Tags []string `json:"tags,omitempty"`
-	// Model type (e.g. \"base_model\", \"adapter\").
+	// Type of the model, such as chat or multimodal.
 	Type_ string `json:"type,omitempty"`
 }

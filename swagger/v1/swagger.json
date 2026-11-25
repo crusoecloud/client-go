@@ -13924,7 +13924,7 @@
           "x-go-name": "Tags"
         },
         "type": {
-          "description": "Model type (e.g. \"base_model\", \"adapter\").",
+          "description": "Type of the model, such as chat or multimodal.",
           "example": "chat",
           "type": "string",
           "x-go-name": "Type"
@@ -16150,7 +16150,7 @@
       "description": "InstanceV1 contains identifying information about a vm instance for\nvms.instances endpoints.",
       "properties": {
         "billing_type": {
-          "description": "Billing type of the VM: On-demand, Spot, or PoC.\nvalues: On-demand, Spot, PoC",
+          "description": "Billing type of the VM: on-demand, reservation, spot, or poc.",
           "example": "on-demand",
           "type": "string",
           "x-go-name": "BillingType"
