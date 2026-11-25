@@ -12837,7 +12837,8 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "AutoRemediation": {
-      "description": "AutoRemediation represents the auto remediation action type for an issue.\nexample: REPLACE_NODE\nenum: REPLACE_NODE,OFF",
+      "description": "AutoRemediation represents the auto remediation action type for an issue.\nenum: REPLACE_NODE,OFF",
+      "example": "REPLACE_NODE",
       "type": "string",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
@@ -14115,6 +14116,7 @@
     },
     "DiskModeType": {
       "description": "Access mode a disk is attached with: `read-write` or `read-only`.",
+      "example": "read-write",
       "type": "string",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
@@ -15432,6 +15434,7 @@
         },
         "type": {
           "description": "Type of the sign-in method: `password`, `totp`, `webauthn`, `lookup_secret` (recovery codes), or `oidc`\n(single sign-on, Google, or GitHub).",
+          "example": "password",
           "type": "string",
           "x-go-name": "Type"
         },
@@ -21408,16 +21411,19 @@
     },
     "S3RetentionMode": {
       "description": "Object lock retention mode for an S3 bucket: governance or compliance.\nenum: governance,compliance",
+      "example": "governance",
       "type": "string",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "S3RetentionPeriodUnit": {
       "description": "Unit of measurement for an object lock retention period: days or years.\nenum: days,years",
+      "example": "days",
       "type": "string",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "S3VersioningState": {
       "description": "Versioning state of an S3 bucket: disabled, enabled, or suspended.\nenum: disabled,enabled,suspended",
+      "example": "enabled",
       "type": "string",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
@@ -22851,11 +22857,13 @@
     },
     "UserStateEnum": {
       "description": "UserStateEnum describes high-level state for an authenticated user.",
+      "example": "Logged In",
       "type": "string",
       "x-go-package": "gitlab.com/crusoeenergy/devx/go-utils/gatewayx/authn"
     },
     "VMAttachmentType": {
       "description": "Role a disk plays for the VM it's attached to.",
+      "example": "os",
       "type": "string",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
