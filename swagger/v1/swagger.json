@@ -2514,6 +2514,7 @@
           },
           {
             "description": "Page number of results to return.",
+            "example": 1,
             "format": "int32",
             "in": "query",
             "name": "page",
@@ -2531,6 +2532,7 @@
           },
           {
             "description": "Field to sort the results by.",
+            "example": "name",
             "in": "query",
             "name": "sort_by",
             "type": "string",
@@ -2538,6 +2540,7 @@
           },
           {
             "description": "Order to sort the results in.",
+            "example": "asc",
             "in": "query",
             "name": "sort_order",
             "type": "string",
@@ -2627,6 +2630,7 @@
           },
           {
             "description": "ID of the repository.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -2635,7 +2639,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
-            "example": "us-east1",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -2679,6 +2683,7 @@
           },
           {
             "description": "ID of the repository.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -2687,7 +2692,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
-            "example": "us-east1",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -2732,6 +2737,7 @@
           },
           {
             "description": "ID of the repository.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -2786,6 +2792,7 @@
           },
           {
             "description": "ID of the repository that contains the image.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -2794,6 +2801,7 @@
           },
           {
             "description": "ID of the image to delete.",
+            "example": "my-image",
             "in": "query",
             "name": "image_id",
             "required": true,
@@ -2802,7 +2810,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
-            "example": "us-east1",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -2846,6 +2854,7 @@
           },
           {
             "description": "ID of the repository that contains the images.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -2854,7 +2863,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
-            "example": "us-east1",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -2862,6 +2871,7 @@
           },
           {
             "description": "Page number of results to return.",
+            "example": 1,
             "format": "int32",
             "in": "query",
             "name": "page",
@@ -2879,6 +2889,7 @@
           },
           {
             "description": "Field to sort the results by.",
+            "example": "updated_at",
             "in": "query",
             "name": "sort_by",
             "type": "string",
@@ -2886,6 +2897,7 @@
           },
           {
             "description": "Order to sort the results in.",
+            "example": "desc",
             "in": "query",
             "name": "sort_order",
             "type": "string",
@@ -2931,6 +2943,7 @@
           },
           {
             "description": "ID of the repository that contains the image.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -2939,6 +2952,7 @@
           },
           {
             "description": "ID of the image that contains the manifest.",
+            "example": "my-image",
             "in": "query",
             "name": "image_id",
             "required": true,
@@ -2947,6 +2961,7 @@
           },
           {
             "description": "Tag that points to the manifest to delete. Either tag or digest must be provided, but not both.",
+            "example": "latest",
             "in": "query",
             "name": "tag",
             "type": "string",
@@ -2954,6 +2969,7 @@
           },
           {
             "description": "Digest of the manifest to delete. Either tag or digest must be provided, but not both.",
+            "example": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
             "in": "query",
             "name": "digest",
             "type": "string",
@@ -2961,7 +2977,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
-            "example": "us-east1",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -3005,6 +3021,7 @@
           },
           {
             "description": "ID of the repository that contains the image.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -3013,6 +3030,7 @@
           },
           {
             "description": "ID of the image whose manifests are listed.",
+            "example": "my-image",
             "in": "query",
             "name": "image_id",
             "required": true,
@@ -3021,6 +3039,7 @@
           },
           {
             "description": "Filters results to manifests with a tag that contains this substring.",
+            "example": "v1",
             "in": "query",
             "name": "tag_contains",
             "type": "string",
@@ -3028,7 +3047,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
-            "example": "us-east1",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -3036,6 +3055,7 @@
           },
           {
             "description": "Page number of results to return.",
+            "example": 1,
             "format": "int32",
             "in": "query",
             "name": "page",
@@ -3053,6 +3073,7 @@
           },
           {
             "description": "Field to sort the results by.",
+            "example": "pushed_at",
             "in": "query",
             "name": "sort_by",
             "type": "string",
@@ -3060,6 +3081,7 @@
           },
           {
             "description": "Order to sort the results in.",
+            "example": "desc",
             "in": "query",
             "name": "sort_order",
             "type": "string",
@@ -3105,6 +3127,7 @@
           },
           {
             "description": "ID of the repository.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -3113,7 +3136,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
-            "example": "us-east1",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -4800,6 +4823,7 @@
           },
           {
             "description": "ID of the credential.",
+            "example": "4ece55fc-44b7-4c31-bdc2-c90f7fb1900e",
             "in": "path",
             "name": "id",
             "required": true,
@@ -4843,6 +4867,7 @@
           },
           {
             "description": "ID of the credential.",
+            "example": "4ece55fc-44b7-4c31-bdc2-c90f7fb1900e",
             "in": "path",
             "name": "id",
             "required": true,
@@ -4893,6 +4918,7 @@
           },
           {
             "description": "ID of the credential.",
+            "example": "4ece55fc-44b7-4c31-bdc2-c90f7fb1900e",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5368,6 +5394,7 @@
           },
           {
             "description": "ID of the LoRA adapter deployment.",
+            "example": "8b3394b2-368e-45ef-9f98-7c0c08688366",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5411,6 +5438,7 @@
           },
           {
             "description": "ID of the LoRA adapter deployment.",
+            "example": "8b3394b2-368e-45ef-9f98-7c0c08688366",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5638,6 +5666,7 @@
           },
           {
             "description": "ID of the deployment.",
+            "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5681,6 +5710,7 @@
           },
           {
             "description": "ID of the deployment.",
+            "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5724,6 +5754,7 @@
           },
           {
             "description": "ID of the deployment.",
+            "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5780,6 +5811,7 @@
           },
           {
             "description": "ID of the deployment.",
+            "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5825,6 +5857,7 @@
           },
           {
             "description": "ID of the deployment.",
+            "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5871,6 +5904,7 @@
           },
           {
             "description": "ID of the deployment.",
+            "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
             "in": "path",
             "name": "id",
             "required": true,
@@ -9412,12 +9446,14 @@
         "operationId": "listNvlinkDomains",
         "parameters": [
           {
-            "description": "Project ID",
+            "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "format": "uuid",
             "in": "path",
             "name": "project_id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-go-name": "ProjectID"
           }
         ],
         "responses": {
@@ -11177,6 +11213,9 @@
           },
           {
             "description": "Filters results to disks with these names.",
+            "example": [
+              "my-disk"
+            ],
             "in": "query",
             "items": {
               "type": "string"
@@ -12637,6 +12676,9 @@
         },
         "bindings_to_delete": {
           "description": "IDs of the user's role bindings to delete. A user always needs an `org` binding, so to delete one, create another\nin the same request.",
+          "example": [
+            "7b6e8d2c-9a4f-4d3b-8c1e-5f2a9b8c7d6e"
+          ],
           "items": {
             "type": "string"
           },
@@ -12664,6 +12706,9 @@
         },
         "bindings_to_delete": {
           "description": "IDs of the service account's role bindings to delete.",
+          "example": [
+            "7b6e8d2c-9a4f-4d3b-8c1e-5f2a9b8c7d6e"
+          ],
           "items": {
             "type": "string"
           },
@@ -12975,6 +13020,7 @@
         },
         "last_updated": {
           "description": "When the costs were last computed, as an RFC 3339 timestamp.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "LastUpdated"
         }
@@ -13180,6 +13226,7 @@
       "properties": {
         "token": {
           "description": "Token used to authenticate to the container registry.",
+          "example": "my-crusoe-registry-token",
           "type": "string",
           "x-go-name": "Token"
         }
@@ -13262,6 +13309,7 @@
         },
         "url": {
           "description": "URL at which the image can be accessed.",
+          "example": "registry.us-east1-a.ccr.crusoecloudcompute.com/my-repository.ab4a6b00/my-image",
           "type": "string",
           "x-go-name": "URL"
         }
@@ -13277,11 +13325,13 @@
         },
         "description": {
           "description": "Optional human-readable description.",
+          "example": "Hugging Face token for private models",
           "type": "string",
           "x-go-name": "Description"
         },
         "name": {
           "description": "Name of the credential.",
+          "example": "my-credential",
           "type": "string",
           "x-go-name": "Name"
         }
@@ -13298,21 +13348,25 @@
       "properties": {
         "deployment_name": {
           "description": "User-chosen deployment name.",
+          "example": "my-deployment",
           "type": "string",
           "x-go-name": "DeploymentName"
         },
         "fine_tuned_model": {
           "description": "The fine-tuned model to deploy.",
+          "example": "ftmodel-a094f2b8-b558-4431-a987-6fc316f42474",
           "type": "string",
           "x-go-name": "FineTunedModel"
         },
         "flavor_id": {
           "description": "ID of the flavor (hardware/model shape) to deploy on.",
+          "example": "8c69cb7b-f39b-4179-bf10-bf2b0ae3f026",
           "type": "string",
           "x-go-name": "FlavorID"
         },
         "replicas": {
           "description": "Number of replicas to run.",
+          "example": 2,
           "format": "int32",
           "type": "integer",
           "x-go-name": "Replicas"
@@ -13558,11 +13612,15 @@
       "properties": {
         "client_id": {
           "description": "Client ID of the SSO provider. Required for okta and other providers.",
+          "example": "0oa1b2c3d4e5f6g7h8i9",
           "type": "string",
           "x-go-name": "ClientID"
         },
         "email_domains": {
           "description": "Email domains that use the SSO provider. Required for okta and other providers.",
+          "example": [
+            "example.com"
+          ],
           "items": {
             "type": "string"
           },
@@ -13571,6 +13629,7 @@
         },
         "issuer_uri": {
           "description": "Issuer URI of the SSO provider. Required for okta and other providers.",
+          "example": "https://example.okta.com",
           "type": "string",
           "x-go-name": "IssuerURI"
         },
@@ -13615,6 +13674,7 @@
       "properties": {
         "created_at": {
           "description": "RFC 3339 creation timestamp.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
@@ -13623,16 +13683,19 @@
         },
         "description": {
           "description": "Human-readable description.",
+          "example": "Hugging Face token for private models",
           "type": "string",
           "x-go-name": "Description"
         },
         "id": {
           "description": "Credential ID.",
+          "example": "4ece55fc-44b7-4c31-bdc2-c90f7fb1900e",
           "type": "string",
           "x-go-name": "ID"
         },
         "name": {
           "description": "Name of the credential.",
+          "example": "my-credential",
           "type": "string",
           "x-go-name": "Name"
         },
@@ -13650,11 +13713,13 @@
         },
         "updated_at": {
           "description": "RFC 3339 last-update timestamp.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "UpdatedAt"
         },
         "vendor": {
           "description": "Vendor the credential is for (e.g. \"huggingface\").",
+          "example": "huggingface",
           "type": "string",
           "x-go-name": "Vendor"
         }
@@ -13667,6 +13732,7 @@
       "properties": {
         "token": {
           "description": "Access token, such as a Hugging Face token. Responses mask it, except when you create the credential or get it with `reveal` set to `true`.",
+          "example": "hf_0123456789abcdefghijklmnopqrstuvwx",
           "type": "string",
           "x-go-name": "Token"
         }
@@ -13759,22 +13825,26 @@
         },
         "context_length": {
           "description": "Maximum context length supported by the model.",
+          "example": 1048576,
           "format": "int32",
           "type": "integer",
           "x-go-name": "ContextLength"
         },
         "description": {
           "description": "Human-readable description of the model.",
+          "example": "Model by deepseek-ai - (text-generation) - 304.2B parameters",
           "type": "string",
           "x-go-name": "Description"
         },
         "icon": {
           "description": "URL of the model icon.",
+          "example": "https://huggingface.co/api/organizations/deepseek-ai/avatar",
           "type": "string",
           "x-go-name": "Icon"
         },
         "id": {
           "description": "Model endpoint ID.",
+          "example": "my-model",
           "type": "string",
           "x-go-name": "ID"
         },
@@ -13795,36 +13865,47 @@
         },
         "model_name": {
           "description": "Underlying (served) model name.",
+          "example": "deepseek-ai/DeepSeek-V4-Flash-0731",
           "type": "string",
           "x-go-name": "ModelName"
         },
         "name": {
           "description": "Display name of the model.",
+          "example": "my-model",
           "type": "string",
           "x-go-name": "Name"
         },
         "owned_by": {
           "description": "Owner of the model.",
+          "example": "deepseek-ai",
           "type": "string",
           "x-go-name": "OwnedBy"
         },
         "quantization": {
           "description": "Quantization applied to the model, if any.",
+          "example": "fp8",
           "type": "string",
           "x-go-name": "Quantization"
         },
         "region": {
           "description": "Region the model is served in.",
+          "example": "us-east1-a",
           "type": "string",
           "x-go-name": "Region"
         },
         "status": {
           "description": "Serving status of the model.",
+          "example": "READY",
           "type": "string",
           "x-go-name": "Status"
         },
         "supported_parameters": {
           "description": "Inference parameters supported by the model.",
+          "example": [
+            "min_p",
+            "top_k",
+            "skip_special_tokens"
+          ],
           "items": {
             "type": "string"
           },
@@ -13833,6 +13914,9 @@
         },
         "tags": {
           "description": "Tags associated with the model.",
+          "example": [
+            "text to text"
+          ],
           "items": {
             "type": "string"
           },
@@ -13841,6 +13925,7 @@
         },
         "type": {
           "description": "Model type (e.g. \"base_model\", \"adapter\").",
+          "example": "chat",
           "type": "string",
           "x-go-name": "Type"
         }
@@ -13853,6 +13938,7 @@
       "properties": {
         "id": {
           "description": "ID of the affected deployment.",
+          "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
           "type": "string",
           "x-go-name": "ID"
         },
@@ -13864,6 +13950,7 @@
         },
         "status": {
           "description": "Resulting status.",
+          "example": "creating",
           "type": "string",
           "x-go-name": "Status"
         }
@@ -13876,17 +13963,20 @@
       "properties": {
         "message": {
           "description": "Human-readable progress message.",
+          "example": "Deploying model",
           "type": "string",
           "x-go-name": "Message"
         },
         "percent": {
           "description": "Completion percentage (0-100).",
+          "example": 60,
           "format": "int32",
           "type": "integer",
           "x-go-name": "Percent"
         },
         "updated_at": {
           "description": "RFC 3339 timestamp of the last progress update.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "UpdatedAt"
         }
@@ -14092,6 +14182,7 @@
       "properties": {
         "error": {
           "description": "Set on failure for this VM; other VMs' results are unaffected.",
+          "example": "VM 53f9c6f7-b7ec-4041-a790-b684ce14e2ae already has an active migration in progress",
           "type": "string",
           "x-go-name": "Error"
         },
@@ -14544,11 +14635,13 @@
         },
         "state": {
           "description": "State of the organization, such as `ORGANIZATION_STATE_ACTIVE` or `ORGANIZATION_STATE_SUSPENDED`.",
+          "example": "ORGANIZATION_STATE_ACTIVE",
           "type": "string",
           "x-go-name": "State"
         },
         "state_reason": {
           "description": "Reason for the organization's state, such as `ORGANIZATION_STATE_REASON_PAYMENT_DELINQUENT`.",
+          "example": "ORGANIZATION_STATE_REASON_UNSPECIFIED",
           "type": "string",
           "x-go-name": "StateReason"
         },
@@ -14768,22 +14861,26 @@
       "properties": {
         "instruct_type": {
           "description": "Instruction tuning type (e.g. \"chat\").",
+          "example": "chat",
           "type": "string",
           "x-go-name": "InstructType"
         },
         "modality": {
           "description": "Model modality (e.g. \"text\").",
+          "example": "text",
           "type": "string",
           "x-go-name": "Modality"
         },
         "parameter_count": {
           "description": "Number of model parameters.",
+          "example": 304180418494,
           "format": "int64",
           "type": "integer",
           "x-go-name": "ParameterCount"
         },
         "tokenizer": {
           "description": "Tokenizer identifier.",
+          "example": "transformers",
           "type": "string",
           "x-go-name": "Tokenizer"
         }
@@ -14796,23 +14893,27 @@
       "properties": {
         "event_time": {
           "description": "When these values took effect, in RFC 3339 format.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "EventTime"
         },
         "global_capacity": {
           "description": "Number of reserved GPUs for the product line that aren't tied to a single region.",
+          "example": 0,
           "format": "int64",
           "type": "integer",
           "x-go-name": "GlobalCapacity"
         },
         "gpu_usage": {
           "description": "Number of GPUs in use in the region. In `global` entries, the number in use beyond the regional reserved capacity,\nacross all regions.",
+          "example": 72,
           "format": "int64",
           "type": "integer",
           "x-go-name": "GPUUsage"
         },
         "on_demand_count": {
           "description": "Number of GPUs in use beyond the regional and global reserved capacity.",
+          "example": 8,
           "format": "int64",
           "type": "integer",
           "x-go-name": "OnDemandCount"
@@ -14825,12 +14926,14 @@
         },
         "price": {
           "description": "Price per GPU hour, in US dollars, of GPU usage beyond the reserved capacity in the region. It's `-1` in `global`\nentries.",
+          "example": 2.5,
           "format": "double",
           "type": "number",
           "x-go-name": "Price"
         },
         "product_line": {
           "description": "Product line the entry applies to.",
+          "example": "h100",
           "type": "string",
           "x-go-name": "ProductLine"
         },
@@ -14842,6 +14945,7 @@
         },
         "regional_capacity": {
           "description": "Number of reserved GPUs tied to the region. It's `0` in `global` entries.",
+          "example": 64,
           "format": "int64",
           "type": "integer",
           "x-go-name": "RegionalCapacity"
@@ -14855,11 +14959,13 @@
       "properties": {
         "event_time": {
           "description": "When these values took effect, in RFC 3339 format.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "EventTime"
         },
         "global_reservation_capacity": {
           "description": "Number of reserved GPUs for the product line that aren't tied to a single region.",
+          "example": 0,
           "format": "int64",
           "type": "integer",
           "x-go-name": "GlobalCapacity"
@@ -14872,18 +14978,21 @@
         },
         "overage_count": {
           "description": "Number of GPUs in use beyond the regional and global reserved capacity. Omitted when zero.",
+          "example": 8,
           "format": "int64",
           "type": "integer",
           "x-go-name": "OnDemandCount"
         },
         "price": {
           "description": "Price per GPU hour, in US dollars, of GPU usage beyond the reserved capacity in the region.",
+          "example": 2.5,
           "format": "double",
           "type": "number",
           "x-go-name": "Price"
         },
         "product_line": {
           "description": "Product line the entry applies to.",
+          "example": "h100",
           "type": "string",
           "x-go-name": "ProductLine"
         },
@@ -14895,12 +15004,14 @@
         },
         "regional_reservation_capacity": {
           "description": "Number of reserved GPUs tied to the region. Omitted when zero.",
+          "example": 64,
           "format": "int64",
           "type": "integer",
           "x-go-name": "RegionalCapacity"
         },
         "running_compute_unit_count": {
           "description": "Number of GPUs in use in the region.",
+          "example": 72,
           "format": "int64",
           "type": "integer",
           "x-go-name": "GPUUsage"
@@ -15353,6 +15464,7 @@
         },
         "id": {
           "description": "ID of the user.",
+          "example": "d1e3a8c1-7d2e-4c5b-9f9a-2f5b3e9c1a44",
           "type": "string",
           "x-go-name": "ID"
         },
@@ -16039,16 +16151,19 @@
       "properties": {
         "billing_type": {
           "description": "Billing type of the VM: On-demand, Spot, or PoC.\nvalues: On-demand, Spot, PoC",
+          "example": "on-demand",
           "type": "string",
           "x-go-name": "BillingType"
         },
         "commitment_end": {
           "description": "Always empty. Commitments are no longer supported.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "CommitmentEnd"
         },
         "commitment_period": {
           "description": "commitment is no longer supported",
+          "example": 0,
           "format": "int64",
           "type": "integer",
           "x-go-name": "CommitmentPeriod"
@@ -16288,6 +16403,7 @@
         },
         "commitment_period": {
           "description": "CommitmentPeriod is deprecated, please use reservationID instead",
+          "example": 0,
           "format": "int64",
           "type": "integer",
           "x-go-name": "CommitmentPeriod"
@@ -16338,6 +16454,7 @@
       "properties": {
         "commitment_period": {
           "description": "commitment is no longer supported",
+          "example": 0,
           "format": "int64",
           "type": "integer",
           "x-go-name": "CommitmentPeriod"
@@ -16353,6 +16470,7 @@
         },
         "custom_image": {
           "description": "ID of a custom image to use for the new VM. Either image or custom_image should be supplied, not both.",
+          "example": "my-custom-image:latest",
           "type": "string",
           "x-go-name": "CustomImage"
         },
@@ -16513,36 +16631,43 @@
       "properties": {
         "cluster_address": {
           "description": "Address of the Kubernetes cluster to authenticate to.",
+          "example": "https://my-kubernetes-cluster-e384a1de.us-east1-a.cmk.crusoecloudcompute.com",
           "type": "string",
           "x-go-name": "ClusterAddress"
         },
         "cluster_ca_certificate": {
           "description": "CA certificate of the Kubernetes cluster to authenticate to.",
+          "example": "-----BEGIN CERTIFICATE----- MIIBszCCAVmgAwIBAgIU... -----END CERTIFICATE-----",
           "type": "string",
           "x-go-name": "ClusterCACert"
         },
         "cluster_name": {
           "description": "Name of the Kubernetes cluster to authenticate to.",
+          "example": "my-kubernetes-cluster",
           "type": "string",
           "x-go-name": "ClusterName"
         },
         "kube_config": {
           "description": "Kubeconfig for the Kubernetes cluster to authenticate to.",
+          "example": "{apiVersion: v1, kind: Config, clusters: [{name: my-kubernetes-cluster, cluster: {server: \"https://my-kubernetes-cluster-e384a1de.us-east1-a.cmk.crusoecloudcompute.com\", certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCg==}}], users: [{name: crusoe-client-admin-my-kubernetes-cluster, user: {client-certificate-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCg==, client-key-data: LS0tLS1CRUdJTiBFQyBQUklWQVRFIEtFWS0tLS0tCg==}}], contexts: [{name: my-kubernetes-cluster, context: {cluster: my-kubernetes-cluster, user: crusoe-client-admin-my-kubernetes-cluster}}], current-context: my-kubernetes-cluster}",
           "type": "string",
           "x-go-name": "KubeConfig"
         },
         "user_client_certificate": {
           "description": "Client certificate the user presents to authenticate to the cluster.",
+          "example": "-----BEGIN CERTIFICATE----- MIIC1TCCAb2gAwIBAgIU... -----END CERTIFICATE-----",
           "type": "string",
           "x-go-name": "UserClientCert"
         },
         "user_client_key": {
           "description": "Private key associated with the user's client certificate.",
+          "example": "-----BEGIN EC PRIVATE KEY----- MHcCAQEEIA... -----END EC PRIVATE KEY-----",
           "type": "string",
           "x-go-name": "UserClientKey"
         },
         "user_name": {
           "description": "Name of the authenticating user.",
+          "example": "crusoe-client-admin-my-kubernetes-cluster",
           "type": "string",
           "x-go-name": "UserName"
         }
@@ -17213,11 +17338,18 @@
       "properties": {
         "cluster_version_name": {
           "description": "Version name of the Crusoe Kubernetes cluster image.",
+          "example": "1.34.5-cmk.36",
           "type": "string",
           "x-go-name": "ClusterVersionName"
         },
         "supported_features": {
           "description": "Features supported by this cluster version. Possible values today: \"oidc\",\n\"autoclusters\", \"active_health_checks\". New feature names may be added over time.\nAPI consumers should ignore unrecognized feature names.",
+          "example": [
+            "oidc",
+            "autoclusters",
+            "active_health_checks",
+            "node_taints"
+          ],
           "items": {
             "type": "string"
           },
@@ -17226,6 +17358,9 @@
         },
         "tags": {
           "description": "Tags associated with the version.",
+          "example": [
+            "stable"
+          ],
           "items": {
             "type": "string"
           },
@@ -17312,6 +17447,9 @@
       "properties": {
         "out_of_sync_instances": {
           "description": "IDs of instances that are out of sync with the node pool configuration.",
+          "example": [
+            "53f9c6f7-b7ec-4041-a790-b684ce14e2ae"
+          ],
           "items": {
             "type": "string"
           },
@@ -18194,11 +18332,16 @@
       "properties": {
         "node_pool_version_name": {
           "description": "Version name of the Crusoe Kubernetes node pool image.",
+          "example": "1.34.5-cmk.36",
           "type": "string",
           "x-go-name": "NodePoolVersionName"
         },
         "supported_features": {
           "description": "Features supported by this node pool version. Possible values today: \"node_taints\",\n\"ephemeral_storage_for_containerd\". New feature names may be added over time.\nAPI consumers should ignore unrecognized feature names.",
+          "example": [
+            "ephemeral_storage_for_containerd",
+            "node_taints"
+          ],
           "items": {
             "type": "string"
           },
@@ -18207,6 +18350,9 @@
         },
         "tags": {
           "description": "Tags associated with the version.",
+          "example": [
+            "stable"
+          ],
           "items": {
             "type": "string"
           },
@@ -18484,6 +18630,7 @@
         },
         "next_cursor": {
           "description": "Cursor for the next page of events, if any.",
+          "example": "MTYzODU2MTUxNDAwMDAwMDAwMDoxMDQy",
           "type": "string",
           "x-go-name": "NextCursor"
         }
@@ -19133,11 +19280,13 @@
         },
         "next_page_token": {
           "description": "Next page token.",
+          "example": "MjAyMS0xMi0wM1QxOTo1ODozNFp8NGYxYTliNjYtY2ExMS00NWU2LTg2ZWEtZWJjYjc0NTQ2Zjc3",
           "type": "string",
           "x-go-name": "NextPageToken"
         },
         "prev_page_token": {
           "description": "Previous page token.",
+          "example": "MjAyMS0xMi0wMVQwODoxMjowNVp8MWNmZDUzOTYtMTUyNC00ZDhmLThjMjktNzU4ZWEwYzRmZDZm",
           "type": "string",
           "x-go-name": "PrevPageToken"
         }
@@ -19302,8 +19451,8 @@
         "items": {
           "description": "List of locations where the container registry is available.",
           "example": [
-            "us-east1",
-            "us-northcentral1"
+            "us-east1-a",
+            "us-southcentral1-a"
           ],
           "items": {
             "type": "string"
@@ -19320,6 +19469,10 @@
       "properties": {
         "items": {
           "description": "List of supported upstream registry providers.",
+          "example": [
+            "docker-hub",
+            "github-ghcr"
+          ],
           "items": {
             "type": "string"
           },
@@ -19451,51 +19604,61 @@
       "properties": {
         "cluster_name": {
           "description": "Name of the cluster the adapter is deployed to.",
+          "example": "my-cluster",
           "type": "string",
           "x-go-name": "ClusterName"
         },
         "created_at": {
           "description": "RFC 3339 timestamp when the deployment was created.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
         "endpoint_alias": {
           "description": "Serving alias for the adapter endpoint.",
+          "example": "ft:gemma-4-31b-it:supervised:ad154486",
           "type": "string",
           "x-go-name": "EndpointAlias"
         },
         "evolution_uri": {
           "description": "Evolution artifact URI the adapter weights were fetched from.",
+          "example": "ev://ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab/adapter/checkpoint-300",
           "type": "string",
           "x-go-name": "EvolutionURI"
         },
         "finetuning_job_id": {
           "description": "ID of the fine-tuning job that produced the adapter, if any.",
+          "example": "ftjob-437d2d396df8ff9bda72a154d6b5813e",
           "type": "string",
           "x-go-name": "FinetuningJobID"
         },
         "id": {
           "description": "Unique identifier of the LoRA adapter deployment.",
+          "example": "8b3394b2-368e-45ef-9f98-7c0c08688366",
           "type": "string",
           "x-go-name": "ID"
         },
         "last_error": {
           "description": "Most recent error message, if the deployment failed.",
+          "example": "Failed to download and stage the adapter artifacts. Please retry; contact support if the problem persists.",
           "type": "string",
           "x-go-name": "LastError"
         },
         "loader_service": {
           "description": "The loader service handling the adapter fetch/load.",
+          "example": "foundry",
           "type": "string",
           "x-go-name": "LoaderService"
         },
         "model_id": {
           "description": "The registry model ID of the adapter.",
+          "example": "ftmodel-a094f2b8-b558-4431-a987-6fc316f42474",
           "type": "string",
           "x-go-name": "ModelID"
         },
         "parent_model_name": {
           "description": "Name of the parent base model the adapter is loaded onto.",
+          "example": "google/gemma-4-31b-it",
           "type": "string",
           "x-go-name": "ParentModelName"
         },
@@ -19507,22 +19670,26 @@
         },
         "rank": {
           "description": "LoRA rank of the adapter.",
+          "example": 8,
           "format": "int32",
           "type": "integer",
           "x-go-name": "Rank"
         },
         "serving_endpoint_name": {
           "description": "Internal serving endpoint name.",
+          "example": "google/gemma-4-31b-it",
           "type": "string",
           "x-go-name": "ServingEndpointName"
         },
         "status": {
           "description": "Current lifecycle status of the adapter deployment.\nOne of: pending, downloading, ready, failed, deleting, expired.",
+          "example": "ready",
           "type": "string",
           "x-go-name": "Status"
         },
         "updated_at": {
           "description": "RFC 3339 timestamp when the deployment was last updated.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "UpdatedAt"
         }
@@ -19732,6 +19899,7 @@
       "properties": {
         "model_id": {
           "description": "ID of the fine-tuned model (LoRA adapter) to deploy, as registered in the model registry.",
+          "example": "ftmodel-a094f2b8-b558-4431-a987-6fc316f42474",
           "type": "string",
           "x-go-name": "ModelID"
         }
@@ -19996,6 +20164,7 @@
       "properties": {
         "error": {
           "description": "Set if this VM's migration failed.",
+          "example": "could not attach migration disk for VM 53f9c6f7-b7ec-4041-a790-b684ce14e2ae: context deadline exceeded",
           "type": "string",
           "x-go-name": "Error"
         },
@@ -20054,6 +20223,7 @@
       "properties": {
         "external_dns_name": {
           "description": "External DNS name of the network interface.",
+          "example": "203-0-113-10.us-east1-a.crusoecloudcompute.com",
           "type": "string",
           "x-go-name": "ExternalDNSName"
         },
@@ -20193,6 +20363,7 @@
       "properties": {
         "ca_cert": {
           "description": "PEM-encoded certificate authority certificate used to validate the OIDC server's certificate.",
+          "example": "-----BEGIN CERTIFICATE----- MIIBszCCAVmgAwIBAgIU... -----END CERTIFICATE-----",
           "type": "string",
           "x-go-name": "CACert"
         },
@@ -20252,6 +20423,9 @@
         },
         "infos": {
           "description": "Info-level notes from running the query. Present only when there are notes.",
+          "example": [
+            "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"crusoe_vm_memory_used_bytes\""
+          ],
           "items": {
             "type": "string"
           },
@@ -20266,6 +20440,9 @@
         },
         "warnings": {
           "description": "Warnings from running the query. Present only when there are warnings; the response still includes data.",
+          "example": [
+            "PromQL warning: quantile value should be between 0 and 1, got 1.5"
+          ],
           "items": {
             "type": "string"
           },
@@ -20338,11 +20515,13 @@
       "properties": {
         "error": {
           "description": "Error associated with the operation. Populated if the operation was a\npartial success on a best-effort basis.",
+          "example": "The requested resource is out of stock. Please try again later.",
           "type": "string",
           "x-go-name": "Error"
         },
         "num_vms_created": {
           "description": "Number of VMs (nodes) successfully created by the operation.",
+          "example": 3,
           "format": "int32",
           "type": "integer",
           "x-go-name": "NumVMsCreated"
@@ -20707,6 +20886,7 @@
       "properties": {
         "ActualUsed": {
           "description": "Amount of quota consumed by current usage.",
+          "example": 3,
           "format": "int64",
           "type": "integer"
         },
@@ -20716,6 +20896,7 @@
         },
         "QuotaLimit": {
           "description": "Amount of quota allocated for the resource.",
+          "example": 10,
           "format": "int64",
           "type": "integer"
         }
@@ -20770,11 +20951,13 @@
       "properties": {
         "model_alias": {
           "description": "Current alias of the model.",
+          "example": "my-model",
           "type": "string",
           "x-go-name": "ModelAlias"
         },
         "new_alias": {
           "description": "New alias for the model.",
+          "example": "my-model-v2",
           "type": "string",
           "x-go-name": "NewAlias"
         }
@@ -20791,11 +20974,13 @@
       "properties": {
         "endpoint_id": {
           "description": "The endpoint ID that was renamed.",
+          "example": "deepseek-ai/DeepSeek-V4-Flash-0731",
           "type": "string",
           "x-go-name": "EndpointID"
         },
         "model_alias": {
           "description": "The resulting model alias.",
+          "example": "my-model-v2",
           "type": "string",
           "x-go-name": "ModelAlias"
         }
@@ -20821,7 +21006,7 @@
         },
         "location": {
           "description": "Location the repository is hosted in.",
-          "example": "us-east1",
+          "example": "us-east1-a",
           "type": "string",
           "x-go-name": "Location"
         },
@@ -20833,6 +21018,7 @@
         },
         "mode": {
           "description": "Mode of the repository, which determines how images are stored and served.",
+          "example": "standard",
           "type": "string",
           "x-go-name": "Mode"
         },
@@ -20844,6 +21030,7 @@
         },
         "state": {
           "description": "State of the repository.",
+          "example": "Ready",
           "type": "string",
           "x-go-name": "State"
         },
@@ -20852,6 +21039,7 @@
         },
         "url": {
           "description": "URL at which the repository can be accessed.",
+          "example": "registry.us-east1-a.ccr.crusoecloudcompute.com/my-repository.ab4a6b00",
           "type": "string",
           "x-go-name": "URL"
         }
@@ -20889,7 +21077,7 @@
       "properties": {
         "location": {
           "description": "Location to create the repository in.",
-          "example": "us-east1",
+          "example": "us-east1-a",
           "type": "string",
           "x-go-name": "Location"
         },
@@ -20901,6 +21089,7 @@
         },
         "mode": {
           "description": "Mode for the new repository, which determines how images are stored and served.",
+          "example": "standard",
           "type": "string",
           "x-go-name": "Mode"
         },
@@ -21090,6 +21279,9 @@
       "properties": {
         "allowed_scopes": {
           "description": "Types of resource that bindings of this role can apply to, each `org` or `project`.",
+          "example": [
+            "org"
+          ],
           "items": {
             "type": "string"
           },
@@ -21098,11 +21290,13 @@
         },
         "description": {
           "description": "Description of the role.",
+          "example": "Can manage all users, billing and resources across all projects",
           "type": "string",
           "x-go-name": "Description"
         },
         "id": {
           "description": "ID of the role.",
+          "example": "e893d835-ada1-4b5a-b416-212779e2e7c5",
           "type": "string",
           "x-go-name": "ID"
         },
@@ -21114,6 +21308,7 @@
         },
         "role_name": {
           "description": "Name of the role.",
+          "example": "org-admin",
           "type": "string",
           "x-go-name": "RoleName"
         }
@@ -21139,6 +21334,7 @@
         },
         "id": {
           "description": "ID of the role binding.",
+          "example": "7b6e8d2c-9a4f-4d3b-8c1e-5f2a9b8c7d6e",
           "type": "string",
           "x-go-name": "ID"
         },
@@ -21165,6 +21361,7 @@
         },
         "role_name": {
           "description": "Name of the role the binding grants.",
+          "example": "org-admin",
           "type": "string",
           "x-go-name": "RoleName"
         },
@@ -21176,6 +21373,7 @@
         },
         "scope_type": {
           "description": "Type of resource the binding applies to: `org` or `project`.",
+          "example": "org",
           "type": "string",
           "x-go-name": "ScopeType"
         }
@@ -21480,6 +21678,9 @@
         },
         "token_ids": {
           "description": "IDs of the SCIM integration's tokens.",
+          "example": [
+            "856f9ab9-7d2f-4194-9285-1e9e6f4d7d1a"
+          ],
           "items": {
             "type": "string"
           },
@@ -21494,6 +21695,7 @@
         },
         "user_count": {
           "description": "UserCount is the number of users provisioned via this SCIM integration.",
+          "example": 3,
           "format": "int32",
           "type": "integer",
           "x-go-name": "UserCount"
@@ -21627,16 +21829,21 @@
       "properties": {
         "client_id": {
           "description": "Client ID of the SSO provider. Empty for google providers.",
+          "example": "0oa1b2c3d4e5f6g7h8i9",
           "type": "string",
           "x-go-name": "ClientID"
         },
         "created_at": {
           "description": "When the SSO provider was created.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
         "email_domains": {
           "description": "Email domains that use the SSO provider. Empty for google providers.",
+          "example": [
+            "example.com"
+          ],
           "items": {
             "type": "string"
           },
@@ -21645,11 +21852,13 @@
         },
         "id": {
           "description": "ID of the SSO provider.",
+          "example": "0a5ee13d-b8f1-4232-bb81-d8a43b9d1fc6",
           "type": "string",
           "x-go-name": "ID"
         },
         "issuer_uri": {
           "description": "Issuer URI of the SSO provider. Empty for google providers.",
+          "example": "https://example.okta.com",
           "type": "string",
           "x-go-name": "IssuerURI"
         },
@@ -21687,26 +21896,31 @@
       "properties": {
         "event_type": {
           "description": "Event type identifier.",
+          "example": "deployment_created",
           "type": "string",
           "x-go-name": "EventType"
         },
         "message": {
           "description": "Human-readable event message.",
+          "example": "Created \"my-deployment\" with 2 replicas",
           "type": "string",
           "x-go-name": "Message"
         },
         "timestamp": {
           "description": "RFC 3339 timestamp of the event.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "Timestamp"
         },
         "title": {
           "description": "Short event title.",
+          "example": "Deployment created",
           "type": "string",
           "x-go-name": "Title"
         },
         "updated_by": {
           "description": "Identity that triggered the event.",
+          "example": "user@example.com",
           "type": "string",
           "x-go-name": "UpdatedBy"
         }
@@ -21719,84 +21933,100 @@
       "properties": {
         "available_replicas": {
           "description": "Currently available replicas.",
+          "example": 2,
           "format": "int32",
           "type": "integer",
           "x-go-name": "AvailableReplicas"
         },
         "context_length": {
           "description": "Context length of the model.",
+          "example": 1048576,
           "format": "int32",
           "type": "integer",
           "x-go-name": "ContextLength"
         },
         "created_at": {
           "description": "RFC 3339 creation timestamp.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
         "created_by": {
           "description": "Identity that created the deployment.",
+          "example": "user@example.com",
           "type": "string",
           "x-go-name": "CreatedBy"
         },
         "deployment_name": {
           "description": "User-chosen deployment name.",
+          "example": "my-deployment",
           "type": "string",
           "x-go-name": "DeploymentName"
         },
         "fine_tuned_model": {
           "description": "The fine-tuned model being served.",
+          "example": "ftmodel-a094f2b8-b558-4431-a987-6fc316f42474",
           "type": "string",
           "x-go-name": "FineTunedModel"
         },
         "flavor_type": {
           "description": "Flavor type in use.",
+          "example": "balanced",
           "type": "string",
           "x-go-name": "FlavorType"
         },
         "gpu_type": {
           "description": "GPU type in use.",
+          "example": "h200",
           "type": "string",
           "x-go-name": "GpuType"
         },
         "gpus_per_replica": {
           "description": "GPUs per replica.",
+          "example": 8,
           "format": "int32",
           "type": "integer",
           "x-go-name": "GpusPerReplica"
         },
         "hourly_cost": {
           "description": "Hourly cost, as a decimal string.",
+          "example": "96",
           "type": "string",
           "x-go-name": "HourlyCost"
         },
         "id": {
           "description": "Deployment ID.",
+          "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
           "type": "string",
           "x-go-name": "ID"
         },
         "model": {
           "description": "The underlying model.",
+          "example": "deepseek-ai/DeepSeek-V4-Flash-0731",
           "type": "string",
           "x-go-name": "Model"
         },
         "provider": {
           "description": "Serving provider.",
+          "example": "deepseek-ai",
           "type": "string",
           "x-go-name": "Provider"
         },
         "quantization": {
           "description": "Quantization applied, if any.",
+          "example": "FP4",
           "type": "string",
           "x-go-name": "Quantization"
         },
         "status": {
           "description": "Deployment status.",
+          "example": "ready",
           "type": "string",
           "x-go-name": "Status"
         },
         "target_replicas": {
           "description": "Target replica count.",
+          "example": 2,
           "format": "int32",
           "type": "integer",
           "x-go-name": "TargetReplicas"
@@ -21810,69 +22040,82 @@
       "properties": {
         "available_replicas": {
           "description": "Currently available replicas.",
+          "example": 2,
           "format": "int32",
           "type": "integer",
           "x-go-name": "AvailableReplicas"
         },
         "context_length": {
           "description": "Context length of the model.",
+          "example": 1048576,
           "format": "int32",
           "type": "integer",
           "x-go-name": "ContextLength"
         },
         "created_at": {
           "description": "RFC 3339 creation timestamp.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
         "created_by": {
           "description": "Identity that created the deployment.",
+          "example": "user@example.com",
           "type": "string",
           "x-go-name": "CreatedBy"
         },
         "deployment_name": {
           "description": "User-chosen deployment name.",
+          "example": "my-deployment",
           "type": "string",
           "x-go-name": "DeploymentName"
         },
         "fine_tuned_model": {
           "description": "The fine-tuned model being served.",
+          "example": "ftmodel-a094f2b8-b558-4431-a987-6fc316f42474",
           "type": "string",
           "x-go-name": "FineTunedModel"
         },
         "gpu_type": {
           "description": "GPU type in use.",
+          "example": "h200",
           "type": "string",
           "x-go-name": "GpuType"
         },
         "gpus_per_replica": {
           "description": "GPUs per replica.",
+          "example": 8,
           "format": "int32",
           "type": "integer",
           "x-go-name": "GpusPerReplica"
         },
         "id": {
           "description": "Deployment ID.",
+          "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
           "type": "string",
           "x-go-name": "ID"
         },
         "model": {
           "description": "The underlying model.",
+          "example": "deepseek-ai/DeepSeek-V4-Flash-0731",
           "type": "string",
           "x-go-name": "Model"
         },
         "quantization": {
           "description": "Quantization applied, if any.",
+          "example": "FP4",
           "type": "string",
           "x-go-name": "Quantization"
         },
         "status": {
           "description": "Deployment status.",
+          "example": "ready",
           "type": "string",
           "x-go-name": "Status"
         },
         "target_replicas": {
           "description": "Target replica count.",
+          "example": 2,
           "format": "int32",
           "type": "integer",
           "x-go-name": "TargetReplicas"
@@ -21886,22 +22129,26 @@
       "properties": {
         "flavor_type": {
           "description": "Flavor type identifier.",
+          "example": "balanced",
           "type": "string",
           "x-go-name": "FlavorType"
         },
         "gpu_type": {
           "description": "GPU type used by this flavor.",
+          "example": "h200",
           "type": "string",
           "x-go-name": "GpuType"
         },
         "gpus_per_instance": {
           "description": "GPUs per instance.",
+          "example": 8,
           "format": "int32",
           "type": "integer",
           "x-go-name": "GpusPerInstance"
         },
         "id": {
           "description": "Flavor ID.",
+          "example": "8c69cb7b-f39b-4179-bf10-bf2b0ae3f026",
           "type": "string",
           "x-go-name": "ID"
         },
@@ -21912,21 +22159,25 @@
         },
         "model_name": {
           "description": "Model this flavor serves.",
+          "example": "deepseek-ai/DeepSeek-V4-Flash-0731",
           "type": "string",
           "x-go-name": "ModelName"
         },
         "price_per_hour": {
           "description": "Hourly price, as a decimal string.",
+          "example": "48",
           "type": "string",
           "x-go-name": "PricePerHour"
         },
         "provider": {
           "description": "Provider serving this flavor.",
+          "example": "deepseek-ai",
           "type": "string",
           "x-go-name": "Provider"
         },
         "quantization": {
           "description": "Quantization applied, if any.",
+          "example": "FP4",
           "type": "string",
           "x-go-name": "Quantization"
         }
@@ -21979,6 +22230,7 @@
           "properties": {
             "created_at": {
               "description": "Created at timestamp of the cluster.",
+              "example": "2021-12-03T19:58:34Z",
               "type": "string",
               "x-go-name": "CreatedAt"
             },
@@ -21990,11 +22242,13 @@
             },
             "updated_at": {
               "description": "Updated at timestamp of the cluster.",
+              "example": "2021-12-03T19:58:34Z",
               "type": "string",
               "x-go-name": "UpdatedAt"
             },
             "version": {
               "description": "Version of the cluster.",
+              "example": "25.11.2",
               "type": "string",
               "x-go-name": "Version"
             }
@@ -22014,6 +22268,7 @@
         "home_volume_size": {
           "default": "\"10Ti\"",
           "description": "Size of the shared home volume as a Kubernetes quantity string (e.g. \"10Ti\"). Set empty to omit.",
+          "example": "10Ti",
           "type": "string",
           "x-go-name": "HomeVolumeSize"
         },
@@ -22026,12 +22281,14 @@
         "login_node_type": {
           "default": "c1a.8x",
           "description": "Node type to use for Slurm Controller and Login.",
+          "example": "c1a.8x",
           "type": "string",
           "x-go-name": "LoginNodeType"
         },
         "login_replicas": {
           "default": 1,
           "description": "Number of replica pods to use for LoginSet.",
+          "example": 2,
           "format": "int64",
           "minimum": 1,
           "type": "integer",
@@ -22082,11 +22339,13 @@
       "properties": {
         "code": {
           "description": "Machine-readable issue code.",
+          "example": "CSO_HEARTBEAT_STALE",
           "type": "string",
           "x-go-name": "Code"
         },
         "message": {
           "description": "Human-readable description.",
+          "example": "slurm operator has not reported status for over 5 minutes",
           "type": "string",
           "x-go-name": "Message"
         }
@@ -22124,11 +22383,15 @@
         },
         "login_node_endpoint": {
           "description": "Login node Endpoint (IP).",
+          "example": "203.0.113.10",
           "type": "string",
           "x-go-name": "LoginNodeEndpoint"
         },
         "nodesets": {
           "description": "Nodeset IDs running the Slurm Workers.",
+          "example": [
+            "784117ff-a439-4958-863e-06c8dfe9d54c"
+          ],
           "items": {
             "type": "string"
           },
@@ -22163,17 +22426,20 @@
       "properties": {
         "count": {
           "description": "Count of nodes that have all slurm replicas running.",
+          "example": 2,
           "format": "int64",
           "type": "integer",
           "x-go-name": "Count"
         },
         "created_at": {
           "description": "Created at timestamp of the nodeset.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
         "id": {
           "description": "ID of the nodeset.",
+          "example": "784117ff-a439-4958-863e-06c8dfe9d54c",
           "type": "string",
           "x-go-name": "ID"
         },
@@ -22187,6 +22453,7 @@
         },
         "name": {
           "description": "Name of the nodeset.",
+          "example": "my-slurm-nodeset",
           "type": "string",
           "x-go-name": "Name"
         },
@@ -22219,16 +22486,19 @@
         },
         "type": {
           "description": "VM type in the nodeset",
+          "example": "h100-80gb-sxm-ib.8x",
           "type": "string",
           "x-go-name": "Type"
         },
         "updated_at": {
           "description": "Updated at timestamp of the nodeset.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "UpdatedAt"
         },
         "vm_ssh_public_key": {
           "description": "VM SSH Public Key of the nodeset.",
+          "example": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICpuH/fqCFLbAConChyVH6rZzSaxlnHSwQk6qvtPsf5E",
           "type": "string",
           "x-go-name": "VMSSHPublicKey"
         }
@@ -22248,11 +22518,13 @@
       "properties": {
         "code": {
           "description": "Machine-readable issue code.",
+          "example": "CMK_NODEPOOL_DELETED",
           "type": "string",
           "x-go-name": "Code"
         },
         "message": {
           "description": "Human-readable description.",
+          "example": "underlying kubernetes node pool has been removed",
           "type": "string",
           "x-go-name": "Message"
         }
@@ -22527,6 +22799,7 @@
       "properties": {
         "description": {
           "description": "Updated description.",
+          "example": "Hugging Face token for private models",
           "type": "string",
           "x-go-name": "Description"
         }
@@ -22539,16 +22812,19 @@
       "properties": {
         "deployment_name": {
           "description": "Updated deployment name.",
+          "example": "my-deployment",
           "type": "string",
           "x-go-name": "DeploymentName"
         },
         "fine_tuned_model": {
           "description": "Fine-tuned model (checkpoint) to switch the deployment to. Rolls the\ndeployment onto the new checkpoint of the same base model.",
+          "example": "ftmodel-a094f2b8-b558-4431-a987-6fc316f42474",
           "type": "string",
           "x-go-name": "FineTunedModel"
         },
         "replicas": {
           "description": "Updated replica count.",
+          "example": 4,
           "format": "int32",
           "type": "integer",
           "x-go-name": "Replicas"
@@ -22567,16 +22843,19 @@
       "properties": {
         "model_alias": {
           "description": "Customer-facing alias of the model to update.",
+          "example": "my-model",
           "type": "string",
           "x-go-name": "ModelAlias"
         },
         "new_hugging_face_model": {
           "description": "New HuggingFace model to point the alias at.",
+          "example": "sgl-project/DeepSeek-V4-Flash-FP8",
           "type": "string",
           "x-go-name": "NewHuggingFaceModel"
         },
         "region": {
           "description": "Region in which to perform the update. If omitted, all regions are updated.",
+          "example": "us-east1-a",
           "type": "string",
           "x-go-name": "Region"
         },
@@ -22619,31 +22898,37 @@
       "properties": {
         "cluster_name": {
           "description": "Name of the cluster the workflow runs on.",
+          "example": "unified-1",
           "type": "string",
           "x-go-name": "ClusterName"
         },
         "error": {
           "description": "Error message, if the workflow could not be started.",
+          "example": "failed to start the update; please retry",
           "type": "string",
           "x-go-name": "Error"
         },
         "region": {
           "description": "Region of the cluster.",
+          "example": "us-east1-a",
           "type": "string",
           "x-go-name": "Region"
         },
         "run_id": {
           "description": "Temporal run ID.",
+          "example": "b1bb07b2-dd9e-442b-9084-ca569f596aa4",
           "type": "string",
           "x-go-name": "RunID"
         },
         "status": {
           "description": "Status of the triggered workflow.",
+          "example": "RUNNING",
           "type": "string",
           "x-go-name": "Status"
         },
         "workflow_id": {
           "description": "Temporal workflow ID.",
+          "example": "update-model-unified-1-my-model",
           "type": "string",
           "x-go-name": "WorkflowID"
         }
@@ -22718,6 +23003,7 @@
       "properties": {
         "provider": {
           "description": "Provider of the upstream registry.",
+          "example": "docker-hub",
           "type": "string",
           "x-go-name": "Provider"
         },
@@ -22739,6 +23025,7 @@
       "properties": {
         "password": {
           "description": "Password used to authenticate to the upstream registry.",
+          "example": "my-registry-password",
           "type": "string",
           "x-go-name": "Password"
         },
@@ -22831,6 +23118,9 @@
       "properties": {
         "credentials": {
           "description": "Credentials will be deprecated",
+          "example": [
+            "password"
+          ],
           "items": {
             "type": "string"
           },
@@ -23425,14 +23715,17 @@
       "properties": {
         "BuildVersion": {
           "description": "Build version component.",
+          "example": "cmk.36",
           "type": "string"
         },
         "MajorMinorVersion": {
           "description": "Major and minor version components, for example \"1.30\".",
+          "example": "1.34",
           "type": "string"
         },
         "PatchVersion": {
           "description": "Patch version component.",
+          "example": "5",
           "type": "string"
         }
       },
