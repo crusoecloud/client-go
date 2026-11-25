@@ -7657,7 +7657,7 @@
           },
           {
             "description": "ID of the node. Node IDs are the IDs of the VMs backing the nodes.",
-            "example": "1e490fee-1624-4cab-a535-061ae6fdf863",
+            "example": "53f9c6f7-b7ec-4041-a790-b684ce14e2ae",
             "in": "path",
             "name": "node_id",
             "required": true,
@@ -17874,7 +17874,7 @@
         "affected_node_ids": {
           "description": "IDs of the affected nodes, when known. Node IDs are the IDs of the VMs\nbacking the nodes.",
           "example": [
-            "1e490fee-1624-4cab-a535-061ae6fdf863"
+            "53f9c6f7-b7ec-4041-a790-b684ce14e2ae"
           ],
           "items": {
             "type": "string"
@@ -17933,7 +17933,7 @@
         },
         "instance_id": {
           "description": "ID of the Crusoe VM that backs the node.",
-          "example": "1e490fee-1624-4cab-a535-061ae6fdf863",
+          "example": "53f9c6f7-b7ec-4041-a790-b684ce14e2ae",
           "type": "string",
           "x-go-name": "InstanceID"
         },
