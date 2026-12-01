@@ -12881,12 +12881,6 @@
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
-    "AutoRemediation": {
-      "description": "AutoRemediation represents the auto remediation action type for an issue.\nenum: REPLACE_NODE,OFF",
-      "example": "REPLACE_NODE",
-      "type": "string",
-      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
-    },
     "Backend": {
       "description": "Backend defines the backend server configuration.",
       "properties": {
@@ -13437,7 +13431,14 @@
           "x-go-name": "RetentionPeriod"
         },
         "retention_period_unit": {
-          "$ref": "#/definitions/S3RetentionPeriodUnit"
+          "description": "Unit of measurement for the retention period: days or years.",
+          "enum": [
+            "days",
+            "years"
+          ],
+          "example": "days",
+          "type": "string",
+          "x-go-name": "RetentionPeriodUnit"
         },
         "tags": {
           "additionalProperties": {
@@ -13448,7 +13449,14 @@
           "x-go-name": "Tags"
         },
         "versioning_state": {
-          "$ref": "#/definitions/S3VersioningState"
+          "description": "Versioning state for the new bucket: disabled or enabled.\nVersioning cannot be disabled once it is enabled.",
+          "enum": [
+            "disabled",
+            "enabled"
+          ],
+          "example": "enabled",
+          "type": "string",
+          "x-go-name": "VersioningState"
         }
       },
       "required": [
@@ -14205,12 +14213,6 @@
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
-    "DiskModeType": {
-      "description": "Access mode a disk is attached with: `read-write` or `read-only`.",
-      "example": "read-write",
-      "type": "string",
-      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
-    },
     "DiskSnapshot": {
       "description": "A snapshot of a disk, which you can create new disks from.",
       "properties": {
@@ -14514,7 +14516,14 @@
           "x-go-name": "RetentionPeriod"
         },
         "retention_period_unit": {
-          "$ref": "#/definitions/S3RetentionPeriodUnit"
+          "description": "Unit of measurement for the retention period: days or years.",
+          "enum": [
+            "days",
+            "years"
+          ],
+          "example": "days",
+          "type": "string",
+          "x-go-name": "RetentionPeriodUnit"
         }
       },
       "type": "object",
@@ -20908,10 +20917,26 @@
       "description": "RemediationConfig represents a single remediation configuration in the API response.",
       "properties": {
         "default_action": {
-          "$ref": "#/definitions/AutoRemediation"
+          "description": "The system default action for this issue.",
+          "enum": [
+            "REPLACE_NODE",
+            "OFF",
+            "UNKNOWN"
+          ],
+          "example": "REPLACE_NODE",
+          "type": "string",
+          "x-go-name": "DefaultAction"
         },
         "effective_action": {
-          "$ref": "#/definitions/AutoRemediation"
+          "description": "The effective action that will be taken (user_override if set, otherwise default_action).",
+          "enum": [
+            "REPLACE_NODE",
+            "OFF",
+            "UNKNOWN"
+          ],
+          "example": "REPLACE_NODE",
+          "type": "string",
+          "x-go-name": "EffectiveAction"
         },
         "issue_name": {
           "description": "The issue name / remediation type (e.g., \"XID_74\", \"GPU_FELL_OFF_THE_BUS\").",
@@ -20920,7 +20945,15 @@
           "x-go-name": "IssueName"
         },
         "user_override": {
-          "$ref": "#/definitions/AutoRemediation"
+          "description": "User-specific override for this issue. Empty if using default.",
+          "enum": [
+            "REPLACE_NODE",
+            "OFF",
+            "UNKNOWN"
+          ],
+          "example": "OFF",
+          "type": "string",
+          "x-go-name": "UserOverride"
         }
       },
       "type": "object",
@@ -20930,7 +20963,14 @@
       "description": "RemediationOverrideRequest represents a remediation override in the API request.",
       "properties": {
         "action": {
-          "$ref": "#/definitions/AutoRemediation"
+          "description": "The auto remediation action to take instead of the system default.",
+          "enum": [
+            "REPLACE_NODE",
+            "OFF"
+          ],
+          "example": "OFF",
+          "type": "string",
+          "x-go-name": "Action"
         },
         "issue_name": {
           "description": "The issue name to override (e.g., \"XID_74\", \"GPU_FELL_OFF_THE_BUS\").",
@@ -21478,7 +21518,14 @@
           "x-go-name": "ProjectID"
         },
         "retention_mode": {
-          "$ref": "#/definitions/S3RetentionMode"
+          "description": "Object lock retention mode for the bucket: governance or compliance.",
+          "enum": [
+            "governance",
+            "compliance"
+          ],
+          "example": "governance",
+          "type": "string",
+          "x-go-name": "RetentionMode"
         },
         "retention_period": {
           "description": "Length of the object lock retention period, in the unit given by retention_period_unit.",
@@ -21488,7 +21535,14 @@
           "x-go-name": "RetentionPeriod"
         },
         "retention_period_unit": {
-          "$ref": "#/definitions/S3RetentionPeriodUnit"
+          "description": "Unit of measurement for the retention period: days or years.",
+          "enum": [
+            "days",
+            "years"
+          ],
+          "example": "days",
+          "type": "string",
+          "x-go-name": "RetentionPeriodUnit"
         },
         "s3_url": {
           "description": "Endpoint URL for accessing the bucket.",
@@ -21517,7 +21571,15 @@
           "x-go-name": "UserID"
         },
         "versioning_state": {
-          "$ref": "#/definitions/S3VersioningState"
+          "description": "Versioning state of the bucket: enabled or suspended. Empty if versioning was never enabled.",
+          "enum": [
+            "",
+            "enabled",
+            "suspended"
+          ],
+          "example": "enabled",
+          "type": "string",
+          "x-go-name": "VersioningState"
         }
       },
       "required": [
@@ -21605,24 +21667,6 @@
         "created_at"
       ],
       "type": "object",
-      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
-    },
-    "S3RetentionMode": {
-      "description": "Object lock retention mode for an S3 bucket: governance or compliance.\nenum: governance,compliance",
-      "example": "governance",
-      "type": "string",
-      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
-    },
-    "S3RetentionPeriodUnit": {
-      "description": "Unit of measurement for an object lock retention period: days or years.\nenum: days,years",
-      "example": "days",
-      "type": "string",
-      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
-    },
-    "S3VersioningState": {
-      "description": "Versioning state of an S3 bucket: disabled, enabled, or suspended.\nenum: disabled,enabled,suspended",
-      "example": "enabled",
-      "type": "string",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "SCIMIntegrationResponse": {
@@ -23151,20 +23195,30 @@
       "type": "string",
       "x-go-package": "gitlab.com/crusoeenergy/devx/go-utils/gatewayx/authn"
     },
-    "VMAttachmentType": {
-      "description": "Role a disk plays for the VM it's attached to.",
-      "example": "os",
-      "type": "string",
-      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
-    },
     "VMAttachmentV1Alpha5": {
       "description": "A VM a disk is attached to, and how it's attached.",
       "properties": {
         "attachment_type": {
-          "$ref": "#/definitions/VMAttachmentType"
+          "description": "Role the disk plays for the VM: os, data, or ethernet-network-interface.",
+          "enum": [
+            "os",
+            "data",
+            "ethernet-network-interface"
+          ],
+          "example": "os",
+          "type": "string",
+          "x-go-name": "AttachmentType"
         },
         "mode": {
-          "$ref": "#/definitions/DiskModeType"
+          "description": "Access mode the disk is attached with: read-write or read-only. Empty for a network interface.",
+          "enum": [
+            "",
+            "read-write",
+            "read-only"
+          ],
+          "example": "read-write",
+          "type": "string",
+          "x-go-name": "Mode"
         },
         "vm_id": {
           "description": "ID of the VM the disk is attached to.",

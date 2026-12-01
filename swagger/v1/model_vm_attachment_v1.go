@@ -10,8 +10,10 @@ package swagger
 
 // A VM a disk is attached to, and how it's attached.
 type VmAttachmentV1 struct {
+	// Role the disk plays for the VM: os, data, or ethernet-network-interface.
 	AttachmentType string `json:"attachment_type"`
-	Mode           string `json:"mode,omitempty"`
+	// Access mode the disk is attached with: read-write or read-only. Empty for a network interface.
+	Mode string `json:"mode,omitempty"`
 	// ID of the VM the disk is attached to.
 	VmId string `json:"vm_id"`
 }
