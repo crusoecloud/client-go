@@ -7632,6 +7632,68 @@
         ]
       }
     },
+    "/projects/{project_id}/kubernetes/nodepools/{node_pool_id}/nodes/delete": {
+      "post": {
+        "description": "A successful response returns a DELETE_NODES operation you can poll. When it\ncompletes, its result has count_before, the node pool's count when the\noperation started, and count_after, its count after the operation:\nlower than count_before by the number of nodes deleted under RELEASE, but\nnever below zero, and equal to it under RETAIN.\n\nThe result's nodes lists the requested nodes the operation did not delete,\nand is empty when it deleted every one. No capacity is released for a node\nin it. Each entry has node_name; instance_id, absent when the name matched\nno node; outcome; and error, present only when outcome is FAILED. Outcome\nNOT_EXIST means the name matched no node of the node pool. FAILED means\nthe node was not deleted, either because its deletion failed and it was\nreturned to service or because it was left untouched; error says which,\nfor display only.\n\nName each node by its Kubernetes Node name, such as\nnp-92caf24b-1.us-east1-a.compute.internal, or by the short name the node\npool's nodes list reports, such as np-92caf24b-1. capacity_action\ndecides the count: RELEASE lowers it by the number of deleted nodes that\nwere running, but nodes the node pool has above its count are used up\nfirst, and deleting a node that was already stopped does not change it.\nRETAIN keeps it, so the node pool replaces the deleted nodes.\n\nA node the node pool cannot give up now, because another operation is\nacting on it or it is not running, is left untouched and reported as\nFAILED; the request's other nodes are still deleted. The whole request is\nrefused with 409 only while another operation holds the node pool.",
+        "operationId": "deleteNodePoolNodes",
+        "parameters": [
+          {
+            "description": "ID of the project that owns the node pool.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "ProjectID"
+          },
+          {
+            "description": "ID of the node pool.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "node_pool_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "NodePoolID"
+          },
+          {
+            "description": "KubernetesNodePoolNodesDeleteRequest deletes specific nodes from a node pool.",
+            "in": "body",
+            "name": "Body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/KubernetesNodePoolNodesDeleteRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/asyncOperationResponse"
+          },
+          "400": {
+            "$ref": "#/responses/badReqError"
+          },
+          "401": {
+            "$ref": "#/responses/authError"
+          },
+          "403": {
+            "$ref": "#/responses/permissionsError"
+          },
+          "404": {
+            "$ref": "#/responses/notFoundError"
+          },
+          "409": {
+            "$ref": "#/responses/conflictError"
+          },
+          "500": {
+            "$ref": "#/responses/serverError"
+          }
+        },
+        "summary": "Deletes specific nodes of a Kubernetes node pool and returns the async operation.",
+        "tags": [
+          "Kubernetes Node Pools"
+        ]
+      }
+    },
     "/projects/{project_id}/kubernetes/nodepools/{node_pool_id}/nodes/{node_id}": {
       "get": {
         "description": "A current snapshot of the Node as the cluster reports it.",
@@ -18016,6 +18078,38 @@
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
+    "KubernetesNodePoolNodesDeleteRequest": {
+      "description": "KubernetesNodePoolNodesDeleteRequest deletes specific nodes from a node pool.",
+      "properties": {
+        "capacity_action": {
+          "description": "What happens to the node pool's count for the deleted nodes. RELEASE\nlowers the count by the number of deleted nodes that were running, but\nnodes the node pool has above its count are used up first. Deleting a\nnode that was already stopped does not change the count, because the\nnode pool has already stopped counting it. RETAIN keeps the count, so the\nnode pool replaces the deleted nodes.",
+          "enum": [
+            "RELEASE",
+            "RETAIN"
+          ],
+          "example": "RELEASE",
+          "type": "string",
+          "x-go-name": "CapacityAction"
+        },
+        "node_names": {
+          "description": "Names of the nodes to delete: each node's Kubernetes Node name, as\nkubectl get nodes reports it, or its short name, as the node pool's\nnodes list reports it.",
+          "example": [
+            "np-92caf24b-1.us-east1-a.compute.internal"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-go-name": "NodeNames"
+        }
+      },
+      "required": [
+        "node_names",
+        "capacity_action"
+      ],
+      "type": "object",
+      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
     "KubernetesNodePoolPatchRequest": {
       "description": "Changes to make to a node pool. Fields you leave out keep their current values.",
       "properties": {
@@ -24112,6 +24206,28 @@
       "description": "The new container registry token.",
       "schema": {
         "$ref": "#/definitions/CCRTokenResponse"
+      }
+    },
+    "conflictError": {
+      "description": "Error Conflict",
+      "schema": {
+        "properties": {
+          "code": {
+            "example": "409",
+            "type": "string",
+            "x-go-name": "Code"
+          },
+          "message": {
+            "example": "conflict",
+            "type": "string",
+            "x-go-name": "Message"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object"
       }
     },
     "createAddonsResponse": {
