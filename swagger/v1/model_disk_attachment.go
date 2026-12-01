@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A disk to attach to a VM, and how to attach it.
 type DiskAttachment struct {
 	// Role the disk plays for the VM: os or data.
 	AttachmentType string `json:"attachment_type"`

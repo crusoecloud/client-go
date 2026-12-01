@@ -8,6 +8,8 @@
  */
 package swagger
 
+// The internal load balancers in a project.
 type ListLoadBalancersResponseV1Alpha5 struct {
+	// Internal load balancers in the project.
 	Items []LoadBalancer `json:"items"`
 }

@@ -8,6 +8,8 @@
  */
 package swagger
 
+// The operations that match the filters.
 type ListOperationsResponseV1 struct {
+	// Operations that match the filters.
 	Items []Operation `json:"items"`
 }

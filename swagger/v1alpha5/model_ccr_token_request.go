@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The alias and expiration time for a new container registry token.
 type CcrTokenRequest struct {
 	// Alias for the new token, used to identify it.
 	Alias string `json:"alias,omitempty"`

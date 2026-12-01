@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A VM's network interface.
 type NetworkInterface struct {
 	// External DNS name of the network interface.
 	ExternalDnsName string `json:"external_dns_name"`

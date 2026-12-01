@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The new size of a disk. A `persistent-ssd` disk can't shrink, and can grow up to 10 TiB. A `shared-volume` disk can grow or shrink, down to 1 TiB.
 type DisksPatchRequest struct {
 	// New storage capacity for the disk, given as a size and unit in the format [Size][Unit], for example 100GiB or 1TiB.
 	Size string `json:"size"`

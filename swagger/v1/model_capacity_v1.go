@@ -8,12 +8,16 @@
  */
 package swagger
 
+// Available capacity for one VM type in one location.
 type CapacityV1 struct {
+	// Location the capacity is in.
 	Location string `json:"location"`
 	// NumSlices is the number of slices that make up the resource
 	NumSlices int32 `json:"num_slices,omitempty"`
-	Quantity  int32 `json:"quantity"`
+	// Number of VMs of this type that fit in the location now, on hosts that are unreserved or reserved for your projects. The API can cap the count at `1`, so read any value above `0` as available.
+	Quantity int32 `json:"quantity"`
 	// Type of the project quota this capacity consumes. Matches type on project quotas.
 	QuotaType string `json:"quota_type,omitempty"`
-	Type_     string `json:"type,omitempty"`
+	// Name of the VM type.
+	Type_ string `json:"type,omitempty"`
 }

@@ -8,6 +8,7 @@
  */
 package swagger
 
+// An OS image to create VMs from: a Crusoe image or a custom image created from one of your disks.
 type Image struct {
 	// Creation timestamp of the image, in RFC3339 format.
 	CreatedAt string `json:"created_at"`

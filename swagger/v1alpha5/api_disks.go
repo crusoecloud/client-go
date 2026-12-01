@@ -30,7 +30,10 @@ type DisksApiService service
 DisksApiService Creates a disk in the project and returns the async operation.
 Requires either a disk snapshot ID, or size and location, where size of disk should be in gibibytes (GiB) or tebibytes (TiB) in the format [Size][Unit]. E.g. 10GiB. Disk type must be one of: DISK_TYPE_PERSISTENT_SSD. A successful response from this resource will contain the async operation.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param body
+  - @param body The disk to create. Set either &#x60;snapshot_id&#x60;, or &#x60;size&#x60; and &#x60;location&#x60;. A &#x60;persistent-ssd&#x60; disk is 1 GiB to 10 TiB.
+
+A &#x60;shared-volume&#x60; disk is at least 1 TiB and doesn&#x27;t accept &#x60;block_size&#x60; or &#x60;snapshot_id&#x60;.
+When you set &#x60;snapshot_id&#x60;, the API ignores &#x60;size&#x60;, &#x60;location&#x60;, and &#x60;block_size&#x60;.
   - @param projectId ID of the project.
 
 @return AsyncOperationResponse
@@ -539,7 +542,9 @@ func (a *DisksApiService) ListDisks(ctx context.Context, projectId string, local
 DisksApiService Resizes a disk in the project and returns the async operation.
 Size should be in gibibytes (GiB) or tebibytes (TiB) in the format [Size][Unit]. E.g. 10GiB A successful response from this resource will contain the async operation.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param body
+  - @param body The new size of a disk. A &#x60;persistent-ssd&#x60; disk can&#x27;t shrink, and can grow up to 10 TiB.
+
+A &#x60;shared-volume&#x60; disk can grow or shrink, down to 1 TiB.
   - @param projectId ID of the project that owns the disk.
   - @param diskId ID of the disk.
 

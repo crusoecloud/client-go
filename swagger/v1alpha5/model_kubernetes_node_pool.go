@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A group of nodes in a Kubernetes cluster that share a VM type and configuration.
 type KubernetesNodePool struct {
 	AutoscalingConfig *KubernetesNodePoolAutoscalingConfig `json:"autoscaling_config,omitempty"`
 	// ID of the Kubernetes cluster the node pool belongs to.

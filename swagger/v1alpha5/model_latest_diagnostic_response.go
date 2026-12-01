@@ -10,8 +10,12 @@ package swagger
 
 // LatestDiagnosticResponse is the REST response for latest diagnostic.
 type LatestDiagnosticResponse struct {
-	CreatedAt     string `json:"created_at,omitempty"`
-	HasDiagnostic bool   `json:"has_diagnostic"`
-	Id            string `json:"id,omitempty"`
-	UpdatedAt     string `json:"updated_at,omitempty"`
+	// When the report was created, in RFC 3339 format. Set only when `has_diagnostic` is `true`.
+	CreatedAt string `json:"created_at,omitempty"`
+	// Whether the VM has a completed diagnostic report. When `false`, the other fields are left out.
+	HasDiagnostic bool `json:"has_diagnostic"`
+	// ID of the VM's most recent completed diagnostic report. Set only when `has_diagnostic` is `true`.
+	Id string `json:"id,omitempty"`
+	// When the report was last updated, in RFC 3339 format. Set only when `has_diagnostic` is `true`.
+	UpdatedAt string `json:"updated_at,omitempty"`
 }

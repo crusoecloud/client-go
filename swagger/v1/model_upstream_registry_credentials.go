@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The username and password for an upstream registry. The password is never returned.
 type UpstreamRegistryCredentials struct {
 	// Password used to authenticate to the upstream registry.
 	Password string `json:"password,omitempty"`

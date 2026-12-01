@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A snapshot of a disk, which you can create new disks from.
 type DiskSnapshot struct {
 	// Block size of the disk snapshot, in bytes: 512 or 4096.
 	BlockSize int64 `json:"block_size"`

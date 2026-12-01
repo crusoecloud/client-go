@@ -8,6 +8,7 @@
  */
 package swagger
 
+// Settings for a new internal load balancer.
 type LoadBalancersPostRequest struct {
 	// Load balancing algorithm used to distribute traffic across destinations (for example, random).
 	Algorithm string `json:"algorithm"`

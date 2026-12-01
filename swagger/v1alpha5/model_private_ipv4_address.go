@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A private IPv4 address in a VPC subnet.
 type PrivateIpv4Address struct {
 	// Private IPv4 address.
 	Address string `json:"address"`

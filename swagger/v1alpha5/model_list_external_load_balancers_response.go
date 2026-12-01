@@ -8,6 +8,8 @@
  */
 package swagger
 
+// The external load balancers in a project that match the filters.
 type ListExternalLoadBalancersResponse struct {
+	// External load balancers in the project that match the filters.
 	Items []ExternalLoadBalancer `json:"items"`
 }

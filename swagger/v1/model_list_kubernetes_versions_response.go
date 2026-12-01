@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The Kubernetes versions available for clusters and node pools in a project.
 type ListKubernetesVersionsResponse struct {
 	// Available Kubernetes cluster versions.
 	KubernetesClusterVersions []KubernetesClustersVersionInfo `json:"kubernetes_cluster_versions"`

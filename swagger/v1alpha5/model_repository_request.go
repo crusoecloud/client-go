@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The settings for a new container registry repository.
 type RepositoryRequest struct {
 	// Location to create the repository in.
 	Location string `json:"location,omitempty"`

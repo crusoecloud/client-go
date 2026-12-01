@@ -45,7 +45,7 @@ AuditLogsApiService Get audit logs belonging to the specified organization. User
      * @param "Results" (optional.Interface of []string) -  Filters results to entries whose &#x60;result&#x60; is one of these comma-separated values, such as &#x60;OK&#x60; or &#x60;Bad Request&#x60;.
      * @param "ResultsNot" (optional.Interface of []string) -  Results to exclude from the response.
      * @param "Surfaces" (optional.Interface of []string) -  Surfaces the requests came from, such as Browser or Crusoe Terraform/v0.5.21. URL-encode the values.
-     * @param "Limit" (optional.String) -  Maximum number of entries to return, up to 100. Defaults to 20.
+     * @param "Limit" (optional.String) -  Maximum number of entries to return, from 1 to 100. Defaults to 20.
      * @param "NextToken" (optional.String) -  Token for the next page, from &#x60;next_page_token&#x60; in the previous response. You can&#x27;t combine it with &#x60;prev_token&#x60;.
      * @param "PrevToken" (optional.String) -  Token for the previous page, from &#x60;prev_page_token&#x60; in the previous response. You can&#x27;t combine it with &#x60;next_token&#x60;.
 @return AuditLogsGetResponse

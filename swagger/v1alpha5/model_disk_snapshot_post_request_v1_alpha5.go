@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The disk snapshot to create, from a disk in the same project.
 type DiskSnapshotPostRequestV1Alpha5 struct {
 	// ID of the disk to snapshot.
 	DiskId string `json:"disk_id"`

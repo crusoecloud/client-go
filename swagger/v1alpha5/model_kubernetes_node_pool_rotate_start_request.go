@@ -8,6 +8,7 @@
  */
 package swagger
 
+// Defines how many nodes a node pool rotation replaces at a time and starts the rotation.
 type KubernetesNodePoolRotateStartRequest struct {
 	// Number of nodes to replace at a time when the strategy is 'count'.
 	Count int64 `json:"count"`

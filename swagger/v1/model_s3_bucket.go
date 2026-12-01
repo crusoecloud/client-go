@@ -23,10 +23,12 @@ type S3Bucket struct {
 	// Whether object lock is enabled.
 	ObjectLockEnabled bool `json:"object_lock_enabled"`
 	// ID of the project that owns the bucket.
-	ProjectId     string `json:"project_id"`
+	ProjectId string `json:"project_id"`
+	// Object lock retention mode for the bucket: governance or compliance.
 	RetentionMode string `json:"retention_mode,omitempty"`
 	// Length of the object lock retention period, in the unit given by retention_period_unit.
-	RetentionPeriod     int32  `json:"retention_period,omitempty"`
+	RetentionPeriod int32 `json:"retention_period,omitempty"`
+	// Unit of measurement for the retention period: days or years.
 	RetentionPeriodUnit string `json:"retention_period_unit,omitempty"`
 	// Endpoint URL for accessing the bucket.
 	S3Url string `json:"s3_url,omitempty"`
@@ -35,6 +37,7 @@ type S3Bucket struct {
 	// Last update timestamp of the bucket, in RFC3339 format.
 	UpdatedAt string `json:"updated_at"`
 	// ID of the S3 user that owns the bucket.
-	UserId          string `json:"user_id"`
+	UserId string `json:"user_id"`
+	// Versioning state of the bucket: enabled or suspended. Empty if versioning was never enabled.
 	VersioningState string `json:"versioning_state"`
 }

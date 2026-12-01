@@ -8,6 +8,7 @@
  */
 package swagger
 
+// Changes to make to an internal load balancer; fields you leave out keep their current values.
 type LoadBalancersPatchRequestV1Alpha5 struct {
 	// Backend targets the load balancer forwards traffic to, given as CIDR blocks or resource IDs.
 	Destinations []NetworkTarget     `json:"destinations,omitempty"`

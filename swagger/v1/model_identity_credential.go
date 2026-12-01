@@ -14,7 +14,10 @@ import (
 
 // IdentityCredential is a sign-in method the user has set up, such as a password, an authenticator app, a security key or single sign-on.
 type IdentityCredential struct {
+	// When the sign-in method was set up, in RFC 3339 format.
 	CreatedAt time.Time `json:"created_at"`
-	Type_     string    `json:"type"`
+	// Type of the sign-in method: `password`, `totp`, `webauthn`, `lookup_secret` (recovery codes), or `oidc` (single sign-on, Google, or GitHub).
+	Type_ string `json:"type"`
+	// When the sign-in method was last changed, in RFC 3339 format.
 	UpdatedAt time.Time `json:"updated_at"`
 }

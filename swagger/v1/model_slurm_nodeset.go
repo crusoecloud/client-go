@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A pool of compute nodes of one VM type in a Slurm cluster.
 type SlurmNodeset struct {
 	// Count of nodes that have all slurm replicas running.
 	Count int64 `json:"count"`

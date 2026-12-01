@@ -27,7 +27,7 @@ type NVLinkDomainsApiService service
 /*
 NVLinkDomainsApiService Retrieve details about all NVLink domains available for the project.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-  - @param projectId Project ID
+  - @param projectId ID of the project.
 
 @return NvlinkDomainsSummaryListResponse
 */

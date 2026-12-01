@@ -22,6 +22,7 @@
         "operationId": "listSliceCapacities",
         "parameters": [
           {
+            "description": "Filters results to these VM types, such as `a100.2x`. The request fails if none of the names exists.",
             "example": "[a100.1x, a100.2x]",
             "in": "query",
             "items": {
@@ -32,6 +33,7 @@
             "x-go-name": "ProductNames"
           },
           {
+            "description": "Filters results to these locations, such as `us-northcentral1-a`. The request fails if any of them doesn't exist.",
             "example": "[us-northcentral1-a, us-northcentral1-b]",
             "in": "query",
             "items": {
@@ -112,6 +114,7 @@
         "operationId": "createCcrToken",
         "parameters": [
           {
+            "description": "The alias and expiration time for a new container registry token.",
             "in": "body",
             "name": "Body",
             "schema": {
@@ -225,7 +228,8 @@
             "in": "query",
             "name": "project_id",
             "required": false,
-            "type": "string"
+            "type": "string",
+            "x-example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab"
           }
         ],
         "responses": {
@@ -262,6 +266,7 @@
         "parameters": [
           {
             "description": "Filters results to role bindings for the users with these comma-separated IDs.",
+            "example": "d1e3a8c1-7d2e-4c5b-9f9a-2f5b3e9c1a44",
             "in": "query",
             "name": "user_id",
             "type": "string",
@@ -269,6 +274,7 @@
           },
           {
             "description": "Filters results to role bindings that grant the roles with these comma-separated IDs.",
+            "example": "e893d835-ada1-4b5a-b416-212779e2e7c5",
             "in": "query",
             "name": "role_id",
             "type": "string",
@@ -287,6 +293,7 @@
           },
           {
             "description": "Filters results to role bindings that apply to the organization or project with this ID. Requires `scope_type`.",
+            "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
             "in": "query",
             "name": "scope_object_id",
             "type": "string",
@@ -294,6 +301,7 @@
           },
           {
             "description": "Filters results to role bindings for the principals with these comma-separated IDs, as role bindings return them in\n`principal_id`. Requires `principal_type`.",
+            "example": "d1e3a8c1-7d2e-4c5b-9f9a-2f5b3e9c1a44",
             "in": "query",
             "name": "principal_id",
             "type": "string",
@@ -739,7 +747,8 @@
             "name": "org_id",
             "pattern": "[^/]+",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab"
           },
           {
             "description": "limit is the maximum number of transactions to return. Must be positive if set.",
@@ -747,7 +756,8 @@
             "in": "query",
             "name": "limit",
             "required": false,
-            "type": "integer"
+            "type": "integer",
+            "x-example": 50
           }
         ],
         "responses": {
@@ -1260,6 +1270,7 @@
         "parameters": [
           {
             "description": "ID of the organization that owns the S3 access key.",
+            "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
             "in": "path",
             "name": "org_id",
             "required": true,
@@ -1309,7 +1320,8 @@
             "name": "org_id",
             "pattern": "[^/]+",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab"
           },
           {
             "collectionFormat": "multi",
@@ -1320,7 +1332,10 @@
             },
             "name": "projects",
             "required": false,
-            "type": "array"
+            "type": "array",
+            "x-example": [
+              "d8f58dfd-dd86-4ee4-8f01-643e6d0f15bb"
+            ]
           },
           {
             "collectionFormat": "multi",
@@ -1331,7 +1346,11 @@
             },
             "name": "resource_types",
             "required": false,
-            "type": "array"
+            "type": "array",
+            "x-example": [
+              "persistent-ssd",
+              "a40.1x"
+            ]
           },
           {
             "collectionFormat": "multi",
@@ -1342,28 +1361,35 @@
             },
             "name": "regions",
             "required": false,
-            "type": "array"
+            "type": "array",
+            "x-example": [
+              "us-east1",
+              "us-northcentral1"
+            ]
           },
           {
             "description": "start_date is the optional start date (inclusive) of the usage period, formatted YYYY-MM-DD",
             "in": "query",
             "name": "start_date",
             "required": false,
-            "type": "string"
+            "type": "string",
+            "x-example": "2022-07-01"
           },
           {
             "description": "end_date is the optional end date of the usage period, formatted YYYY-MM-DD",
             "in": "query",
             "name": "end_date",
             "required": false,
-            "type": "string"
+            "type": "string",
+            "x-example": "2023-08-08"
           },
           {
             "description": "interval controls how usage is aggregated over the period: \"daily\" (the default) or \"monthly\"",
             "in": "query",
             "name": "interval",
             "required": false,
-            "type": "string"
+            "type": "string",
+            "x-example": "monthly"
           }
         ],
         "responses": {
@@ -1556,7 +1582,7 @@
             "x-go-name": "Surfaces"
           },
           {
-            "description": "Maximum number of entries to return, up to 100. Defaults to 20.",
+            "description": "Maximum number of entries to return, from 1 to 100. Defaults to 20.",
             "example": "20",
             "in": "query",
             "name": "limit",
@@ -1839,7 +1865,8 @@
             "name": "organization_id",
             "pattern": "[^/]+",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab"
           }
         ],
         "responses": {
@@ -1886,7 +1913,8 @@
             "name": "organization_id",
             "pattern": "[^/]+",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab"
           },
           {
             "description": "UpdateOrganizationMFARequest is the request for setting an organization's required MFA methods.",
@@ -2477,6 +2505,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repositories.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2485,6 +2514,7 @@
           },
           {
             "description": "Page number of results to return.",
+            "example": 1,
             "format": "int32",
             "in": "query",
             "name": "page",
@@ -2493,6 +2523,7 @@
           },
           {
             "description": "Number of results to return per page.",
+            "example": 50,
             "format": "int32",
             "in": "query",
             "name": "page_size",
@@ -2501,6 +2532,7 @@
           },
           {
             "description": "Field to sort the results by.",
+            "example": "name",
             "in": "query",
             "name": "sort_by",
             "type": "string",
@@ -2508,6 +2540,7 @@
           },
           {
             "description": "Order to sort the results in.",
+            "example": "asc",
             "in": "query",
             "name": "sort_order",
             "type": "string",
@@ -2542,6 +2575,7 @@
         "parameters": [
           {
             "description": "ID of the project to create the repository in.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2549,6 +2583,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "The settings for a new container registry repository.",
             "in": "body",
             "name": "Body",
             "schema": {
@@ -2586,6 +2621,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2594,6 +2630,7 @@
           },
           {
             "description": "ID of the repository.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -2602,6 +2639,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -2636,6 +2674,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2644,6 +2683,7 @@
           },
           {
             "description": "ID of the repository.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -2652,6 +2692,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -2687,6 +2728,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2695,6 +2737,7 @@
           },
           {
             "description": "ID of the repository.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -2702,6 +2745,7 @@
             "x-go-name": "RepositoryID"
           },
           {
+            "description": "The username and password for an upstream registry. The password is never returned.",
             "in": "body",
             "name": "Body",
             "schema": {
@@ -2739,6 +2783,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2747,6 +2792,7 @@
           },
           {
             "description": "ID of the repository that contains the image.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -2755,6 +2801,7 @@
           },
           {
             "description": "ID of the image to delete.",
+            "example": "my-image",
             "in": "query",
             "name": "image_id",
             "required": true,
@@ -2763,6 +2810,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -2797,6 +2845,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2805,6 +2854,7 @@
           },
           {
             "description": "ID of the repository that contains the images.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -2813,6 +2863,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -2820,6 +2871,7 @@
           },
           {
             "description": "Page number of results to return.",
+            "example": 1,
             "format": "int32",
             "in": "query",
             "name": "page",
@@ -2828,6 +2880,7 @@
           },
           {
             "description": "Number of results to return per page.",
+            "example": 50,
             "format": "int32",
             "in": "query",
             "name": "page_size",
@@ -2836,6 +2889,7 @@
           },
           {
             "description": "Field to sort the results by.",
+            "example": "updated_at",
             "in": "query",
             "name": "sort_by",
             "type": "string",
@@ -2843,6 +2897,7 @@
           },
           {
             "description": "Order to sort the results in.",
+            "example": "desc",
             "in": "query",
             "name": "sort_order",
             "type": "string",
@@ -2879,6 +2934,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2887,6 +2943,7 @@
           },
           {
             "description": "ID of the repository that contains the image.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -2895,6 +2952,7 @@
           },
           {
             "description": "ID of the image that contains the manifest.",
+            "example": "my-image",
             "in": "query",
             "name": "image_id",
             "required": true,
@@ -2903,6 +2961,7 @@
           },
           {
             "description": "Tag that points to the manifest to delete. Either tag or digest must be provided, but not both.",
+            "example": "latest",
             "in": "query",
             "name": "tag",
             "type": "string",
@@ -2910,6 +2969,7 @@
           },
           {
             "description": "Digest of the manifest to delete. Either tag or digest must be provided, but not both.",
+            "example": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
             "in": "query",
             "name": "digest",
             "type": "string",
@@ -2917,6 +2977,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -2951,6 +3012,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -2959,6 +3021,7 @@
           },
           {
             "description": "ID of the repository that contains the image.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -2967,6 +3030,7 @@
           },
           {
             "description": "ID of the image whose manifests are listed.",
+            "example": "my-image",
             "in": "query",
             "name": "image_id",
             "required": true,
@@ -2975,6 +3039,7 @@
           },
           {
             "description": "Filters results to manifests with a tag that contains this substring.",
+            "example": "v1",
             "in": "query",
             "name": "tag_contains",
             "type": "string",
@@ -2982,6 +3047,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -2989,6 +3055,7 @@
           },
           {
             "description": "Page number of results to return.",
+            "example": 1,
             "format": "int32",
             "in": "query",
             "name": "page",
@@ -2997,6 +3064,7 @@
           },
           {
             "description": "Number of results to return per page.",
+            "example": 50,
             "format": "int32",
             "in": "query",
             "name": "page_size",
@@ -3005,6 +3073,7 @@
           },
           {
             "description": "Field to sort the results by.",
+            "example": "pushed_at",
             "in": "query",
             "name": "sort_by",
             "type": "string",
@@ -3012,6 +3081,7 @@
           },
           {
             "description": "Order to sort the results in.",
+            "example": "desc",
             "in": "query",
             "name": "sort_order",
             "type": "string",
@@ -3048,6 +3118,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the repository.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -3056,6 +3127,7 @@
           },
           {
             "description": "ID of the repository.",
+            "example": "ca39e669-47ee-456b-968d-303234fbf99f",
             "in": "path",
             "name": "repository_id",
             "required": true,
@@ -3064,6 +3136,7 @@
           },
           {
             "description": "Location the repository is hosted in.",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -3867,6 +3940,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "A request to create one or more VMs from an instance template, given by ID or inline.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -4080,6 +4154,7 @@
             "x-go-name": "State"
           },
           {
+            "description": "Filters results to operations that are in progress or that completed after this time, in RFC 3339 format.",
             "example": "2021-12-03T19:58:34Z",
             "in": "query",
             "name": "lower_time_bound",
@@ -4662,6 +4737,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -4693,6 +4769,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -4737,6 +4814,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -4745,6 +4823,7 @@
           },
           {
             "description": "ID of the credential.",
+            "example": "4ece55fc-44b7-4c31-bdc2-c90f7fb1900e",
             "in": "path",
             "name": "id",
             "required": true,
@@ -4779,6 +4858,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -4787,6 +4867,7 @@
           },
           {
             "description": "ID of the credential.",
+            "example": "4ece55fc-44b7-4c31-bdc2-c90f7fb1900e",
             "in": "path",
             "name": "id",
             "required": true,
@@ -4828,6 +4909,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -4836,6 +4918,7 @@
           },
           {
             "description": "ID of the credential.",
+            "example": "4ece55fc-44b7-4c31-bdc2-c90f7fb1900e",
             "in": "path",
             "name": "id",
             "required": true,
@@ -4883,6 +4966,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -4916,6 +5000,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -4949,6 +5034,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5006,6 +5092,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5014,6 +5101,7 @@
           },
           {
             "description": "ID of the operation.",
+            "example": "9d968701-ab8b-4ac8-b8cb-68e68eca21e3",
             "in": "path",
             "name": "operation_id",
             "required": true,
@@ -5050,6 +5138,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5084,6 +5173,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5117,6 +5207,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5164,6 +5255,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5211,6 +5303,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the deployments.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5243,6 +5336,7 @@
         "parameters": [
           {
             "description": "ID of the project to deploy the adapter in.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5291,6 +5385,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the deployment.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5299,6 +5394,7 @@
           },
           {
             "description": "ID of the LoRA adapter deployment.",
+            "example": "8b3394b2-368e-45ef-9f98-7c0c08688366",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5333,6 +5429,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the deployment.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5341,6 +5438,7 @@
           },
           {
             "description": "ID of the LoRA adapter deployment.",
+            "example": "8b3394b2-368e-45ef-9f98-7c0c08688366",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5377,6 +5475,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5409,6 +5508,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5453,6 +5553,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5510,6 +5611,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5518,6 +5620,7 @@
           },
           {
             "description": "ID of the operation.",
+            "example": "9d968701-ab8b-4ac8-b8cb-68e68eca21e3",
             "in": "path",
             "name": "operation_id",
             "required": true,
@@ -5554,6 +5657,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5562,6 +5666,7 @@
           },
           {
             "description": "ID of the deployment.",
+            "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5596,6 +5701,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5604,6 +5710,7 @@
           },
           {
             "description": "ID of the deployment.",
+            "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5638,6 +5745,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5646,6 +5754,7 @@
           },
           {
             "description": "ID of the deployment.",
+            "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5693,6 +5802,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5701,6 +5811,7 @@
           },
           {
             "description": "ID of the deployment.",
+            "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5737,6 +5848,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5745,6 +5857,7 @@
           },
           {
             "description": "ID of the deployment.",
+            "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5782,6 +5895,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5790,6 +5904,7 @@
           },
           {
             "description": "ID of the deployment.",
+            "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
             "in": "path",
             "name": "id",
             "required": true,
@@ -5826,6 +5941,7 @@
         "parameters": [
           {
             "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -5930,6 +6046,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "Filters results to operations on the node pools of the Kubernetes cluster with this ID.",
             "example": "e384a1de-81f8-4cb2-b312-a7d88a9bf9cb",
             "in": "query",
             "name": "cluster_id",
@@ -5953,6 +6070,7 @@
             "x-go-name": "State"
           },
           {
+            "description": "Filters results to operations of this type: `REPLACE_NODE`, `RESET_VM`, `RESET_GPU`, or `DETECT_ONLY`.",
             "example": "RESET_VM",
             "in": "query",
             "name": "operation_type",
@@ -5960,6 +6078,7 @@
             "x-go-name": "OperationType"
           },
           {
+            "description": "Filters results to operations at this remediation stage: `PREPARED` (preparation, such as draining the node, is done), `VM_REMEDIATED` (the VM is remediated and healthy), `PENDING` (paused, and `state` is `PENDING`), or `COMPLETED` (skipped, and `state` is `SKIPPED`).",
             "example": "PREPARED",
             "in": "query",
             "name": "remediation_state",
@@ -5967,6 +6086,7 @@
             "x-go-name": "RemediationState"
           },
           {
+            "description": "Filters results to operations that completed after this time, in RFC 3339 format. Operations still in progress always match.",
             "example": "2025-10-01T00:00:00Z",
             "in": "query",
             "name": "lower_bound",
@@ -5974,6 +6094,7 @@
             "x-go-name": "LowerBound"
           },
           {
+            "description": "Filters results to operations that started before this time, in RFC 3339 format.",
             "example": "2025-10-31T23:59:59Z",
             "in": "query",
             "name": "upper_bound",
@@ -6842,6 +6963,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "ID of the Kubernetes cluster the VM belongs to. The cluster must have AutoClusters enabled and can't have a `control_plane_generation` of `2`.",
             "example": "e384a1de-81f8-4cb2-b312-a7d88a9bf9cb",
             "in": "path",
             "name": "cluster_id",
@@ -6850,6 +6972,7 @@
             "x-go-name": "ClusterID"
           },
           {
+            "description": "ID of the VM to remediate. It must be a node in the cluster.",
             "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "vm_id",
@@ -7088,6 +7211,7 @@
         "operationId": "createNodePool",
         "parameters": [
           {
+            "description": "A node pool to create in a Kubernetes cluster.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -7315,6 +7439,7 @@
             "x-go-name": "NodePoolID"
           },
           {
+            "description": "Changes to make to a node pool. Fields you leave out keep their current values.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -7507,6 +7632,68 @@
         ]
       }
     },
+    "/projects/{project_id}/kubernetes/nodepools/{node_pool_id}/nodes/delete": {
+      "post": {
+        "description": "A successful response returns a DELETE_NODES operation you can poll. When it\ncompletes, its result has count_before, the node pool's count when the\noperation started, and count_after, its count after the operation:\nlower than count_before by the number of nodes deleted under RELEASE, but\nnever below zero, and equal to it under RETAIN.\n\nThe result's nodes lists the requested nodes the operation did not delete,\nand is empty when it deleted every one. No capacity is released for a node\nin it. Each entry has node_name; instance_id, absent when the name matched\nno node; outcome; and error, present only when outcome is FAILED. Outcome\nNOT_EXIST means the name matched no node of the node pool. FAILED means\nthe node was not deleted, either because its deletion failed and it was\nreturned to service or because it was left untouched; error says which,\nfor display only.\n\nName each node by its Kubernetes Node name, such as\nnp-92caf24b-1.us-east1-a.compute.internal, or by the short name the node\npool's nodes list reports, such as np-92caf24b-1. capacity_action\ndecides the count: RELEASE lowers it by the number of deleted nodes that\nwere running, but nodes the node pool has above its count are used up\nfirst, and deleting a node that was already stopped does not change it.\nRETAIN keeps it, so the node pool replaces the deleted nodes.\n\nA node the node pool cannot give up now, because another operation is\nacting on it or it is not running, is left untouched and reported as\nFAILED; the request's other nodes are still deleted. The whole request is\nrefused with 409 only while another operation holds the node pool.",
+        "operationId": "deleteNodePoolNodes",
+        "parameters": [
+          {
+            "description": "ID of the project that owns the node pool.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "ProjectID"
+          },
+          {
+            "description": "ID of the node pool.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "node_pool_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "NodePoolID"
+          },
+          {
+            "description": "KubernetesNodePoolNodesDeleteRequest deletes specific nodes from a node pool.",
+            "in": "body",
+            "name": "Body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/KubernetesNodePoolNodesDeleteRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/asyncOperationResponse"
+          },
+          "400": {
+            "$ref": "#/responses/badReqError"
+          },
+          "401": {
+            "$ref": "#/responses/authError"
+          },
+          "403": {
+            "$ref": "#/responses/permissionsError"
+          },
+          "404": {
+            "$ref": "#/responses/notFoundError"
+          },
+          "409": {
+            "$ref": "#/responses/conflictError"
+          },
+          "500": {
+            "$ref": "#/responses/serverError"
+          }
+        },
+        "summary": "Deletes specific nodes of a Kubernetes node pool and returns the async operation.",
+        "tags": [
+          "Kubernetes Node Pools"
+        ]
+      }
+    },
     "/projects/{project_id}/kubernetes/nodepools/{node_pool_id}/nodes/{node_id}": {
       "get": {
         "description": "A current snapshot of the Node as the cluster reports it.",
@@ -7532,7 +7719,7 @@
           },
           {
             "description": "ID of the node. Node IDs are the IDs of the VMs backing the nodes.",
-            "example": "1e490fee-1624-4cab-a535-061ae6fdf863",
+            "example": "53f9c6f7-b7ec-4041-a790-b684ce14e2ae",
             "in": "path",
             "name": "node_id",
             "required": true,
@@ -7625,6 +7812,7 @@
             "x-go-name": "NodePoolID"
           },
           {
+            "description": "Defines how many nodes a node pool rotation replaces at a time and starts the rotation.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -7902,6 +8090,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "Type of resource to query metrics for, for example `shareddisk`. The service ignores it for now.",
             "example": "shareddisk",
             "in": "query",
             "name": "resource_type",
@@ -8690,6 +8879,7 @@
         "operationId": "createLoadBalancer",
         "parameters": [
           {
+            "description": "Settings for a new internal load balancer.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -8939,6 +9129,7 @@
             "x-go-name": "LoadBalancerID"
           },
           {
+            "description": "Changes to make to an internal load balancer; fields you leave out keep their current values.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -9317,12 +9508,14 @@
         "operationId": "listNvlinkDomains",
         "parameters": [
           {
-            "description": "Project ID",
+            "description": "ID of the project.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "format": "uuid",
             "in": "path",
             "name": "project_id",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "x-go-name": "ProjectID"
           }
         ],
         "responses": {
@@ -10368,6 +10561,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "Filters results to Slurm clusters with these names. Names must match exactly.",
             "example": "my-slurm-cluster",
             "in": "query",
             "items": {
@@ -10378,6 +10572,7 @@
             "x-go-name": "Names"
           },
           {
+            "description": "Filters results to Slurm clusters in this location.",
             "example": "us-east-1",
             "in": "query",
             "name": "location",
@@ -10393,6 +10588,7 @@
             "x-go-name": "State"
           },
           {
+            "description": "Filters results to the Slurm clusters with these IDs.",
             "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "query",
             "items": {
@@ -10678,6 +10874,7 @@
             "x-go-name": "SlurmClusterID"
           },
           {
+            "description": "Filters results to the nodeset with this name. The match ignores case.",
             "example": "my-slurm-node-pool",
             "in": "query",
             "name": "name",
@@ -10706,6 +10903,7 @@
         "operationId": "createSlurmNodeset",
         "parameters": [
           {
+            "description": "A nodeset to create in a Slurm cluster.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -10905,6 +11103,7 @@
             "x-go-name": "SlurmClusterID"
           },
           {
+            "description": "ID of the nodeset to delete.",
             "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "nodeset_id",
@@ -10954,6 +11153,7 @@
             "x-go-name": "SlurmClusterID"
           },
           {
+            "description": "ID of the nodeset.",
             "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "nodeset_id",
@@ -11000,6 +11200,7 @@
             "x-go-name": "SlurmClusterID"
           },
           {
+            "description": "ID of the nodeset to update.",
             "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "nodeset_id",
@@ -11008,6 +11209,7 @@
             "x-go-name": "NodesetID"
           },
           {
+            "description": "The new node count for a nodeset.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -11043,6 +11245,7 @@
         "parameters": [
           {
             "description": "ID of the project that owns the disks.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
             "in": "path",
             "name": "project_id",
             "required": true,
@@ -11051,6 +11254,9 @@
           },
           {
             "description": "Filters results to disks with these IDs.",
+            "example": [
+              "09ae8411-0fbb-411c-898c-2b8f19622ae1"
+            ],
             "in": "query",
             "items": {
               "type": "string"
@@ -11061,6 +11267,7 @@
           },
           {
             "description": "Filters results to disks in this location.",
+            "example": "us-east1-a",
             "in": "query",
             "name": "location",
             "type": "string",
@@ -11068,6 +11275,9 @@
           },
           {
             "description": "Filters results to disks with these names.",
+            "example": [
+              "my-disk"
+            ],
             "in": "query",
             "items": {
               "type": "string"
@@ -11117,6 +11327,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "The disk to create. Set either `snapshot_id`, or `size` and `location`. A `persistent-ssd` disk is 1 GiB to 10 TiB.\nA `shared-volume` disk is at least 1 TiB and doesn't accept `block_size` or `snapshot_id`.\nWhen you set `snapshot_id`, the API ignores `size`, `location`, and `block_size`.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -11359,6 +11570,7 @@
             "x-go-name": "DiskID"
           },
           {
+            "description": "The new size of a disk. A `persistent-ssd` disk can't shrink, and can grow up to 10 TiB.\nA `shared-volume` disk can grow or shrink, down to 1 TiB.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -11473,8 +11685,7 @@
         ],
         "responses": {
           "200": {
-            "$ref": "#/responses/getS3BucketResponse",
-            "description": "// Returns the created bucket"
+            "$ref": "#/responses/getS3BucketResponse"
           },
           "400": {
             "$ref": "#/responses/badReqError"
@@ -11685,8 +11896,7 @@
         ],
         "responses": {
           "200": {
-            "$ref": "#/responses/getS3BucketResponse",
-            "description": "// Returns the updated bucket"
+            "$ref": "#/responses/getS3BucketResponse"
           },
           "400": {
             "$ref": "#/responses/badReqError"
@@ -11743,8 +11953,7 @@
         ],
         "responses": {
           "200": {
-            "$ref": "#/responses/getS3BucketResponse",
-            "description": "// Returns the updated bucket"
+            "$ref": "#/responses/getS3BucketResponse"
           },
           "400": {
             "$ref": "#/responses/badReqError"
@@ -11793,8 +12002,7 @@
         ],
         "responses": {
           "200": {
-            "$ref": "#/responses/getS3BucketResponse",
-            "description": "// Returns the updated bucket"
+            "$ref": "#/responses/getS3BucketResponse"
           },
           "400": {
             "$ref": "#/responses/badReqError"
@@ -11869,6 +12077,7 @@
             "x-go-name": "ProjectID"
           },
           {
+            "description": "The disk snapshot to create, from a disk in the same project.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -12111,6 +12320,7 @@
             "x-go-name": "SnapshotID"
           },
           {
+            "description": "The new name for a disk snapshot.",
             "in": "body",
             "name": "Body",
             "required": true,
@@ -12528,6 +12738,9 @@
         },
         "bindings_to_delete": {
           "description": "IDs of the user's role bindings to delete. A user always needs an `org` binding, so to delete one, create another\nin the same request.",
+          "example": [
+            "7b6e8d2c-9a4f-4d3b-8c1e-5f2a9b8c7d6e"
+          ],
           "items": {
             "type": "string"
           },
@@ -12555,6 +12768,9 @@
         },
         "bindings_to_delete": {
           "description": "IDs of the service account's role bindings to delete.",
+          "example": [
+            "7b6e8d2c-9a4f-4d3b-8c1e-5f2a9b8c7d6e"
+          ],
           "items": {
             "type": "string"
           },
@@ -12583,6 +12799,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/schemas/utils/fetch"
     },
     "AttachedDiskV1": {
+      "description": "A disk attached to a VM.",
       "properties": {
         "attachment_type": {
           "description": "How the disk is attached to the VM: os (boot disk) or data.",
@@ -12726,11 +12943,6 @@
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
-    "AutoRemediation": {
-      "description": "AutoRemediation represents the auto remediation action type for an issue.\nexample: REPLACE_NODE\nenum: REPLACE_NODE,OFF",
-      "type": "string",
-      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
-    },
     "Backend": {
       "description": "Backend defines the backend server configuration.",
       "properties": {
@@ -12864,6 +13076,7 @@
         },
         "last_updated": {
           "description": "When the costs were last computed, as an RFC 3339 timestamp.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "LastUpdated"
         }
@@ -12941,9 +13154,11 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "BulkCreateLocationInfo": {
+      "description": "A location to create VMs in, with the subnet and transport partition to use there.",
       "properties": {
         "ib_partition_id": {
           "description": "Deprecated: Use transport_partition_id instead.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "IBPartitionID"
         },
@@ -12961,7 +13176,7 @@
         },
         "transport_partition_id": {
           "description": "ID of the Infiniband or RoCE partition to create the VMs in, if a transport type was\nspecified. Must be in the same location as the VMs.",
-          "example": "09ae8411-0fbb-411c-898c-2b8f19622ae1",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "TransportPartitionID"
         }
@@ -12973,6 +13188,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "BulkInstancePostRequestV1": {
+      "description": "A request to create one or more VMs from an instance template, given by ID or inline.",
       "properties": {
         "count": {
           "description": "Number of VMs to create. If multiple locations are specified, this is the number of VMs\ncreated in each location.",
@@ -13027,6 +13243,7 @@
         },
         "nvlink_domain_id": {
           "description": "ID of the NVLink domain to create the VMs in.",
+          "example": "550e8400-e29b-41d4-a716-446655440000",
           "type": "string",
           "x-go-name": "NvlinkDomainID"
         },
@@ -13042,6 +13259,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "CCRTokenRequest": {
+      "description": "The alias and expiration time for a new container registry token.",
       "properties": {
         "alias": {
           "description": "Alias for the new token, used to identify it.",
@@ -13060,9 +13278,11 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "CCRTokenResponse": {
+      "description": "A new container registry token.",
       "properties": {
         "token": {
           "description": "Token used to authenticate to the container registry.",
+          "example": "my-crusoe-registry-token",
           "type": "string",
           "x-go-name": "Token"
         }
@@ -13071,8 +13291,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "CapacityV1": {
+      "description": "Available capacity for one VM type in one location.",
       "properties": {
         "location": {
+          "description": "Location the capacity is in.",
           "example": "us-east",
           "type": "string",
           "x-go-name": "Location"
@@ -13085,6 +13307,7 @@
           "x-go-name": "NumSlices"
         },
         "quantity": {
+          "description": "Number of VMs of this type that fit in the location now, on hosts that are unreserved or reserved\nfor your projects. The API can cap the count at `1`, so read any value above `0` as available.",
           "example": 8,
           "format": "uint32",
           "type": "integer",
@@ -13097,6 +13320,7 @@
           "x-go-name": "QuotaType"
         },
         "type": {
+          "description": "Name of the VM type.",
           "example": "a100.2x",
           "type": "string",
           "x-go-name": "Type"
@@ -13110,6 +13334,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "CcrImage": {
+      "description": "An image in a container registry repository. Other endpoints take its `name` as `image_id`.",
       "properties": {
         "manifest_count": {
           "description": "Number of manifests in the image.",
@@ -13140,6 +13365,7 @@
         },
         "url": {
           "description": "URL at which the image can be accessed.",
+          "example": "registry.us-east1-a.ccr.crusoecloudcompute.com/my-repository.ab4a6b00/my-image",
           "type": "string",
           "x-go-name": "URL"
         }
@@ -13155,11 +13381,13 @@
         },
         "description": {
           "description": "Optional human-readable description.",
+          "example": "Hugging Face token for private models",
           "type": "string",
           "x-go-name": "Description"
         },
         "name": {
           "description": "Name of the credential.",
+          "example": "my-credential",
           "type": "string",
           "x-go-name": "Name"
         }
@@ -13176,21 +13404,25 @@
       "properties": {
         "deployment_name": {
           "description": "User-chosen deployment name.",
+          "example": "my-deployment",
           "type": "string",
           "x-go-name": "DeploymentName"
         },
         "fine_tuned_model": {
           "description": "The fine-tuned model to deploy.",
+          "example": "ftmodel-a094f2b8-b558-4431-a987-6fc316f42474",
           "type": "string",
           "x-go-name": "FineTunedModel"
         },
         "flavor_id": {
           "description": "ID of the flavor (hardware/model shape) to deploy on.",
+          "example": "8c69cb7b-f39b-4179-bf10-bf2b0ae3f026",
           "type": "string",
           "x-go-name": "FlavorID"
         },
         "replicas": {
           "description": "Number of replicas to run.",
+          "example": 2,
           "format": "int32",
           "type": "integer",
           "x-go-name": "Replicas"
@@ -13261,7 +13493,14 @@
           "x-go-name": "RetentionPeriod"
         },
         "retention_period_unit": {
-          "$ref": "#/definitions/S3RetentionPeriodUnit"
+          "description": "Unit of measurement for the retention period: days or years.",
+          "enum": [
+            "days",
+            "years"
+          ],
+          "example": "days",
+          "type": "string",
+          "x-go-name": "RetentionPeriodUnit"
         },
         "tags": {
           "additionalProperties": {
@@ -13272,7 +13511,14 @@
           "x-go-name": "Tags"
         },
         "versioning_state": {
-          "$ref": "#/definitions/S3VersioningState"
+          "description": "Versioning state for the new bucket: disabled or enabled.\nVersioning cannot be disabled once it is enabled.",
+          "enum": [
+            "disabled",
+            "enabled"
+          ],
+          "example": "enabled",
+          "type": "string",
+          "x-go-name": "VersioningState"
         }
       },
       "required": [
@@ -13436,11 +13682,15 @@
       "properties": {
         "client_id": {
           "description": "Client ID of the SSO provider. Required for okta and other providers.",
+          "example": "0oa1b2c3d4e5f6g7h8i9",
           "type": "string",
           "x-go-name": "ClientID"
         },
         "email_domains": {
           "description": "Email domains that use the SSO provider. Required for okta and other providers.",
+          "example": [
+            "example.com"
+          ],
           "items": {
             "type": "string"
           },
@@ -13449,6 +13699,7 @@
         },
         "issuer_uri": {
           "description": "Issuer URI of the SSO provider. Required for okta and other providers.",
+          "example": "https://example.okta.com",
           "type": "string",
           "x-go-name": "IssuerURI"
         },
@@ -13493,6 +13744,7 @@
       "properties": {
         "created_at": {
           "description": "RFC 3339 creation timestamp.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
@@ -13501,36 +13753,43 @@
         },
         "description": {
           "description": "Human-readable description.",
+          "example": "Hugging Face token for private models",
           "type": "string",
           "x-go-name": "Description"
         },
         "id": {
           "description": "Credential ID.",
+          "example": "4ece55fc-44b7-4c31-bdc2-c90f7fb1900e",
           "type": "string",
           "x-go-name": "ID"
         },
         "name": {
           "description": "Name of the credential.",
+          "example": "my-credential",
           "type": "string",
           "x-go-name": "Name"
         },
         "org_id": {
           "description": "Owning organization ID.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "OrgID"
         },
         "project_id": {
           "description": "Owning project ID.",
+          "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
           "type": "string",
           "x-go-name": "ProjectID"
         },
         "updated_at": {
           "description": "RFC 3339 last-update timestamp.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "UpdatedAt"
         },
         "vendor": {
           "description": "Vendor the credential is for (e.g. \"huggingface\").",
+          "example": "huggingface",
           "type": "string",
           "x-go-name": "Vendor"
         }
@@ -13543,6 +13802,7 @@
       "properties": {
         "token": {
           "description": "Access token, such as a Hugging Face token. Responses mask it, except when you create the credential or get it with `reveal` set to `true`.",
+          "example": "hf_0123456789abcdefghijklmnopqrstuvwx",
           "type": "string",
           "x-go-name": "Token"
         }
@@ -13555,7 +13815,9 @@
       "properties": {
         "tags": {
           "description": "New set of tags to associate with the custom image.",
-          "example": "[latest]",
+          "example": [
+            "latest"
+          ],
           "items": {
             "type": "string"
           },
@@ -13607,7 +13869,10 @@
         },
         "tags": {
           "description": "Tags to associate with the new custom image.",
-          "example": "22.04,latest",
+          "example": [
+            "22.04",
+            "latest"
+          ],
           "items": {
             "type": "string"
           },
@@ -13630,22 +13895,26 @@
         },
         "context_length": {
           "description": "Maximum context length supported by the model.",
+          "example": 1048576,
           "format": "int32",
           "type": "integer",
           "x-go-name": "ContextLength"
         },
         "description": {
           "description": "Human-readable description of the model.",
+          "example": "Model by deepseek-ai - (text-generation) - 304.2B parameters",
           "type": "string",
           "x-go-name": "Description"
         },
         "icon": {
           "description": "URL of the model icon.",
+          "example": "https://huggingface.co/api/organizations/deepseek-ai/avatar",
           "type": "string",
           "x-go-name": "Icon"
         },
         "id": {
           "description": "Model endpoint ID.",
+          "example": "my-model",
           "type": "string",
           "x-go-name": "ID"
         },
@@ -13666,36 +13935,47 @@
         },
         "model_name": {
           "description": "Underlying (served) model name.",
+          "example": "deepseek-ai/DeepSeek-V4-Flash-0731",
           "type": "string",
           "x-go-name": "ModelName"
         },
         "name": {
           "description": "Display name of the model.",
+          "example": "my-model",
           "type": "string",
           "x-go-name": "Name"
         },
         "owned_by": {
           "description": "Owner of the model.",
+          "example": "deepseek-ai",
           "type": "string",
           "x-go-name": "OwnedBy"
         },
         "quantization": {
           "description": "Quantization applied to the model, if any.",
+          "example": "fp8",
           "type": "string",
           "x-go-name": "Quantization"
         },
         "region": {
           "description": "Region the model is served in.",
+          "example": "us-east1-a",
           "type": "string",
           "x-go-name": "Region"
         },
         "status": {
           "description": "Serving status of the model.",
+          "example": "READY",
           "type": "string",
           "x-go-name": "Status"
         },
         "supported_parameters": {
           "description": "Inference parameters supported by the model.",
+          "example": [
+            "min_p",
+            "top_k",
+            "skip_special_tokens"
+          ],
           "items": {
             "type": "string"
           },
@@ -13704,6 +13984,9 @@
         },
         "tags": {
           "description": "Tags associated with the model.",
+          "example": [
+            "text to text"
+          ],
           "items": {
             "type": "string"
           },
@@ -13711,7 +13994,8 @@
           "x-go-name": "Tags"
         },
         "type": {
-          "description": "Model type (e.g. \"base_model\", \"adapter\").",
+          "description": "Type of the model, such as chat or multimodal.",
+          "example": "chat",
           "type": "string",
           "x-go-name": "Type"
         }
@@ -13724,16 +14008,19 @@
       "properties": {
         "id": {
           "description": "ID of the affected deployment.",
+          "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
           "type": "string",
           "x-go-name": "ID"
         },
         "operation_id": {
           "description": "ID of the operation that tracks this request.",
+          "example": "9d968701-ab8b-4ac8-b8cb-68e68eca21e3",
           "type": "string",
           "x-go-name": "OperationID"
         },
         "status": {
           "description": "Resulting status.",
+          "example": "creating",
           "type": "string",
           "x-go-name": "Status"
         }
@@ -13746,17 +14033,20 @@
       "properties": {
         "message": {
           "description": "Human-readable progress message.",
+          "example": "Deploying model",
           "type": "string",
           "x-go-name": "Message"
         },
         "percent": {
           "description": "Completion percentage (0-100).",
+          "example": 60,
           "format": "int32",
           "type": "integer",
           "x-go-name": "Percent"
         },
         "updated_at": {
           "description": "RFC 3339 timestamp of the last progress update.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "UpdatedAt"
         }
@@ -13782,11 +14072,13 @@
       "description": "DiagnosticResponse is the REST response for creating a diagnostic.",
       "properties": {
         "already_pending": {
+          "description": "Whether the VM already had a pending diagnostic report, which the request returns instead of starting a new one.",
           "example": false,
           "type": "boolean",
           "x-go-name": "AlreadyPending"
         },
         "id": {
+          "description": "ID of the diagnostic report. When `already_pending` is `true`, it's the ID of the report that was already pending.",
           "example": "123e4567-e89b-12d3-a456-426614174000",
           "type": "string",
           "x-go-name": "ID"
@@ -13803,6 +14095,7 @@
       "description": "DiagnosticStatusResponse is the REST response for diagnostic status.",
       "properties": {
         "created_at": {
+          "description": "When the diagnostic report was created, in RFC 3339 format.",
           "example": "2024-01-15T10:30:00Z",
           "type": "string",
           "x-go-name": "CreatedAt"
@@ -13814,16 +14107,19 @@
           "x-go-name": "ErrorMessage"
         },
         "status": {
+          "description": "Status of the diagnostic report: `pending`, `running`, `completed`, `failed`, or `timeout`.\nYou can download the report once it's `completed`.",
           "example": "completed",
           "type": "string",
           "x-go-name": "Status"
         },
         "type": {
+          "description": "Type of the diagnostic report: `nvidia_bug_report` or `amd_bug_report`.",
           "example": "nvidia_bug_report",
           "type": "string",
           "x-go-name": "Type"
         },
         "updated_at": {
+          "description": "When the diagnostic report was last updated, in RFC 3339 format.",
           "example": "2024-01-15T10:35:00Z",
           "type": "string",
           "x-go-name": "UpdatedAt"
@@ -13839,6 +14135,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "DiskAttachment": {
+      "description": "A disk to attach to a VM, and how to attach it.",
       "properties": {
         "attachment_type": {
           "description": "Role the disk plays for the VM: os or data.",
@@ -13913,6 +14210,9 @@
         },
         "vm_ids": {
           "description": "IDs of the VMs to migrate. At most one of vm_id or vm_ids may be specified. If neither is,\nevery VM in the project is migrated instead.",
+          "example": [
+            "53f9c6f7-b7ec-4041-a790-b684ce14e2ae"
+          ],
           "items": {
             "type": "string"
           },
@@ -13952,6 +14252,7 @@
       "properties": {
         "error": {
           "description": "Set on failure for this VM; other VMs' results are unaffected.",
+          "example": "VM 53f9c6f7-b7ec-4041-a790-b684ce14e2ae already has an active migration in progress",
           "type": "string",
           "x-go-name": "Error"
         },
@@ -13974,11 +14275,8 @@
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
-    "DiskModeType": {
-      "type": "string",
-      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
-    },
     "DiskSnapshot": {
+      "description": "A snapshot of a disk, which you can create new disks from.",
       "properties": {
         "block_size": {
           "description": "Block size of the disk snapshot, in bytes: 512 or 4096.",
@@ -14036,6 +14334,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "DiskSnapshotPatchRequest": {
+      "description": "The new name for a disk snapshot.",
       "properties": {
         "name": {
           "description": "New name for the disk snapshot.",
@@ -14051,6 +14350,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "DiskSnapshotPostRequestV1": {
+      "description": "The disk snapshot to create, from a disk in the same project.",
       "properties": {
         "disk_id": {
           "description": "ID of the disk to snapshot.",
@@ -14100,6 +14400,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "DiskV1": {
+      "description": "A disk in a project.",
       "properties": {
         "attached_to": {
           "description": "VMs the disk is currently attached to.",
@@ -14199,6 +14500,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "DisksPatchRequest": {
+      "description": "The new size of a disk. A `persistent-ssd` disk can't shrink, and can grow up to 10 TiB.\nA `shared-volume` disk can grow or shrink, down to 1 TiB.",
       "properties": {
         "size": {
           "description": "New storage capacity for the disk, given as a size and unit in the format [Size][Unit], for example 100GiB or 1TiB.",
@@ -14214,6 +14516,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "DisksPostRequestV1": {
+      "description": "The disk to create. Set either `snapshot_id`, or `size` and `location`. A `persistent-ssd` disk is 1 GiB to 10 TiB.\nA `shared-volume` disk is at least 1 TiB and doesn't accept `block_size` or `snapshot_id`.\nWhen you set `snapshot_id`, the API ignores `size`, `location`, and `block_size`.",
       "properties": {
         "block_size": {
           "description": "Block size for the new disk, in bytes: 512 or 4096.",
@@ -14275,7 +14578,14 @@
           "x-go-name": "RetentionPeriod"
         },
         "retention_period_unit": {
-          "$ref": "#/definitions/S3RetentionPeriodUnit"
+          "description": "Unit of measurement for the retention period: days or years.",
+          "enum": [
+            "days",
+            "years"
+          ],
+          "example": "days",
+          "type": "string",
+          "x-go-name": "RetentionPeriodUnit"
         }
       },
       "type": "object",
@@ -14396,11 +14706,13 @@
         },
         "state": {
           "description": "State of the organization, such as `ORGANIZATION_STATE_ACTIVE` or `ORGANIZATION_STATE_SUSPENDED`.",
+          "example": "ORGANIZATION_STATE_ACTIVE",
           "type": "string",
           "x-go-name": "State"
         },
         "state_reason": {
           "description": "Reason for the organization's state, such as `ORGANIZATION_STATE_REASON_PAYMENT_DELINQUENT`.",
+          "example": "ORGANIZATION_STATE_REASON_UNSPECIFIED",
           "type": "string",
           "x-go-name": "StateReason"
         },
@@ -14620,22 +14932,26 @@
       "properties": {
         "instruct_type": {
           "description": "Instruction tuning type (e.g. \"chat\").",
+          "example": "chat",
           "type": "string",
           "x-go-name": "InstructType"
         },
         "modality": {
           "description": "Model modality (e.g. \"text\").",
+          "example": "text",
           "type": "string",
           "x-go-name": "Modality"
         },
         "parameter_count": {
           "description": "Number of model parameters.",
+          "example": 304180418494,
           "format": "int64",
           "type": "integer",
           "x-go-name": "ParameterCount"
         },
         "tokenizer": {
           "description": "Tokenizer identifier.",
+          "example": "transformers",
           "type": "string",
           "x-go-name": "Tokenizer"
         }
@@ -14648,50 +14964,59 @@
       "properties": {
         "event_time": {
           "description": "When these values took effect, in RFC 3339 format.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "EventTime"
         },
         "global_capacity": {
           "description": "Number of reserved GPUs for the product line that aren't tied to a single region.",
+          "example": 0,
           "format": "int64",
           "type": "integer",
           "x-go-name": "GlobalCapacity"
         },
         "gpu_usage": {
           "description": "Number of GPUs in use in the region. In `global` entries, the number in use beyond the regional reserved capacity,\nacross all regions.",
+          "example": 72,
           "format": "int64",
           "type": "integer",
           "x-go-name": "GPUUsage"
         },
         "on_demand_count": {
           "description": "Number of GPUs in use beyond the regional and global reserved capacity.",
+          "example": 8,
           "format": "int64",
           "type": "integer",
           "x-go-name": "OnDemandCount"
         },
         "organization_id": {
           "description": "ID of the organization.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "OrganizationID"
         },
         "price": {
           "description": "Price per GPU hour, in US dollars, of GPU usage beyond the reserved capacity in the region. It's `-1` in `global`\nentries.",
+          "example": 2.5,
           "format": "double",
           "type": "number",
           "x-go-name": "Price"
         },
         "product_line": {
           "description": "Product line the entry applies to.",
+          "example": "h100",
           "type": "string",
           "x-go-name": "ProductLine"
         },
         "region": {
           "description": "Region the entry applies to, or `global` for the entry that covers all regions.",
+          "example": "us-east1",
           "type": "string",
           "x-go-name": "Region"
         },
         "regional_capacity": {
           "description": "Number of reserved GPUs tied to the region. It's `0` in `global` entries.",
+          "example": 64,
           "format": "int64",
           "type": "integer",
           "x-go-name": "RegionalCapacity"
@@ -14705,50 +15030,59 @@
       "properties": {
         "event_time": {
           "description": "When these values took effect, in RFC 3339 format.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "EventTime"
         },
         "global_reservation_capacity": {
           "description": "Number of reserved GPUs for the product line that aren't tied to a single region.",
+          "example": 0,
           "format": "int64",
           "type": "integer",
           "x-go-name": "GlobalCapacity"
         },
         "organization_id": {
           "description": "ID of the organization.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "OrganizationID"
         },
         "overage_count": {
           "description": "Number of GPUs in use beyond the regional and global reserved capacity. Omitted when zero.",
+          "example": 8,
           "format": "int64",
           "type": "integer",
           "x-go-name": "OnDemandCount"
         },
         "price": {
           "description": "Price per GPU hour, in US dollars, of GPU usage beyond the reserved capacity in the region.",
+          "example": 2.5,
           "format": "double",
           "type": "number",
           "x-go-name": "Price"
         },
         "product_line": {
           "description": "Product line the entry applies to.",
+          "example": "h100",
           "type": "string",
           "x-go-name": "ProductLine"
         },
         "region": {
           "description": "Region the entry applies to.",
+          "example": "us-east1",
           "type": "string",
           "x-go-name": "Region"
         },
         "regional_reservation_capacity": {
           "description": "Number of reserved GPUs tied to the region. Omitted when zero.",
+          "example": 64,
           "format": "int64",
           "type": "integer",
           "x-go-name": "RegionalCapacity"
         },
         "running_compute_unit_count": {
           "description": "Number of GPUs in use in the region.",
+          "example": 72,
           "format": "int64",
           "type": "integer",
           "x-go-name": "GPUUsage"
@@ -14914,6 +15248,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "HealthCheckOptions": {
+      "description": "Health check settings for an internal load balancer's backends. Send each number as a string.",
       "properties": {
         "failure_count": {
           "description": "Number of allowed failures before considering a backend unhealthy.",
@@ -14994,6 +15329,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "HostChannelAdapter": {
+      "description": "A VM's host channel adapter (HCA), with the transport network and partition it's in.",
       "properties": {
         "guid": {
           "description": "Globally unique identifier (GUID) of the host channel adapter.",
@@ -15002,22 +15338,26 @@
           "x-go-name": "GUID"
         },
         "ib_network_id": {
+          "description": "Deprecated: use `transport_network_id`, which has the same value.",
+          "example": "845a5cb1-2a83-46f2-88d1-1dfae0e59a7b",
           "type": "string",
           "x-go-name": "IBNetworkID"
         },
         "ib_partition_id": {
+          "description": "Deprecated: use `transport_partition_id`, which has the same value.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "IBPartitionID"
         },
         "transport_network_id": {
           "description": "ID of the transport network the host channel adapter is attached to.",
-          "example": "ca39e669-47ee-456b-968d-303234fbf99f",
+          "example": "845a5cb1-2a83-46f2-88d1-1dfae0e59a7b",
           "type": "string",
           "x-go-name": "TransportNetworkID"
         },
         "transport_partition_id": {
           "description": "ID of the transport partition the host channel adapter is attached to.",
-          "example": "ca39e669-47ee-456b-968d-303234fbf99f",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "TransportPartitionID"
         },
@@ -15040,6 +15380,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "IBNetwork": {
+      "description": "An InfiniBand network: the machines on one physical InfiniBand fabric in a location.",
       "properties": {
         "capacities": {
           "description": "Available capacity in the network, broken down by VM slice type.",
@@ -15078,6 +15419,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "IBNetworkCapacity": {
+      "description": "The capacity an InfiniBand network has available to the project for one instance type.",
       "properties": {
         "quantity": {
           "description": "Number of slices of the given slice type.",
@@ -15101,6 +15443,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "IBPartition": {
+      "description": "A partition of an InfiniBand network that isolates the VMs in it from other VMs on that network.",
       "properties": {
         "ib_network_id": {
           "description": "ID of the InfiniBand network the partition belongs to.",
@@ -15153,6 +15496,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "IPAddresses": {
+      "description": "The private and public IPv4 addresses assigned to a VM's network interface or an internal load balancer.",
       "properties": {
         "private_ipv4": {
           "$ref": "#/definitions/PrivateIPv4Address"
@@ -15191,6 +15535,7 @@
         },
         "id": {
           "description": "ID of the user.",
+          "example": "d1e3a8c1-7d2e-4c5b-9f9a-2f5b3e9c1a44",
           "type": "string",
           "x-go-name": "ID"
         },
@@ -15265,15 +15610,19 @@
       "description": "IdentityCredential is a sign-in method the user has set up, such as a password, an authenticator app, a security key or single sign-on.",
       "properties": {
         "created_at": {
+          "description": "When the sign-in method was set up, in RFC 3339 format.",
           "format": "date-time",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
         "type": {
+          "description": "Type of the sign-in method: `password`, `totp`, `webauthn`, `lookup_secret` (recovery codes), or `oidc`\n(single sign-on, Google, or GitHub).",
+          "example": "password",
           "type": "string",
           "x-go-name": "Type"
         },
         "updated_at": {
+          "description": "When the sign-in method was last changed, in RFC 3339 format.",
           "format": "date-time",
           "type": "string",
           "x-go-name": "UpdatedAt"
@@ -15310,6 +15659,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "Image": {
+      "description": "An OS image to create VMs from: a Crusoe image or a custom image created from one of your disks.",
       "properties": {
         "created_at": {
           "description": "Creation timestamp of the image, in RFC3339 format.",
@@ -15331,7 +15681,10 @@
         },
         "locations": {
           "description": "Locations where the image is available.",
-          "example": "[us-east1, us-northcentral1]",
+          "example": [
+            "us-east1",
+            "us-northcentral1"
+          ],
           "items": {
             "type": "string"
           },
@@ -15346,7 +15699,10 @@
         },
         "supported_product_lines": {
           "description": "Product lines this image supports — instance types without their size suffix\n(e.g. \"h100-80gb-sxm-ib\" covers all h100-80gb-sxm-ib.Nx sizes). The values match\nthe product_line query filter. Omitted when no mapping is known (e.g. custom images).",
-          "example": "[h100-80gb-sxm, h100-80gb-sxm-ib]",
+          "example": [
+            "h100-80gb-sxm",
+            "h100-80gb-sxm-ib"
+          ],
           "items": {
             "type": "string"
           },
@@ -15355,7 +15711,10 @@
         },
         "tags": {
           "description": "Tags associated with the image.",
-          "example": "[20.4, latest]",
+          "example": [
+            "20.4",
+            "latest"
+          ],
           "items": {
             "type": "string"
           },
@@ -15375,6 +15734,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "InstanceDetails": {
+      "description": "A VM in a node pool and whether it uses the node pool's current configuration.",
       "properties": {
         "id": {
           "description": "ID of the instance.",
@@ -15583,6 +15943,8 @@
           "x-go-name": "Disks"
         },
         "ib_partition_id": {
+          "description": "Deprecated: use `transport_partition_id`, which has the same value.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "IBPartition"
         },
@@ -15690,7 +16052,7 @@
         },
         "transport_partition_id": {
           "description": "IB or RoCE partition to use for all VMs created from this instance template.\nOnly used for transport-enabled VM types. Empty if template has no location.",
-          "example": "09ae8411-0fbb-411c-898c-2b8f19622ae1",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "TransportPartitionID"
         },
@@ -15744,6 +16106,7 @@
         },
         "ib_partition_id": {
           "description": "Deprecated: Use transport_partition_id instead.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "IBPartition"
         },
@@ -15832,7 +16195,7 @@
         },
         "transport_partition_id": {
           "description": "IB or RoCE partition to use for all VMs created from this instance template.\nShould only be provided for transport-enabled VM types.\nThis is location-specific and must be provided if location is provided.",
-          "example": "09ae8411-0fbb-411c-898c-2b8f19622ae1",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "TransportPartitionID"
         },
@@ -15858,16 +16221,20 @@
       "description": "InstanceV1 contains identifying information about a vm instance for\nvms.instances endpoints.",
       "properties": {
         "billing_type": {
-          "description": "Billing type of the VM: On-demand, Spot, or PoC.\nvalues: On-demand, Spot, PoC",
+          "description": "Billing type of the VM: on-demand, reservation, spot, or poc.",
+          "example": "on-demand",
           "type": "string",
           "x-go-name": "BillingType"
         },
         "commitment_end": {
+          "description": "Always empty. Commitments are no longer supported.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "CommitmentEnd"
         },
         "commitment_period": {
           "description": "commitment is no longer supported",
+          "example": 0,
           "format": "int64",
           "type": "integer",
           "x-go-name": "CommitmentPeriod"
@@ -15944,6 +16311,7 @@
         },
         "nvlink_domain_id": {
           "description": "ID of the NVLink domain the VM belongs to, if any.",
+          "example": "550e8400-e29b-41d4-a716-446655440000",
           "type": "string",
           "x-go-name": "NvlinkDomainID"
         },
@@ -16040,7 +16408,18 @@
       "properties": {
         "attach_disks": {
           "description": "Disks to attach to the VM.",
-          "example": "[{disk_id: \"09ae8411-0fbb-411c-898c-2b8f19622ae1\", mode: \"read-write\", attachment_type: \"data\"}, {disk_id: \"b1f86d1b-42d2-490d-adb0-cc1029abf653\", mode: \"read-only\", attachment_type: \"data\"}]",
+          "example": [
+            {
+              "attachment_type": "data",
+              "disk_id": "09ae8411-0fbb-411c-898c-2b8f19622ae1",
+              "mode": "read-write"
+            },
+            {
+              "attachment_type": "data",
+              "disk_id": "b1f86d1b-42d2-490d-adb0-cc1029abf653",
+              "mode": "read-only"
+            }
+          ],
           "items": {
             "$ref": "#/definitions/DiskAttachment"
           },
@@ -16095,6 +16474,7 @@
         },
         "commitment_period": {
           "description": "CommitmentPeriod is deprecated, please use reservationID instead",
+          "example": 0,
           "format": "int64",
           "type": "integer",
           "x-go-name": "CommitmentPeriod"
@@ -16145,6 +16525,7 @@
       "properties": {
         "commitment_period": {
           "description": "commitment is no longer supported",
+          "example": 0,
           "format": "int64",
           "type": "integer",
           "x-go-name": "CommitmentPeriod"
@@ -16160,12 +16541,24 @@
         },
         "custom_image": {
           "description": "ID of a custom image to use for the new VM. Either image or custom_image should be supplied, not both.",
+          "example": "my-custom-image:latest",
           "type": "string",
           "x-go-name": "CustomImage"
         },
         "disks": {
           "description": "Disks to attach to the new VM.",
-          "example": "[{disk_id: \"09ae8411-0fbb-411c-898c-2b8f19622ae1\", mode: \"read-write\", attachment_type: \"data\"},",
+          "example": [
+            {
+              "attachment_type": "data",
+              "disk_id": "09ae8411-0fbb-411c-898c-2b8f19622ae1",
+              "mode": "read-write"
+            },
+            {
+              "attachment_type": "data",
+              "disk_id": "b1f86d1b-42d2-490d-adb0-cc1029abf653",
+              "mode": "read-only"
+            }
+          ],
           "items": {
             "$ref": "#/definitions/DiskAttachment"
           },
@@ -16220,6 +16613,7 @@
         },
         "nvlink_domain_id": {
           "description": "ID of the NVLink domain to create the VM in.",
+          "example": "550e8400-e29b-41d4-a716-446655440000",
           "type": "string",
           "x-go-name": "NvlinkDomainID"
         },
@@ -16308,36 +16702,43 @@
       "properties": {
         "cluster_address": {
           "description": "Address of the Kubernetes cluster to authenticate to.",
+          "example": "https://my-kubernetes-cluster-e384a1de.us-east1-a.cmk.crusoecloudcompute.com",
           "type": "string",
           "x-go-name": "ClusterAddress"
         },
         "cluster_ca_certificate": {
           "description": "CA certificate of the Kubernetes cluster to authenticate to.",
+          "example": "-----BEGIN CERTIFICATE----- MIIBszCCAVmgAwIBAgIU... -----END CERTIFICATE-----",
           "type": "string",
           "x-go-name": "ClusterCACert"
         },
         "cluster_name": {
           "description": "Name of the Kubernetes cluster to authenticate to.",
+          "example": "my-kubernetes-cluster",
           "type": "string",
           "x-go-name": "ClusterName"
         },
         "kube_config": {
           "description": "Kubeconfig for the Kubernetes cluster to authenticate to.",
+          "example": "{apiVersion: v1, kind: Config, clusters: [{name: my-kubernetes-cluster, cluster: {server: \"https://my-kubernetes-cluster-e384a1de.us-east1-a.cmk.crusoecloudcompute.com\", certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCg==}}], users: [{name: crusoe-client-admin-my-kubernetes-cluster, user: {client-certificate-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCg==, client-key-data: LS0tLS1CRUdJTiBFQyBQUklWQVRFIEtFWS0tLS0tCg==}}], contexts: [{name: my-kubernetes-cluster, context: {cluster: my-kubernetes-cluster, user: crusoe-client-admin-my-kubernetes-cluster}}], current-context: my-kubernetes-cluster}",
           "type": "string",
           "x-go-name": "KubeConfig"
         },
         "user_client_certificate": {
           "description": "Client certificate the user presents to authenticate to the cluster.",
+          "example": "-----BEGIN CERTIFICATE----- MIIC1TCCAb2gAwIBAgIU... -----END CERTIFICATE-----",
           "type": "string",
           "x-go-name": "UserClientCert"
         },
         "user_client_key": {
           "description": "Private key associated with the user's client certificate.",
+          "example": "-----BEGIN EC PRIVATE KEY----- MHcCAQEEIA... -----END EC PRIVATE KEY-----",
           "type": "string",
           "x-go-name": "UserClientKey"
         },
         "user_name": {
           "description": "Name of the authenticating user.",
+          "example": "crusoe-client-admin-my-kubernetes-cluster",
           "type": "string",
           "x-go-name": "UserName"
         }
@@ -16412,6 +16813,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesCancelNodePoolRotateResponse": {
+      "description": "The result of canceling a node pool rotation.",
       "properties": {
         "no_rotate_in_progress": {
           "description": "Whether there was no rotation in progress to cancel.",
@@ -17003,14 +17405,22 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesClustersVersionInfo": {
+      "description": "A Kubernetes cluster version. In locations where the control plane runs on VMs, pass its `cluster_version_name` as\nthe `version` of a new cluster.",
       "properties": {
         "cluster_version_name": {
           "description": "Version name of the Crusoe Kubernetes cluster image.",
+          "example": "1.34.5-cmk.36",
           "type": "string",
           "x-go-name": "ClusterVersionName"
         },
         "supported_features": {
           "description": "Features supported by this cluster version. Possible values today: \"oidc\",\n\"autoclusters\", \"active_health_checks\". New feature names may be added over time.\nAPI consumers should ignore unrecognized feature names.",
+          "example": [
+            "oidc",
+            "autoclusters",
+            "active_health_checks",
+            "node_taints"
+          ],
           "items": {
             "type": "string"
           },
@@ -17019,6 +17429,9 @@
         },
         "tags": {
           "description": "Tags associated with the version.",
+          "example": [
+            "stable"
+          ],
           "items": {
             "type": "string"
           },
@@ -17042,6 +17455,7 @@
       "description": "KubernetesCreateAddonsResponse is the response to installing add-ons.",
       "properties": {
         "addons": {
+          "description": "Outcome for each add-on in the request, in request order.",
           "items": {
             "$ref": "#/definitions/KubernetesCreatedAddon"
           },
@@ -17100,9 +17514,13 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesGetNodePoolRotateStatusResponse": {
+      "description": "A node pool's state and the VMs still on an older configuration.",
       "properties": {
         "out_of_sync_instances": {
           "description": "IDs of instances that are out of sync with the node pool configuration.",
+          "example": [
+            "53f9c6f7-b7ec-4041-a790-b684ce14e2ae"
+          ],
           "items": {
             "type": "string"
           },
@@ -17190,6 +17608,7 @@
       "description": "KubernetesListAddonsResponse lists the add-ons installed on a cluster.",
       "properties": {
         "addons": {
+          "description": "Add-ons installed on the cluster, sorted by `addon_type`.",
           "items": {
             "$ref": "#/definitions/KubernetesInstalledAddon"
           },
@@ -17207,6 +17626,7 @@
       "description": "KubernetesListAvailableAddonsResponse is one page of the available add-ons catalog.",
       "properties": {
         "addons": {
+          "description": "Add-ons on this page that you can install on the cluster, or for the Kubernetes version in the request.",
           "items": {
             "$ref": "#/definitions/KubernetesAvailableAddon"
           },
@@ -17227,6 +17647,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesNodePool": {
+      "description": "A group of nodes in a Kubernetes cluster that share a VM type and configuration.",
       "properties": {
         "autoscaling_config": {
           "$ref": "#/definitions/KubernetesNodePoolAutoscalingConfig"
@@ -17524,7 +17945,7 @@
         "affected_node_ids": {
           "description": "IDs of the affected nodes, when known. Node IDs are the IDs of the VMs\nbacking the nodes.",
           "example": [
-            "1e490fee-1624-4cab-a535-061ae6fdf863"
+            "53f9c6f7-b7ec-4041-a790-b684ce14e2ae"
           ],
           "items": {
             "type": "string"
@@ -17583,7 +18004,7 @@
         },
         "instance_id": {
           "description": "ID of the Crusoe VM that backs the node.",
-          "example": "1e490fee-1624-4cab-a535-061ae6fdf863",
+          "example": "53f9c6f7-b7ec-4041-a790-b684ce14e2ae",
           "type": "string",
           "x-go-name": "InstanceID"
         },
@@ -17657,7 +18078,40 @@
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
+    "KubernetesNodePoolNodesDeleteRequest": {
+      "description": "KubernetesNodePoolNodesDeleteRequest deletes specific nodes from a node pool.",
+      "properties": {
+        "capacity_action": {
+          "description": "What happens to the node pool's count for the deleted nodes. RELEASE\nlowers the count by the number of deleted nodes that were running, but\nnodes the node pool has above its count are used up first. Deleting a\nnode that was already stopped does not change the count, because the\nnode pool has already stopped counting it. RETAIN keeps the count, so the\nnode pool replaces the deleted nodes.",
+          "enum": [
+            "RELEASE",
+            "RETAIN"
+          ],
+          "example": "RELEASE",
+          "type": "string",
+          "x-go-name": "CapacityAction"
+        },
+        "node_names": {
+          "description": "Names of the nodes to delete: each node's Kubernetes Node name, as\nkubectl get nodes reports it, or its short name, as the node pool's\nnodes list reports it.",
+          "example": [
+            "np-92caf24b-1.us-east1-a.compute.internal"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-go-name": "NodeNames"
+        }
+      },
+      "required": [
+        "node_names",
+        "capacity_action"
+      ],
+      "type": "object",
+      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
     "KubernetesNodePoolPatchRequest": {
+      "description": "Changes to make to a node pool. Fields you leave out keep their current values.",
       "properties": {
         "action": {
           "default": "UPDATE",
@@ -17762,6 +18216,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesNodePoolPostRequest": {
+      "description": "A node pool to create in a Kubernetes cluster.",
       "properties": {
         "autoscaling_config": {
           "$ref": "#/definitions/KubernetesNodePoolAutoscalingConfig"
@@ -17799,6 +18254,7 @@
         },
         "ib_partition_id": {
           "description": "Deprecated: Use transport_partition_id instead.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "IBPartitionID"
         },
@@ -17892,7 +18348,7 @@
         },
         "transport_partition_id": {
           "description": "ID of the InfiniBand or RoCE partition to create the node pool in. Must be in the\nlocation of the cluster if specified.",
-          "example": "b1f86d1b-42d2-490d-adb0-cc1029abf653",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "TransportPartitionID"
         },
@@ -17910,6 +18366,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesNodePoolResponse": {
+      "description": "A node pool operation's `result`: the node pool and details about the outcome.",
       "properties": {
         "details": {
           "$ref": "#/definitions/OperationDetails"
@@ -17925,6 +18382,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesNodePoolRotateStartRequest": {
+      "description": "Defines how many nodes a node pool rotation replaces at a time and starts the rotation.",
       "properties": {
         "count": {
           "description": "Number of nodes to replace at a time when the strategy is 'count'.",
@@ -17973,14 +18431,20 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "KubernetesNodePoolsVersionInfo": {
+      "description": "A Kubernetes node pool version. Pass its `node_pool_version_name` as `node_pool_version` when you create or update a\nnode pool.",
       "properties": {
         "node_pool_version_name": {
           "description": "Version name of the Crusoe Kubernetes node pool image.",
+          "example": "1.34.5-cmk.36",
           "type": "string",
           "x-go-name": "NodePoolVersionName"
         },
         "supported_features": {
           "description": "Features supported by this node pool version. Possible values today: \"node_taints\",\n\"ephemeral_storage_for_containerd\". New feature names may be added over time.\nAPI consumers should ignore unrecognized feature names.",
+          "example": [
+            "ephemeral_storage_for_containerd",
+            "node_taints"
+          ],
           "items": {
             "type": "string"
           },
@@ -17989,6 +18453,9 @@
         },
         "tags": {
           "description": "Tags associated with the version.",
+          "example": [
+            "stable"
+          ],
           "items": {
             "type": "string"
           },
@@ -18123,21 +18590,25 @@
       "description": "LatestDiagnosticResponse is the REST response for latest diagnostic.",
       "properties": {
         "created_at": {
+          "description": "When the report was created, in RFC 3339 format. Set only when `has_diagnostic` is `true`.",
           "example": "2024-01-15T10:30:00Z",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
         "has_diagnostic": {
+          "description": "Whether the VM has a completed diagnostic report. When `false`, the other fields are left out.",
           "example": true,
           "type": "boolean",
           "x-go-name": "HasDiagnostic"
         },
         "id": {
+          "description": "ID of the VM's most recent completed diagnostic report. Set only when `has_diagnostic` is `true`.",
           "example": "123e4567-e89b-12d3-a456-426614174000",
           "type": "string",
           "x-go-name": "ID"
         },
         "updated_at": {
+          "description": "When the report was last updated, in RFC 3339 format. Set only when `has_diagnostic` is `true`.",
           "example": "2024-01-15T10:35:00Z",
           "type": "string",
           "x-go-name": "UpdatedAt"
@@ -18162,6 +18633,9 @@
         },
         "reservation_id": {
           "description": "IDs of the organization's reservations, limited to `product_line` when it's set. Includes reservations that aren't\nin effect, such as expired ones.",
+          "example": [
+            "804bf3a2-81f2-4d78-9a9e-dc6a55ed33d8"
+          ],
           "items": {
             "type": "string"
           },
@@ -18259,6 +18733,7 @@
         },
         "next_cursor": {
           "description": "Cursor for the next page of events, if any.",
+          "example": "MTYzODU2MTUxNDAwMDAwMDAwMDoxMDQy",
           "type": "string",
           "x-go-name": "NextCursor"
         }
@@ -18267,8 +18742,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/docs/v1"
     },
     "ListCapacitiesResponseV1": {
+      "description": "Available capacity for VM types, by location.",
       "properties": {
         "items": {
+          "description": "Available capacity, one entry per VM type and location. VM types you don't have access to aren't listed.",
           "items": {
             "$ref": "#/definitions/CapacityV1"
           },
@@ -18283,6 +18760,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListCcrImagesResponse": {
+      "description": "A page of the images in a container registry repository.",
       "properties": {
         "items": {
           "description": "List of images.",
@@ -18327,8 +18805,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/docs/v1"
     },
     "ListDiskSnapshotsResponseV1": {
+      "description": "The disk snapshots in a project.",
       "properties": {
         "items": {
+          "description": "Disk snapshots in the project.",
           "items": {
             "$ref": "#/definitions/DiskSnapshot"
           },
@@ -18346,6 +18826,7 @@
       "description": "ListDisksResponseV1 is the response type for GET requests to the disks endpoint.",
       "properties": {
         "items": {
+          "description": "Disks in the project that match the filters.",
           "items": {
             "$ref": "#/definitions/DiskV1"
           },
@@ -18378,8 +18859,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListExternalLoadBalancersResponse": {
+      "description": "The external load balancers in a project that match the filters.",
       "properties": {
         "items": {
+          "description": "External load balancers in the project that match the filters.",
           "items": {
             "$ref": "#/definitions/ExternalLoadBalancer"
           },
@@ -18412,6 +18895,7 @@
       "description": "ListIBNetworksResponseV1 is the response type for GET requests to the IB Networks endpoint.",
       "properties": {
         "items": {
+          "description": "InfiniBand networks available to you.",
           "items": {
             "$ref": "#/definitions/IBNetwork"
           },
@@ -18429,6 +18913,7 @@
       "description": "ListIBPartitionsResponseV1 is the response type for GET requests to the IB Partitions endpoint.",
       "properties": {
         "items": {
+          "description": "InfiniBand partitions in the project.",
           "items": {
             "$ref": "#/definitions/IBPartition"
           },
@@ -18446,6 +18931,7 @@
       "description": "ListImagesResponseV1 is the resource response type for GET requests to the Images endpoint.",
       "properties": {
         "items": {
+          "description": "Images that match the request, except images without tags and Crusoe images for VM types you\ndon't have access to. Standard organizations get only the Crusoe images tagged `latest`, with\n`latest` as their only tag.",
           "items": {
             "$ref": "#/definitions/Image"
           },
@@ -18463,6 +18949,7 @@
       "description": "ListInstanceGroupsResponse is the resource response type for GET\nrequests to the InstanceGroup endpoint.",
       "properties": {
         "items": {
+          "description": "Instance groups in the project.",
           "items": {
             "$ref": "#/definitions/InstanceGroup"
           },
@@ -18480,6 +18967,7 @@
       "description": "ListInstanceTemplatesResponseV1 is the resource response type for GET\nrequests to the InstanceTemplates endpoint.",
       "properties": {
         "items": {
+          "description": "Instance templates in the project.",
           "items": {
             "$ref": "#/definitions/InstanceTemplate"
           },
@@ -18497,6 +18985,7 @@
       "description": "ListInstancesResponseV1 is the response type for GET requests to /compute/vms/instances.",
       "properties": {
         "items": {
+          "description": "VMs that match the filters, on this page of results.",
           "items": {
             "$ref": "#/definitions/InstanceV1"
           },
@@ -18523,8 +19012,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListKubernetesClustersResponse": {
+      "description": "The Kubernetes clusters in a project that match the filters.",
       "properties": {
         "items": {
+          "description": "Kubernetes clusters that match the filters.",
           "items": {
             "$ref": "#/definitions/KubernetesCluster"
           },
@@ -18586,6 +19077,7 @@
       "description": "ListKubernetesNodePoolVMsResponse is the response type for\nGET /projects/{project_id}/kubernetes/nodepools/{node_pool_id}/vms.",
       "properties": {
         "items": {
+          "description": "VMs in the node pool, on this page.",
           "items": {
             "$ref": "#/definitions/InstanceV1"
           },
@@ -18612,8 +19104,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListKubernetesNodePoolsResponse": {
+      "description": "The node pools in a project that match the filters.",
       "properties": {
         "items": {
+          "description": "Node pools that match the filters.",
           "items": {
             "$ref": "#/definitions/KubernetesNodePool"
           },
@@ -18628,6 +19122,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListKubernetesVersionsResponse": {
+      "description": "The Kubernetes versions available for clusters and node pools in a project.",
       "properties": {
         "kubernetes_cluster_versions": {
           "description": "Available Kubernetes cluster versions.",
@@ -18672,8 +19167,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListLoadBalancersResponseV1": {
+      "description": "The internal load balancers in a project.",
       "properties": {
         "items": {
+          "description": "Internal load balancers in the project.",
           "items": {
             "$ref": "#/definitions/LoadBalancer"
           },
@@ -18688,8 +19185,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListLocationsResponseV1": {
+      "description": "The active locations available to you.",
       "properties": {
         "items": {
+          "description": "Names of the active locations available to you, in no particular order.",
           "example": [
             "us-northcentral1-a"
           ],
@@ -18707,6 +19206,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListManifestsResponse": {
+      "description": "A page of an image's manifests.",
       "properties": {
         "items": {
           "description": "List of manifests.",
@@ -18754,8 +19254,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/docs/v1"
     },
     "ListOperationsResponseV1": {
+      "description": "The operations that match the filters.",
       "properties": {
         "items": {
+          "description": "Operations that match the filters.",
           "items": {
             "$ref": "#/definitions/Operation"
           },
@@ -18818,6 +19320,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListRepositoriesResponse": {
+      "description": "A page of the container registry repositories in a project.",
       "properties": {
         "items": {
           "description": "List of repositories.",
@@ -18880,11 +19383,13 @@
         },
         "next_page_token": {
           "description": "Next page token.",
+          "example": "MjAyMS0xMi0wM1QxOTo1ODozNFp8NGYxYTliNjYtY2ExMS00NWU2LTg2ZWEtZWJjYjc0NTQ2Zjc3",
           "type": "string",
           "x-go-name": "NextPageToken"
         },
         "prev_page_token": {
           "description": "Previous page token.",
+          "example": "MjAyMS0xMi0wMVQwODoxMjowNVp8MWNmZDUzOTYtMTUyNC00ZDhmLThjMjktNzU4ZWEwYzRmZDZm",
           "type": "string",
           "x-go-name": "PrevPageToken"
         }
@@ -18899,6 +19404,7 @@
       "description": "ListS3KeysResponse is the response type for GET requests to the S3 access keys endpoint.",
       "properties": {
         "items": {
+          "description": "Your S3 access keys in the organization.",
           "items": {
             "$ref": "#/definitions/S3Key"
           },
@@ -19007,8 +19513,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListSlurmClustersResponse": {
+      "description": "The Slurm clusters in a project that match the filters.",
       "properties": {
         "items": {
+          "description": "Slurm clusters that match the filters.",
           "items": {
             "$ref": "#/definitions/SlurmCluster"
           },
@@ -19023,8 +19531,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListSlurmNodesetsResponse": {
+      "description": "The nodesets in a Slurm cluster that match the filters.",
       "properties": {
         "items": {
+          "description": "Nodesets that match the filters.",
           "items": {
             "$ref": "#/definitions/SlurmNodeset"
           },
@@ -19039,12 +19549,13 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListSupportedLocationsResponse": {
+      "description": "The locations that can host container registry repositories.",
       "properties": {
         "items": {
           "description": "List of locations where the container registry is available.",
           "example": [
-            "us-east1",
-            "us-northcentral1"
+            "us-east1-a",
+            "us-southcentral1-a"
           ],
           "items": {
             "type": "string"
@@ -19057,9 +19568,14 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListSupportedProvidersResponse": {
+      "description": "The upstream registry providers that pull-through-cache repositories support.",
       "properties": {
         "items": {
           "description": "List of supported upstream registry providers.",
+          "example": [
+            "docker-hub",
+            "github-ghcr"
+          ],
           "items": {
             "type": "string"
           },
@@ -19089,8 +19605,10 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ListTypesResponseV1": {
+      "description": "The VM types available to you.",
       "properties": {
         "items": {
+          "description": "VM types available to you.",
           "items": {
             "$ref": "#/definitions/Type"
           },
@@ -19108,6 +19626,7 @@
       "description": "ListVPCFirewallRulesResponseV1 is the response type for GET requests to the VPC Firewall Rules endpoint.",
       "properties": {
         "items": {
+          "description": "VPC firewall rules in the project.",
           "items": {
             "$ref": "#/definitions/VPCFirewallRule"
           },
@@ -19125,6 +19644,7 @@
       "description": "ListVPCNetworksResponseV1 is the response type for GET requests to the VPC Networks endpoint.",
       "properties": {
         "items": {
+          "description": "VPC networks in the project.",
           "items": {
             "$ref": "#/definitions/VPCNetwork"
           },
@@ -19142,6 +19662,7 @@
       "description": "ListVPCSubnetsResponseV1 is the response type for GET requests to the VPC Subnets endpoint.",
       "properties": {
         "items": {
+          "description": "VPC subnets in the project.",
           "items": {
             "$ref": "#/definitions/VPCSubnet"
           },
@@ -19186,77 +19707,92 @@
       "properties": {
         "cluster_name": {
           "description": "Name of the cluster the adapter is deployed to.",
+          "example": "my-cluster",
           "type": "string",
           "x-go-name": "ClusterName"
         },
         "created_at": {
           "description": "RFC 3339 timestamp when the deployment was created.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
         "endpoint_alias": {
           "description": "Serving alias for the adapter endpoint.",
+          "example": "ft:gemma-4-31b-it:supervised:ad154486",
           "type": "string",
           "x-go-name": "EndpointAlias"
         },
         "evolution_uri": {
           "description": "Evolution artifact URI the adapter weights were fetched from.",
+          "example": "ev://ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab/adapter/checkpoint-300",
           "type": "string",
           "x-go-name": "EvolutionURI"
         },
         "finetuning_job_id": {
           "description": "ID of the fine-tuning job that produced the adapter, if any.",
+          "example": "ftjob-437d2d396df8ff9bda72a154d6b5813e",
           "type": "string",
           "x-go-name": "FinetuningJobID"
         },
         "id": {
           "description": "Unique identifier of the LoRA adapter deployment.",
+          "example": "8b3394b2-368e-45ef-9f98-7c0c08688366",
           "type": "string",
           "x-go-name": "ID"
         },
         "last_error": {
           "description": "Most recent error message, if the deployment failed.",
+          "example": "Failed to download and stage the adapter artifacts. Please retry; contact support if the problem persists.",
           "type": "string",
           "x-go-name": "LastError"
         },
         "loader_service": {
           "description": "The loader service handling the adapter fetch/load.",
+          "example": "foundry",
           "type": "string",
           "x-go-name": "LoaderService"
         },
         "model_id": {
           "description": "The registry model ID of the adapter.",
+          "example": "ftmodel-a094f2b8-b558-4431-a987-6fc316f42474",
           "type": "string",
           "x-go-name": "ModelID"
         },
         "parent_model_name": {
           "description": "Name of the parent base model the adapter is loaded onto.",
+          "example": "google/gemma-4-31b-it",
           "type": "string",
           "x-go-name": "ParentModelName"
         },
         "project_id": {
           "description": "ID of the project that owns the deployment.",
+          "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
           "type": "string",
           "x-go-name": "ProjectID"
         },
         "rank": {
           "description": "LoRA rank of the adapter.",
+          "example": 8,
           "format": "int32",
           "type": "integer",
           "x-go-name": "Rank"
         },
         "serving_endpoint_name": {
           "description": "Internal serving endpoint name.",
+          "example": "google/gemma-4-31b-it",
           "type": "string",
           "x-go-name": "ServingEndpointName"
         },
         "status": {
           "description": "Current lifecycle status of the adapter deployment.\nOne of: pending, downloading, ready, failed, deleting, expired.",
+          "example": "ready",
           "type": "string",
           "x-go-name": "Status"
         },
         "updated_at": {
           "description": "RFC 3339 timestamp when the deployment was last updated.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "UpdatedAt"
         }
@@ -19265,6 +19801,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/docs/v1"
     },
     "LoadBalancer": {
+      "description": "An internal load balancer that spreads TCP or UDP traffic sent to its private IP address across backends.",
       "properties": {
         "algorithm": {
           "description": "Load balancing algorithm used to distribute traffic across destinations (for example, random).",
@@ -19319,7 +19856,9 @@
         },
         "protocols": {
           "description": "Network protocols the load balancer handles. One of: tcp, udp.",
-          "example": "[tcp]",
+          "example": [
+            "tcp"
+          ],
           "items": {
             "type": "string"
           },
@@ -19347,6 +19886,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "LoadBalancerNetworkInterface": {
+      "description": "The VPC network and subnet an internal load balancer is attached to.",
       "properties": {
         "network": {
           "description": "ID of the VPC network for the interface.",
@@ -19365,6 +19905,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "LoadBalancersPatchRequestV1": {
+      "description": "Changes to make to an internal load balancer; fields you leave out keep their current values.",
       "properties": {
         "destinations": {
           "description": "Backend targets the load balancer forwards traffic to, given as CIDR blocks or resource IDs.",
@@ -19388,6 +19929,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "LoadBalancersPostRequest": {
+      "description": "Settings for a new internal load balancer.",
       "properties": {
         "algorithm": {
           "description": "Load balancing algorithm used to distribute traffic across destinations (for example, random).",
@@ -19428,7 +19970,9 @@
         },
         "protocols": {
           "description": "Network protocols the load balancer handles. Currently only one of: tcp, udp.",
-          "example": "[tcp]",
+          "example": [
+            "tcp"
+          ],
           "items": {
             "type": "string"
           },
@@ -19458,6 +20002,7 @@
       "properties": {
         "model_id": {
           "description": "ID of the fine-tuned model (LoRA adapter) to deploy, as registered in the model registry.",
+          "example": "ftmodel-a094f2b8-b558-4431-a987-6fc316f42474",
           "type": "string",
           "x-go-name": "ModelID"
         }
@@ -19521,7 +20066,9 @@
         },
         "locations": {
           "description": "Region names of where the action is performed if applicable",
-          "example": "us-east1",
+          "example": [
+            "us-east1"
+          ],
           "items": {
             "type": "string"
           },
@@ -19572,7 +20119,10 @@
         },
         "target_ids": {
           "description": "The targets of the action",
-          "example": "e384a1de-81f8-4cb2-b312-a7d88a9bf9cb,6ac4d027-ee2a-4c0c-9b6f-e8638a7ae867",
+          "example": [
+            "e384a1de-81f8-4cb2-b312-a7d88a9bf9cb",
+            "6ac4d027-ee2a-4c0c-9b6f-e8638a7ae867"
+          ],
           "items": {
             "type": "string"
           },
@@ -19581,7 +20131,10 @@
         },
         "target_names": {
           "description": "The target names of the action",
-          "example": "vm-test-1,vm-test-2",
+          "example": [
+            "vm-test-1",
+            "vm-test-2"
+          ],
           "items": {
             "type": "string"
           },
@@ -19610,6 +20163,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "Manifest": {
+      "description": "A manifest: one version of an image, identified by its digest, with the tags that point to it.",
       "properties": {
         "digest": {
           "description": "Content-addressable digest that uniquely identifies the manifest.",
@@ -19713,6 +20267,7 @@
       "properties": {
         "error": {
           "description": "Set if this VM's migration failed.",
+          "example": "could not attach migration disk for VM 53f9c6f7-b7ec-4041-a790-b684ce14e2ae: context deadline exceeded",
           "type": "string",
           "x-go-name": "Error"
         },
@@ -19737,6 +20292,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "NATGateway": {
+      "description": "A NAT gateway that routes outbound internet traffic from the subnet's VMs that have no public IP address.",
       "properties": {
         "id": {
           "description": "ID of the NAT gateway.",
@@ -19766,9 +20322,11 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "NetworkInterface": {
+      "description": "A VM's network interface.",
       "properties": {
         "external_dns_name": {
           "description": "External DNS name of the network interface.",
+          "example": "203-0-113-10.us-east1-a.crusoecloudcompute.com",
           "type": "string",
           "x-go-name": "ExternalDNSName"
         },
@@ -19831,6 +20389,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "NetworkTarget": {
+      "description": "A backend of an internal load balancer: a CIDR block or the ID of a VM.",
       "properties": {
         "cidr": {
           "description": "CIDR block, or an IP address that is converted to a CIDR. Mutually exclusive with resource_id.",
@@ -19907,6 +20466,7 @@
       "properties": {
         "ca_cert": {
           "description": "PEM-encoded certificate authority certificate used to validate the OIDC server's certificate.",
+          "example": "-----BEGIN CERTIFICATE----- MIIBszCCAVmgAwIBAgIU... -----END CERTIFICATE-----",
           "type": "string",
           "x-go-name": "CACert"
         },
@@ -19948,6 +20508,7 @@
       "description": "This is the standard format for prometheus query responses;\nsee also https://prometheus.io/docs/prometheus/latest/querying/api/",
       "properties": {
         "data": {
+          "description": "Result of the query, with its `resultType` (`matrix`, `vector`, `scalar`, or `string`) and the `result` itself.",
           "example": "{}",
           "x-go-name": "Data"
         },
@@ -19965,6 +20526,9 @@
         },
         "infos": {
           "description": "Info-level notes from running the query. Present only when there are notes.",
+          "example": [
+            "PromQL info: metric might not be a counter, name does not end in _total/_sum/_count/_bucket: \"crusoe_vm_memory_used_bytes\""
+          ],
           "items": {
             "type": "string"
           },
@@ -19972,12 +20536,16 @@
           "x-go-name": "Infos"
         },
         "status": {
+          "description": "Status of the query: `success`, or `error` if it failed.",
           "example": "success",
           "type": "string",
           "x-go-name": "Status"
         },
         "warnings": {
           "description": "Warnings from running the query. Present only when there are warnings; the response still includes data.",
+          "example": [
+            "PromQL warning: quantile value should be between 0 and 1, got 1.5"
+          ],
           "items": {
             "type": "string"
           },
@@ -19993,32 +20561,38 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "Operation": {
-      "description": "Operation contains the common fields for all Operation API objects.\nIndividual resources that use Operations should populate the `metadata` field\nwith resource-specific information.",
+      "description": "An asynchronous action on a resource, such as creating, updating, or deleting it, with its state and outcome.",
       "properties": {
         "completed_at": {
+          "description": "When the operation completed, in RFC 3339 format. Empty while the operation is in progress.",
           "example": "2021-12-03T19:59:34Z",
           "type": "string",
           "x-go-name": "CompletedAt"
         },
         "metadata": {
+          "description": "Details of the operation that depend on the resource, such as the operation's name and the ID of the\nresource it acts on.",
           "example": "{}",
           "x-go-name": "Metadata"
         },
         "operation_id": {
+          "description": "ID of the operation.",
           "example": "F6EF489C-086E-458D-B812-7962964A28C9",
           "type": "string",
           "x-go-name": "ID"
         },
         "result": {
+          "description": "Outcome of the operation: the resulting resource, if any, when it succeeds, or an error with a `code`\nand `message` when it fails. `null` while the operation is in progress.",
           "example": "{}",
           "x-go-name": "Result"
         },
         "started_at": {
+          "description": "When the operation started, in RFC 3339 format.",
           "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "StartedAt"
         },
         "state": {
+          "description": "State of the operation: `IN_PROGRESS`, `SUCCEEDED`, or `FAILED`.",
           "enum": [
             "IN_PROGRESS",
             "SUCCEEDED",
@@ -20040,14 +20614,17 @@
       "x-go-package": "gitlab.com/crusoeenergy/schemas/utils/fetch"
     },
     "OperationDetails": {
+      "description": "Details about the outcome of a node pool operation.",
       "properties": {
         "error": {
           "description": "Error associated with the operation. Populated if the operation was a\npartial success on a best-effort basis.",
+          "example": "The requested resource is out of stock. Please try again later.",
           "type": "string",
           "x-go-name": "Error"
         },
         "num_vms_created": {
           "description": "Number of VMs (nodes) successfully created by the operation.",
+          "example": 3,
           "format": "int32",
           "type": "integer",
           "x-go-name": "NumVMsCreated"
@@ -20150,11 +20727,13 @@
       "properties": {
         "ib_partition_id": {
           "description": "Deprecated: Use transport_partition_id instead.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "IBPartitionID"
         },
         "transport_partition_id": {
           "description": "ID of the transport partition to assign the host channel adapter to.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "TransportPartitionID"
         }
@@ -20163,6 +20742,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "PrivateIPv4Address": {
+      "description": "A private IPv4 address in a VPC subnet.",
       "properties": {
         "address": {
           "description": "Private IPv4 address.",
@@ -20375,6 +20955,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "PublicIPv4Address": {
+      "description": "A public IPv4 address and how it's allocated.",
       "properties": {
         "address": {
           "description": "Public IPv4 address.",
@@ -20404,9 +20985,11 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "QuotaValidationResult": {
+      "description": "A project's S3 bucket quota: how many buckets the project can have, how many it has, and whether it's at the limit.",
       "properties": {
         "ActualUsed": {
           "description": "Amount of quota consumed by current usage.",
+          "example": 3,
           "format": "int64",
           "type": "integer"
         },
@@ -20416,6 +20999,7 @@
         },
         "QuotaLimit": {
           "description": "Amount of quota allocated for the resource.",
+          "example": 10,
           "format": "int64",
           "type": "integer"
         }
@@ -20427,10 +21011,26 @@
       "description": "RemediationConfig represents a single remediation configuration in the API response.",
       "properties": {
         "default_action": {
-          "$ref": "#/definitions/AutoRemediation"
+          "description": "The system default action for this issue.",
+          "enum": [
+            "REPLACE_NODE",
+            "OFF",
+            "UNKNOWN"
+          ],
+          "example": "REPLACE_NODE",
+          "type": "string",
+          "x-go-name": "DefaultAction"
         },
         "effective_action": {
-          "$ref": "#/definitions/AutoRemediation"
+          "description": "The effective action that will be taken (user_override if set, otherwise default_action).",
+          "enum": [
+            "REPLACE_NODE",
+            "OFF",
+            "UNKNOWN"
+          ],
+          "example": "REPLACE_NODE",
+          "type": "string",
+          "x-go-name": "EffectiveAction"
         },
         "issue_name": {
           "description": "The issue name / remediation type (e.g., \"XID_74\", \"GPU_FELL_OFF_THE_BUS\").",
@@ -20439,7 +21039,15 @@
           "x-go-name": "IssueName"
         },
         "user_override": {
-          "$ref": "#/definitions/AutoRemediation"
+          "description": "User-specific override for this issue. Empty if using default.",
+          "enum": [
+            "REPLACE_NODE",
+            "OFF",
+            "UNKNOWN"
+          ],
+          "example": "OFF",
+          "type": "string",
+          "x-go-name": "UserOverride"
         }
       },
       "type": "object",
@@ -20449,7 +21057,14 @@
       "description": "RemediationOverrideRequest represents a remediation override in the API request.",
       "properties": {
         "action": {
-          "$ref": "#/definitions/AutoRemediation"
+          "description": "The auto remediation action to take instead of the system default.",
+          "enum": [
+            "REPLACE_NODE",
+            "OFF"
+          ],
+          "example": "OFF",
+          "type": "string",
+          "x-go-name": "Action"
         },
         "issue_name": {
           "description": "The issue name to override (e.g., \"XID_74\", \"GPU_FELL_OFF_THE_BUS\").",
@@ -20470,11 +21085,13 @@
       "properties": {
         "model_alias": {
           "description": "Current alias of the model.",
+          "example": "my-model",
           "type": "string",
           "x-go-name": "ModelAlias"
         },
         "new_alias": {
           "description": "New alias for the model.",
+          "example": "my-model-v2",
           "type": "string",
           "x-go-name": "NewAlias"
         }
@@ -20491,11 +21108,13 @@
       "properties": {
         "endpoint_id": {
           "description": "The endpoint ID that was renamed.",
+          "example": "deepseek-ai/DeepSeek-V4-Flash-0731",
           "type": "string",
           "x-go-name": "EndpointID"
         },
         "model_alias": {
           "description": "The resulting model alias.",
+          "example": "my-model-v2",
           "type": "string",
           "x-go-name": "ModelAlias"
         }
@@ -20504,6 +21123,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/docs/v1"
     },
     "Repository": {
+      "description": "A container registry repository in a project.",
       "properties": {
         "created_at": {
           "description": "Creation timestamp of the repository, in RFC3339 format.",
@@ -20520,7 +21140,7 @@
         },
         "location": {
           "description": "Location the repository is hosted in.",
-          "example": "us-east1",
+          "example": "us-east1-a",
           "type": "string",
           "x-go-name": "Location"
         },
@@ -20532,6 +21152,7 @@
         },
         "mode": {
           "description": "Mode of the repository, which determines how images are stored and served.",
+          "example": "standard",
           "type": "string",
           "x-go-name": "Mode"
         },
@@ -20543,6 +21164,7 @@
         },
         "state": {
           "description": "State of the repository.",
+          "example": "Ready",
           "type": "string",
           "x-go-name": "State"
         },
@@ -20551,6 +21173,7 @@
         },
         "url": {
           "description": "URL at which the repository can be accessed.",
+          "example": "registry.us-east1-a.ccr.crusoecloudcompute.com/my-repository.ab4a6b00",
           "type": "string",
           "x-go-name": "URL"
         }
@@ -20559,6 +21182,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "RepositoryQuota": {
+      "description": "A container registry repository's storage use and size limit.",
       "properties": {
         "last_requested_timestamp_utc": {
           "description": "Timestamp at which the usage data was last computed, in RFC3339 format.",
@@ -20583,10 +21207,11 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "RepositoryRequest": {
+      "description": "The settings for a new container registry repository.",
       "properties": {
         "location": {
           "description": "Location to create the repository in.",
-          "example": "us-east1",
+          "example": "us-east1-a",
           "type": "string",
           "x-go-name": "Location"
         },
@@ -20598,6 +21223,7 @@
         },
         "mode": {
           "description": "Mode for the new repository, which determines how images are stored and served.",
+          "example": "standard",
           "type": "string",
           "x-go-name": "Mode"
         },
@@ -20656,7 +21282,9 @@
         },
         "locations": {
           "description": "Regions the reservation applies to. Empty when it applies to all regions.",
-          "example": "\"us-east1\"",
+          "example": [
+            "us-east1"
+          ],
           "items": {
             "type": "string"
           },
@@ -20677,7 +21305,9 @@
         },
         "projects": {
           "description": "IDs of the projects the reservation applies to.",
-          "example": "\"1a8ebda8-3c68-4ba6-adf6-961c3ec53748\"",
+          "example": [
+            "1a8ebda8-3c68-4ba6-adf6-961c3ec53748"
+          ],
           "items": {
             "type": "string"
           },
@@ -20706,7 +21336,10 @@
         },
         "vm_ids": {
           "description": "IDs of the VMs attached to the reservation.",
-          "example": "1a8ebda8-3c68-4ba6-adf6-961c3ec53748,6f70a988-fac6-4a9c-ae26-cb016d7bec72",
+          "example": [
+            "1a8ebda8-3c68-4ba6-adf6-961c3ec53748",
+            "6f70a988-fac6-4a9c-ae26-cb016d7bec72"
+          ],
           "items": {
             "type": "string"
           },
@@ -20734,6 +21367,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "ReservationSpecification": {
+      "description": "How new VMs use reservations: set `id` to use a specific one, or set `selection_strategy`.",
       "properties": {
         "id": {
           "description": "ID of the reservation to use for the VM. Incompatible with selection_strategy.",
@@ -20779,6 +21413,9 @@
       "properties": {
         "allowed_scopes": {
           "description": "Types of resource that bindings of this role can apply to, each `org` or `project`.",
+          "example": [
+            "org"
+          ],
           "items": {
             "type": "string"
           },
@@ -20787,21 +21424,25 @@
         },
         "description": {
           "description": "Description of the role.",
+          "example": "Can manage all users, billing and resources across all projects",
           "type": "string",
           "x-go-name": "Description"
         },
         "id": {
           "description": "ID of the role.",
+          "example": "e893d835-ada1-4b5a-b416-212779e2e7c5",
           "type": "string",
           "x-go-name": "ID"
         },
         "org_id": {
           "description": "ID of the organization that owns the role.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "OrgID"
         },
         "role_name": {
           "description": "Name of the role.",
+          "example": "org-admin",
           "type": "string",
           "x-go-name": "RoleName"
         }
@@ -20821,16 +21462,19 @@
       "properties": {
         "customer_id": {
           "description": "For a user, the same value as `principal_id`; empty for other principals, such as service accounts. Use\n`principal_id` and `principal_type` instead.",
+          "example": "d1e3a8c1-7d2e-4c5b-9f9a-2f5b3e9c1a44",
           "type": "string",
           "x-go-name": "CustomerID"
         },
         "id": {
           "description": "ID of the role binding.",
+          "example": "7b6e8d2c-9a4f-4d3b-8c1e-5f2a9b8c7d6e",
           "type": "string",
           "x-go-name": "ID"
         },
         "principal_id": {
           "description": "ID of the principal the role is granted to. For a service account, it's the service account's ID. For a user, it's\nthe same value as `customer_id`, not the user's ID.",
+          "example": "d1e3a8c1-7d2e-4c5b-9f9a-2f5b3e9c1a44",
           "type": "string",
           "x-go-name": "PrincipalID"
         },
@@ -20845,21 +21489,25 @@
         },
         "role_id": {
           "description": "ID of the role the binding grants.",
+          "example": "e893d835-ada1-4b5a-b416-212779e2e7c5",
           "type": "string",
           "x-go-name": "RoleID"
         },
         "role_name": {
           "description": "Name of the role the binding grants.",
+          "example": "org-admin",
           "type": "string",
           "x-go-name": "RoleName"
         },
         "scope_object_id": {
           "description": "ID of the organization or project the binding applies to.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "ScopeObjectID"
         },
         "scope_type": {
           "description": "Type of resource the binding applies to: `org` or `project`.",
+          "example": "org",
           "type": "string",
           "x-go-name": "ScopeType"
         }
@@ -20882,16 +21530,19 @@
       "properties": {
         "customer_id": {
           "description": "ID of the user in the path, as the user's role bindings return it in `customer_id`, not the user ID.",
+          "example": "d1e3a8c1-7d2e-4c5b-9f9a-2f5b3e9c1a44",
           "type": "string",
           "x-go-name": "CustomerID"
         },
         "role_id": {
           "description": "ID of the role to grant.",
+          "example": "e893d835-ada1-4b5a-b416-212779e2e7c5",
           "type": "string",
           "x-go-name": "RoleID"
         },
         "scope_object_id": {
           "description": "ID of the resource the binding applies to: your organization's ID for `org`, or the ID of one of its projects for\n`project`.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "ScopeObjectID"
         },
@@ -20961,7 +21612,14 @@
           "x-go-name": "ProjectID"
         },
         "retention_mode": {
-          "$ref": "#/definitions/S3RetentionMode"
+          "description": "Object lock retention mode for the bucket: governance or compliance.",
+          "enum": [
+            "governance",
+            "compliance"
+          ],
+          "example": "governance",
+          "type": "string",
+          "x-go-name": "RetentionMode"
         },
         "retention_period": {
           "description": "Length of the object lock retention period, in the unit given by retention_period_unit.",
@@ -20971,7 +21629,14 @@
           "x-go-name": "RetentionPeriod"
         },
         "retention_period_unit": {
-          "$ref": "#/definitions/S3RetentionPeriodUnit"
+          "description": "Unit of measurement for the retention period: days or years.",
+          "enum": [
+            "days",
+            "years"
+          ],
+          "example": "days",
+          "type": "string",
+          "x-go-name": "RetentionPeriodUnit"
         },
         "s3_url": {
           "description": "Endpoint URL for accessing the bucket.",
@@ -21000,7 +21665,15 @@
           "x-go-name": "UserID"
         },
         "versioning_state": {
-          "$ref": "#/definitions/S3VersioningState"
+          "description": "Versioning state of the bucket: enabled or suspended. Empty if versioning was never enabled.",
+          "enum": [
+            "",
+            "enabled",
+            "suspended"
+          ],
+          "example": "enabled",
+          "type": "string",
+          "x-go-name": "VersioningState"
         }
       },
       "required": [
@@ -21090,21 +21763,6 @@
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
-    "S3RetentionMode": {
-      "description": "Object lock retention mode for an S3 bucket: governance or compliance.\nenum: governance,compliance",
-      "type": "string",
-      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
-    },
-    "S3RetentionPeriodUnit": {
-      "description": "Unit of measurement for an object lock retention period: days or years.\nenum: days,years",
-      "type": "string",
-      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
-    },
-    "S3VersioningState": {
-      "description": "Versioning state of an S3 bucket: disabled, enabled, or suspended.\nenum: disabled,enabled,suspended",
-      "type": "string",
-      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
-    },
     "SCIMIntegrationResponse": {
       "description": "A SCIM integration that lets your identity provider provision your organization's users.",
       "properties": {
@@ -21158,6 +21816,9 @@
         },
         "token_ids": {
           "description": "IDs of the SCIM integration's tokens.",
+          "example": [
+            "856f9ab9-7d2f-4194-9285-1e9e6f4d7d1a"
+          ],
           "items": {
             "type": "string"
           },
@@ -21172,6 +21833,7 @@
         },
         "user_count": {
           "description": "UserCount is the number of users provisioned via this SCIM integration.",
+          "example": 3,
           "format": "int32",
           "type": "integer",
           "x-go-name": "UserCount"
@@ -21305,16 +21967,21 @@
       "properties": {
         "client_id": {
           "description": "Client ID of the SSO provider. Empty for google providers.",
+          "example": "0oa1b2c3d4e5f6g7h8i9",
           "type": "string",
           "x-go-name": "ClientID"
         },
         "created_at": {
           "description": "When the SSO provider was created.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
         "email_domains": {
           "description": "Email domains that use the SSO provider. Empty for google providers.",
+          "example": [
+            "example.com"
+          ],
           "items": {
             "type": "string"
           },
@@ -21323,16 +21990,19 @@
         },
         "id": {
           "description": "ID of the SSO provider.",
+          "example": "0a5ee13d-b8f1-4232-bb81-d8a43b9d1fc6",
           "type": "string",
           "x-go-name": "ID"
         },
         "issuer_uri": {
           "description": "Issuer URI of the SSO provider. Empty for google providers.",
+          "example": "https://example.okta.com",
           "type": "string",
           "x-go-name": "IssuerURI"
         },
         "org_id": {
           "description": "ID of the organization that owns the SSO provider.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "OrganizationID"
         },
@@ -21364,26 +22034,31 @@
       "properties": {
         "event_type": {
           "description": "Event type identifier.",
+          "example": "deployment_created",
           "type": "string",
           "x-go-name": "EventType"
         },
         "message": {
           "description": "Human-readable event message.",
+          "example": "Created \"my-deployment\" with 2 replicas",
           "type": "string",
           "x-go-name": "Message"
         },
         "timestamp": {
           "description": "RFC 3339 timestamp of the event.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "Timestamp"
         },
         "title": {
           "description": "Short event title.",
+          "example": "Deployment created",
           "type": "string",
           "x-go-name": "Title"
         },
         "updated_by": {
           "description": "Identity that triggered the event.",
+          "example": "user@example.com",
           "type": "string",
           "x-go-name": "UpdatedBy"
         }
@@ -21396,84 +22071,100 @@
       "properties": {
         "available_replicas": {
           "description": "Currently available replicas.",
+          "example": 2,
           "format": "int32",
           "type": "integer",
           "x-go-name": "AvailableReplicas"
         },
         "context_length": {
           "description": "Context length of the model.",
+          "example": 1048576,
           "format": "int32",
           "type": "integer",
           "x-go-name": "ContextLength"
         },
         "created_at": {
           "description": "RFC 3339 creation timestamp.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
         "created_by": {
           "description": "Identity that created the deployment.",
+          "example": "user@example.com",
           "type": "string",
           "x-go-name": "CreatedBy"
         },
         "deployment_name": {
           "description": "User-chosen deployment name.",
+          "example": "my-deployment",
           "type": "string",
           "x-go-name": "DeploymentName"
         },
         "fine_tuned_model": {
           "description": "The fine-tuned model being served.",
+          "example": "ftmodel-a094f2b8-b558-4431-a987-6fc316f42474",
           "type": "string",
           "x-go-name": "FineTunedModel"
         },
         "flavor_type": {
           "description": "Flavor type in use.",
+          "example": "balanced",
           "type": "string",
           "x-go-name": "FlavorType"
         },
         "gpu_type": {
           "description": "GPU type in use.",
+          "example": "h200",
           "type": "string",
           "x-go-name": "GpuType"
         },
         "gpus_per_replica": {
           "description": "GPUs per replica.",
+          "example": 8,
           "format": "int32",
           "type": "integer",
           "x-go-name": "GpusPerReplica"
         },
         "hourly_cost": {
           "description": "Hourly cost, as a decimal string.",
+          "example": "96",
           "type": "string",
           "x-go-name": "HourlyCost"
         },
         "id": {
           "description": "Deployment ID.",
+          "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
           "type": "string",
           "x-go-name": "ID"
         },
         "model": {
           "description": "The underlying model.",
+          "example": "deepseek-ai/DeepSeek-V4-Flash-0731",
           "type": "string",
           "x-go-name": "Model"
         },
         "provider": {
           "description": "Serving provider.",
+          "example": "deepseek-ai",
           "type": "string",
           "x-go-name": "Provider"
         },
         "quantization": {
           "description": "Quantization applied, if any.",
+          "example": "FP4",
           "type": "string",
           "x-go-name": "Quantization"
         },
         "status": {
           "description": "Deployment status.",
+          "example": "ready",
           "type": "string",
           "x-go-name": "Status"
         },
         "target_replicas": {
           "description": "Target replica count.",
+          "example": 2,
           "format": "int32",
           "type": "integer",
           "x-go-name": "TargetReplicas"
@@ -21487,69 +22178,82 @@
       "properties": {
         "available_replicas": {
           "description": "Currently available replicas.",
+          "example": 2,
           "format": "int32",
           "type": "integer",
           "x-go-name": "AvailableReplicas"
         },
         "context_length": {
           "description": "Context length of the model.",
+          "example": 1048576,
           "format": "int32",
           "type": "integer",
           "x-go-name": "ContextLength"
         },
         "created_at": {
           "description": "RFC 3339 creation timestamp.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
         "created_by": {
           "description": "Identity that created the deployment.",
+          "example": "user@example.com",
           "type": "string",
           "x-go-name": "CreatedBy"
         },
         "deployment_name": {
           "description": "User-chosen deployment name.",
+          "example": "my-deployment",
           "type": "string",
           "x-go-name": "DeploymentName"
         },
         "fine_tuned_model": {
           "description": "The fine-tuned model being served.",
+          "example": "ftmodel-a094f2b8-b558-4431-a987-6fc316f42474",
           "type": "string",
           "x-go-name": "FineTunedModel"
         },
         "gpu_type": {
           "description": "GPU type in use.",
+          "example": "h200",
           "type": "string",
           "x-go-name": "GpuType"
         },
         "gpus_per_replica": {
           "description": "GPUs per replica.",
+          "example": 8,
           "format": "int32",
           "type": "integer",
           "x-go-name": "GpusPerReplica"
         },
         "id": {
           "description": "Deployment ID.",
+          "example": "deepseek-ai-deepseek-v4-flash-1afbeb10",
           "type": "string",
           "x-go-name": "ID"
         },
         "model": {
           "description": "The underlying model.",
+          "example": "deepseek-ai/DeepSeek-V4-Flash-0731",
           "type": "string",
           "x-go-name": "Model"
         },
         "quantization": {
           "description": "Quantization applied, if any.",
+          "example": "FP4",
           "type": "string",
           "x-go-name": "Quantization"
         },
         "status": {
           "description": "Deployment status.",
+          "example": "ready",
           "type": "string",
           "x-go-name": "Status"
         },
         "target_replicas": {
           "description": "Target replica count.",
+          "example": 2,
           "format": "int32",
           "type": "integer",
           "x-go-name": "TargetReplicas"
@@ -21563,22 +22267,26 @@
       "properties": {
         "flavor_type": {
           "description": "Flavor type identifier.",
+          "example": "balanced",
           "type": "string",
           "x-go-name": "FlavorType"
         },
         "gpu_type": {
           "description": "GPU type used by this flavor.",
+          "example": "h200",
           "type": "string",
           "x-go-name": "GpuType"
         },
         "gpus_per_instance": {
           "description": "GPUs per instance.",
+          "example": 8,
           "format": "int32",
           "type": "integer",
           "x-go-name": "GpusPerInstance"
         },
         "id": {
           "description": "Flavor ID.",
+          "example": "8c69cb7b-f39b-4179-bf10-bf2b0ae3f026",
           "type": "string",
           "x-go-name": "ID"
         },
@@ -21589,21 +22297,25 @@
         },
         "model_name": {
           "description": "Model this flavor serves.",
+          "example": "deepseek-ai/DeepSeek-V4-Flash-0731",
           "type": "string",
           "x-go-name": "ModelName"
         },
         "price_per_hour": {
           "description": "Hourly price, as a decimal string.",
+          "example": "48",
           "type": "string",
           "x-go-name": "PricePerHour"
         },
         "provider": {
           "description": "Provider serving this flavor.",
+          "example": "deepseek-ai",
           "type": "string",
           "x-go-name": "Provider"
         },
         "quantization": {
           "description": "Quantization applied, if any.",
+          "example": "FP4",
           "type": "string",
           "x-go-name": "Quantization"
         }
@@ -21616,11 +22328,13 @@
       "properties": {
         "role_id": {
           "description": "ID of the role to grant. A service account can't have the `org-admin` role.",
+          "example": "e893d835-ada1-4b5a-b416-212779e2e7c5",
           "type": "string",
           "x-go-name": "RoleID"
         },
         "scope_object_id": {
           "description": "ID of the resource the binding applies to: your organization's ID for `org`, or the ID of one of its projects for\n`project`.",
+          "example": "de8f27fe-8438-45e7-a2c2-a2767660625f",
           "type": "string",
           "x-go-name": "ScopeObjectID"
         },
@@ -21654,6 +22368,7 @@
           "properties": {
             "created_at": {
               "description": "Created at timestamp of the cluster.",
+              "example": "2021-12-03T19:58:34Z",
               "type": "string",
               "x-go-name": "CreatedAt"
             },
@@ -21665,11 +22380,13 @@
             },
             "updated_at": {
               "description": "Updated at timestamp of the cluster.",
+              "example": "2021-12-03T19:58:34Z",
               "type": "string",
               "x-go-name": "UpdatedAt"
             },
             "version": {
               "description": "Version of the cluster.",
+              "example": "25.11.2",
               "type": "string",
               "x-go-name": "Version"
             }
@@ -21689,6 +22406,7 @@
         "home_volume_size": {
           "default": "\"10Ti\"",
           "description": "Size of the shared home volume as a Kubernetes quantity string (e.g. \"10Ti\"). Set empty to omit.",
+          "example": "10Ti",
           "type": "string",
           "x-go-name": "HomeVolumeSize"
         },
@@ -21701,12 +22419,14 @@
         "login_node_type": {
           "default": "c1a.8x",
           "description": "Node type to use for Slurm Controller and Login.",
+          "example": "c1a.8x",
           "type": "string",
           "x-go-name": "LoginNodeType"
         },
         "login_replicas": {
           "default": 1,
           "description": "Number of replica pods to use for LoginSet.",
+          "example": 2,
           "format": "int64",
           "minimum": 1,
           "type": "integer",
@@ -21731,6 +22451,7 @@
         },
         "subnet_id": {
           "description": "The ID of the subnet to deploy the Slurm cluster into.",
+          "example": "cc83ce7b-685c-4775-bdf9-d9fe1fe6b782",
           "type": "string",
           "x-go-name": "SubnetID"
         }
@@ -21756,11 +22477,13 @@
       "properties": {
         "code": {
           "description": "Machine-readable issue code.",
+          "example": "CSO_HEARTBEAT_STALE",
           "type": "string",
           "x-go-name": "Code"
         },
         "message": {
           "description": "Human-readable description.",
+          "example": "slurm operator has not reported status for over 5 minutes",
           "type": "string",
           "x-go-name": "Message"
         }
@@ -21798,11 +22521,15 @@
         },
         "login_node_endpoint": {
           "description": "Login node Endpoint (IP).",
+          "example": "203.0.113.10",
           "type": "string",
           "x-go-name": "LoginNodeEndpoint"
         },
         "nodesets": {
           "description": "Nodeset IDs running the Slurm Workers.",
+          "example": [
+            "784117ff-a439-4958-863e-06c8dfe9d54c"
+          ],
           "items": {
             "type": "string"
           },
@@ -21833,20 +22560,24 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "SlurmNodeset": {
+      "description": "A pool of compute nodes of one VM type in a Slurm cluster.",
       "properties": {
         "count": {
           "description": "Count of nodes that have all slurm replicas running.",
+          "example": 2,
           "format": "int64",
           "type": "integer",
           "x-go-name": "Count"
         },
         "created_at": {
           "description": "Created at timestamp of the nodeset.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "CreatedAt"
         },
         "id": {
           "description": "ID of the nodeset.",
+          "example": "784117ff-a439-4958-863e-06c8dfe9d54c",
           "type": "string",
           "x-go-name": "ID"
         },
@@ -21860,6 +22591,7 @@
         },
         "name": {
           "description": "Name of the nodeset.",
+          "example": "my-slurm-nodeset",
           "type": "string",
           "x-go-name": "Name"
         },
@@ -21880,26 +22612,31 @@
         },
         "subnet_id": {
           "description": "Subnet ID of the nodeset.",
+          "example": "cc83ce7b-685c-4775-bdf9-d9fe1fe6b782",
           "type": "string",
           "x-go-name": "SubnetID"
         },
         "transport_partition_id": {
           "description": "Transport Partition ID of the nodeset.",
+          "example": "6cc900ba-6da5-43ba-abc7-7bf6471750fb",
           "type": "string",
           "x-go-name": "TransportPartitionID"
         },
         "type": {
           "description": "VM type in the nodeset",
+          "example": "h100-80gb-sxm-ib.8x",
           "type": "string",
           "x-go-name": "Type"
         },
         "updated_at": {
           "description": "Updated at timestamp of the nodeset.",
+          "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "UpdatedAt"
         },
         "vm_ssh_public_key": {
           "description": "VM SSH Public Key of the nodeset.",
+          "example": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICpuH/fqCFLbAConChyVH6rZzSaxlnHSwQk6qvtPsf5E",
           "type": "string",
           "x-go-name": "VMSSHPublicKey"
         }
@@ -21919,11 +22656,13 @@
       "properties": {
         "code": {
           "description": "Machine-readable issue code.",
+          "example": "CMK_NODEPOOL_DELETED",
           "type": "string",
           "x-go-name": "Code"
         },
         "message": {
           "description": "Human-readable description.",
+          "example": "underlying kubernetes node pool has been removed",
           "type": "string",
           "x-go-name": "Message"
         }
@@ -21932,6 +22671,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "SlurmNodesetPatchRequest": {
+      "description": "The new node count for a nodeset.",
       "properties": {
         "count": {
           "description": "Count of nodes in the nodeset.",
@@ -21948,6 +22688,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "SlurmNodesetPostRequest": {
+      "description": "A nodeset to create in a Slurm cluster.",
       "properties": {
         "count": {
           "description": "Count of nodes in the nodeset.",
@@ -22196,6 +22937,7 @@
       "properties": {
         "description": {
           "description": "Updated description.",
+          "example": "Hugging Face token for private models",
           "type": "string",
           "x-go-name": "Description"
         }
@@ -22208,16 +22950,19 @@
       "properties": {
         "deployment_name": {
           "description": "Updated deployment name.",
+          "example": "my-deployment",
           "type": "string",
           "x-go-name": "DeploymentName"
         },
         "fine_tuned_model": {
           "description": "Fine-tuned model (checkpoint) to switch the deployment to. Rolls the\ndeployment onto the new checkpoint of the same base model.",
+          "example": "ftmodel-a094f2b8-b558-4431-a987-6fc316f42474",
           "type": "string",
           "x-go-name": "FineTunedModel"
         },
         "replicas": {
           "description": "Updated replica count.",
+          "example": 4,
           "format": "int32",
           "type": "integer",
           "x-go-name": "Replicas"
@@ -22236,16 +22981,19 @@
       "properties": {
         "model_alias": {
           "description": "Customer-facing alias of the model to update.",
+          "example": "my-model",
           "type": "string",
           "x-go-name": "ModelAlias"
         },
         "new_hugging_face_model": {
           "description": "New HuggingFace model to point the alias at.",
+          "example": "sgl-project/DeepSeek-V4-Flash-FP8",
           "type": "string",
           "x-go-name": "NewHuggingFaceModel"
         },
         "region": {
           "description": "Region in which to perform the update. If omitted, all regions are updated.",
+          "example": "us-east1-a",
           "type": "string",
           "x-go-name": "Region"
         },
@@ -22267,6 +23015,7 @@
       "properties": {
         "operation_id": {
           "description": "ID of the operation that tracks this request.",
+          "example": "9d968701-ab8b-4ac8-b8cb-68e68eca21e3",
           "type": "string",
           "x-go-name": "OperationID"
         },
@@ -22287,31 +23036,37 @@
       "properties": {
         "cluster_name": {
           "description": "Name of the cluster the workflow runs on.",
+          "example": "unified-1",
           "type": "string",
           "x-go-name": "ClusterName"
         },
         "error": {
           "description": "Error message, if the workflow could not be started.",
+          "example": "failed to start the update; please retry",
           "type": "string",
           "x-go-name": "Error"
         },
         "region": {
           "description": "Region of the cluster.",
+          "example": "us-east1-a",
           "type": "string",
           "x-go-name": "Region"
         },
         "run_id": {
           "description": "Temporal run ID.",
+          "example": "b1bb07b2-dd9e-442b-9084-ca569f596aa4",
           "type": "string",
           "x-go-name": "RunID"
         },
         "status": {
           "description": "Status of the triggered workflow.",
+          "example": "RUNNING",
           "type": "string",
           "x-go-name": "Status"
         },
         "workflow_id": {
           "description": "Temporal workflow ID.",
+          "example": "update-model-unified-1-my-model",
           "type": "string",
           "x-go-name": "WorkflowID"
         }
@@ -22364,7 +23119,9 @@
         },
         "user_ids": {
           "description": "IDs of the users to update. They must be in your organization.",
-          "example": "d62a74a8-e14e-41fd-81b6-9983f7ab9ba8",
+          "example": [
+            "d62a74a8-e14e-41fd-81b6-9983f7ab9ba8"
+          ],
           "items": {
             "type": "string"
           },
@@ -22380,9 +23137,11 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "UpstreamRegistry": {
+      "description": "The upstream registry that a pull-through-cache repository caches images from.",
       "properties": {
         "provider": {
           "description": "Provider of the upstream registry.",
+          "example": "docker-hub",
           "type": "string",
           "x-go-name": "Provider"
         },
@@ -22400,9 +23159,11 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "UpstreamRegistryCredentials": {
+      "description": "The username and password for an upstream registry. The password is never returned.",
       "properties": {
         "password": {
           "description": "Password used to authenticate to the upstream registry.",
+          "example": "my-registry-password",
           "type": "string",
           "x-go-name": "Password"
         },
@@ -22495,6 +23256,9 @@
       "properties": {
         "credentials": {
           "description": "Credentials will be deprecated",
+          "example": [
+            "password"
+          ],
           "items": {
             "type": "string"
           },
@@ -22521,20 +23285,34 @@
     },
     "UserStateEnum": {
       "description": "UserStateEnum describes high-level state for an authenticated user.",
+      "example": "Logged In",
       "type": "string",
       "x-go-package": "gitlab.com/crusoeenergy/devx/go-utils/gatewayx/authn"
     },
-    "VMAttachmentType": {
-      "type": "string",
-      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
-    },
     "VMAttachmentV1": {
+      "description": "A VM a disk is attached to, and how it's attached.",
       "properties": {
         "attachment_type": {
-          "$ref": "#/definitions/VMAttachmentType"
+          "description": "Role the disk plays for the VM: os, data, or ethernet-network-interface.",
+          "enum": [
+            "os",
+            "data",
+            "ethernet-network-interface"
+          ],
+          "example": "os",
+          "type": "string",
+          "x-go-name": "AttachmentType"
         },
         "mode": {
-          "$ref": "#/definitions/DiskModeType"
+          "description": "Access mode the disk is attached with: read-write or read-only. Empty for a network interface.",
+          "enum": [
+            "",
+            "read-write",
+            "read-only"
+          ],
+          "example": "read-write",
+          "type": "string",
+          "x-go-name": "Mode"
         },
         "vm_id": {
           "description": "ID of the VM the disk is attached to.",
@@ -22551,6 +23329,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "VPCFirewallRule": {
+      "description": "A firewall rule that allows matching traffic to or from resources in a VPC network.",
       "properties": {
         "action": {
           "description": "Action applied to traffic that matches the rule: allow or deny.",
@@ -22564,7 +23343,11 @@
         },
         "destination_ports": {
           "description": "Destination ports the rule matches. Each entry is a single port or a port range (for example, 3000-8080).",
-          "example": "[80, 443, 3000-8080]",
+          "example": [
+            "80",
+            "443",
+            "3000-8080"
+          ],
           "items": {
             "type": "string"
           },
@@ -22603,7 +23386,10 @@
         },
         "protocols": {
           "description": "Network protocols the rule matches (for example, tcp, udp).",
-          "example": "[tcp, udp]",
+          "example": [
+            "tcp",
+            "udp"
+          ],
           "items": {
             "type": "string"
           },
@@ -22612,7 +23398,11 @@
         },
         "source_ports": {
           "description": "Source ports the rule matches. Each entry is a single port or a port range (for example, 3000-8080).",
-          "example": "[80, 443, 3000-8080]",
+          "example": [
+            "80",
+            "443",
+            "3000-8080"
+          ],
           "items": {
             "type": "string"
           },
@@ -22665,7 +23455,11 @@
       "properties": {
         "destination_ports": {
           "description": "Destination ports the rule matches. Each entry is a single port or a port range (for example, 3000-8080).\nOmitted or null leaves the destination ports unchanged; an empty list clears them, which a rule\nswitching to icmp requires.",
-          "example": "[80, 443, 3000-8080]",
+          "example": [
+            "80",
+            "443",
+            "3000-8080"
+          ],
           "items": {
             "type": "string"
           },
@@ -22689,7 +23483,10 @@
         },
         "protocols": {
           "description": "Network protocols the rule matches (for example, tcp, udp).",
-          "example": "[tcp, udp]",
+          "example": [
+            "tcp",
+            "udp"
+          ],
           "items": {
             "type": "string"
           },
@@ -22698,7 +23495,11 @@
         },
         "source_ports": {
           "description": "Source ports the rule matches. Each entry is a single port or a port range (for example, 3000-8080).\nOmitted or null leaves the source ports unchanged; an empty list clears them, which a rule\nswitching to icmp requires.",
-          "example": "[80, 443, 3000-8080]",
+          "example": [
+            "80",
+            "443",
+            "3000-8080"
+          ],
           "items": {
             "type": "string"
           },
@@ -22733,7 +23534,11 @@
         },
         "destination_ports": {
           "description": "Destination ports the rule matches. Each entry is a single port or a port range (for example, 3000-8080).",
-          "example": "[80, 443, 3000-8080]",
+          "example": [
+            "80",
+            "443",
+            "3000-8080"
+          ],
           "items": {
             "type": "string"
           },
@@ -22766,7 +23571,10 @@
         },
         "protocols": {
           "description": "Network protocols the rule matches (for example, tcp, udp).",
-          "example": "[tcp, udp]",
+          "example": [
+            "tcp",
+            "udp"
+          ],
           "items": {
             "type": "string"
           },
@@ -22775,7 +23583,11 @@
         },
         "source_ports": {
           "description": "Source ports the rule matches. Each entry is a single port or a port range (for example, 3000-8080).",
-          "example": "[80, 443, 3000-8080]",
+          "example": [
+            "80",
+            "443",
+            "3000-8080"
+          ],
           "items": {
             "type": "string"
           },
@@ -22810,6 +23622,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "VPCNetwork": {
+      "description": "A VPC network, an IPv4 address range that you divide into VPC subnets.",
       "properties": {
         "cidr": {
           "description": "Address range of the VPC network, in CIDR notation.",
@@ -22837,7 +23650,9 @@
         },
         "subnets": {
           "description": "IDs of the subnets that belong to the VPC network. Empty if the network has none.",
-          "example": "[1ce839b7-3fab-46f9-8e54-7a6bb4ac1ffc]",
+          "example": [
+            "1ce839b7-3fab-46f9-8e54-7a6bb4ac1ffc"
+          ],
           "items": {
             "type": "string"
           },
@@ -22908,6 +23723,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "VPCSubnet": {
+      "description": "A VPC subnet, which covers part of a VPC network's address range in one location.",
       "properties": {
         "cidr": {
           "description": "Address range of the VPC subnet, in CIDR notation.",
@@ -23043,17 +23859,21 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "VersionDetails": {
+      "description": "The parts of a Kubernetes version.",
       "properties": {
         "BuildVersion": {
           "description": "Build version component.",
+          "example": "cmk.36",
           "type": "string"
         },
         "MajorMinorVersion": {
           "description": "Major and minor version components, for example \"1.30\".",
+          "example": "1.34",
           "type": "string"
         },
         "PatchVersion": {
           "description": "Patch version component.",
+          "example": "5",
           "type": "string"
         }
       },
@@ -23061,6 +23881,7 @@
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
     "VirtualizationFeatures": {
+      "description": "Virtualization features of a VM, such as nested virtualization.",
       "properties": {
         "nested_virtualization": {
           "description": "Whether nested virtualization is enabled, allowing a VM to run inside this VM.",
@@ -23226,6 +24047,7 @@
       "properties": {
         "@type": {
           "description": "The type of the detail, as a URL such as `type.googleapis.com/google.rpc.ErrorInfo`.",
+          "example": "type.googleapis.com/google.rpc.ErrorInfo",
           "type": "string"
         }
       },
@@ -23236,6 +24058,7 @@
       "properties": {
         "code": {
           "description": "The gRPC status code of the error, such as `5` for `NOT_FOUND`.",
+          "example": 5,
           "format": "int32",
           "type": "integer"
         },
@@ -23249,6 +24072,7 @@
         },
         "message": {
           "description": "A description of the error, in English.",
+          "example": "resource not found",
           "type": "string"
         }
       },
@@ -23257,7 +24081,7 @@
   },
   "responses": {
     "asyncOperationResponse": {
-      "description": "",
+      "description": "The operation that carries out the request. While its `state` is `IN_PROGRESS`, get the operation by its `operation_id` to see when it finishes.",
       "schema": {
         "$ref": "#/definitions/AsyncOperationResponse"
       }
@@ -23325,91 +24149,113 @@
       }
     },
     "cancelNodePoolRotateResponse": {
-      "description": "",
+      "description": "Whether there was a rotation to cancel.",
       "schema": {
         "$ref": "#/definitions/KubernetesCancelNodePoolRotateResponse"
       }
     },
     "capacitiesResponse": {
-      "description": "",
+      "description": "Available capacity for each VM type in each location.",
       "schema": {
         "$ref": "#/definitions/ListCapacitiesResponseV1"
       }
     },
     "ccrListImagesResponse": {
-      "description": "",
+      "description": "A page of the images in the repository.",
       "schema": {
         "$ref": "#/definitions/ListCcrImagesResponse"
       }
     },
     "ccrListManifestsResponse": {
-      "description": "",
+      "description": "A page of the image's manifests.",
       "schema": {
         "$ref": "#/definitions/ListManifestsResponse"
       }
     },
     "ccrListRepositoriesResponse": {
-      "description": "",
+      "description": "A page of the container registry repositories in the project.",
       "schema": {
         "$ref": "#/definitions/ListRepositoriesResponse"
       }
     },
     "ccrListSupportedLocationsResponse": {
-      "description": "",
+      "description": "The locations that can host container registry repositories.",
       "schema": {
         "$ref": "#/definitions/ListSupportedLocationsResponse"
       }
     },
     "ccrListSupportedProvidersResponse": {
-      "description": "",
+      "description": "The upstream registry providers that pull-through-cache repositories support.",
       "schema": {
         "$ref": "#/definitions/ListSupportedProvidersResponse"
       }
     },
     "ccrRepositoryQuotaResponse": {
-      "description": "",
+      "description": "The repository's storage use and size limit.",
       "schema": {
         "$ref": "#/definitions/RepositoryQuota"
       }
     },
     "ccrRepositoryResponse": {
-      "description": "",
+      "description": "The container registry repository.",
       "schema": {
         "$ref": "#/definitions/Repository"
       }
     },
     "ccrTokenResponse": {
-      "description": "",
+      "description": "The new container registry token.",
       "schema": {
         "$ref": "#/definitions/CCRTokenResponse"
       }
     },
+    "conflictError": {
+      "description": "Error Conflict",
+      "schema": {
+        "properties": {
+          "code": {
+            "example": "409",
+            "type": "string",
+            "x-go-name": "Code"
+          },
+          "message": {
+            "example": "conflict",
+            "type": "string",
+            "x-go-name": "Message"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object"
+      }
+    },
     "createAddonsResponse": {
-      "description": "",
+      "description": "The outcome for each add-on in the request, in request order. The installs run in the background: list the cluster's add-ons to follow their `status`.",
       "schema": {
         "$ref": "#/definitions/KubernetesCreateAddonsResponse"
       }
     },
     "createDiagnosticResponse": {
-      "description": "",
+      "description": "The diagnostic report that the request started, or the one already pending for the VM.",
       "schema": {
         "$ref": "#/definitions/DiagnosticResponse"
       }
     },
     "createInstanceGroupResponse": {
-      "description": "",
+      "description": "The created instance group.",
       "schema": {
         "$ref": "#/definitions/InstanceGroup"
       }
     },
     "createInstanceTemplateResponse": {
-      "description": "",
+      "description": "The instance template you created.",
       "schema": {
         "$ref": "#/definitions/InstanceTemplate"
       }
     },
     "createS3KeyResponse": {
-      "description": "",
+      "description": "The S3 access key you created. It includes the secret key, which the API doesn't return again.",
       "schema": {
         "$ref": "#/definitions/CreateS3KeyResponse"
       }
@@ -23439,7 +24285,7 @@
       }
     },
     "deleteAddonResponse": {
-      "description": "",
+      "description": "Confirms that removing the add-on started. The uninstall runs in the background, and the add-on leaves the cluster's add-on list when the uninstall finishes.",
       "schema": {
         "$ref": "#/definitions/KubernetesDeleteAddonResponse"
       }
@@ -23451,7 +24297,7 @@
       }
     },
     "downloadDiagnosticResponse": {
-      "description": "",
+      "description": "The diagnostic report file, gzip-compressed (`application/gzip`).",
       "schema": {
         "items": {
           "format": "uint8",
@@ -23554,13 +24400,13 @@
       }
     },
     "getAutoClusterOperationResponse": {
-      "description": "",
+      "description": "The AutoClusters operation.",
       "schema": {
         "$ref": "#/definitions/Operation"
       }
     },
     "getAutoClustersConfigResponse": {
-      "description": "",
+      "description": "The cluster's AutoClusters configuration.",
       "schema": {
         "$ref": "#/definitions/AutoClustersConfigResponse"
       }
@@ -23575,7 +24421,7 @@
       }
     },
     "getDiagnosticStatusResponse": {
-      "description": "",
+      "description": "The diagnostic report's status.",
       "schema": {
         "$ref": "#/definitions/DiagnosticStatusResponse"
       }
@@ -23587,103 +24433,103 @@
       }
     },
     "getDiskResponse": {
-      "description": "",
+      "description": "The disk.",
       "schema": {
         "$ref": "#/definitions/DiskV1"
       }
     },
     "getExternalLoadBalancerResponse": {
-      "description": "",
+      "description": "The external load balancer.",
       "schema": {
         "$ref": "#/definitions/ExternalLoadBalancer"
       }
     },
     "getIbNetworkResponse": {
-      "description": "",
+      "description": "The InfiniBand network, with the capacity it has for the project.",
       "schema": {
         "$ref": "#/definitions/IBNetwork"
       }
     },
     "getIbPartitionResponse": {
-      "description": "",
+      "description": "The InfiniBand partition.",
       "schema": {
         "$ref": "#/definitions/IBPartition"
       }
     },
     "getImageResponse": {
-      "description": "",
+      "description": "The image.",
       "schema": {
         "$ref": "#/definitions/Image"
       }
     },
     "getInstanceGroupResponse": {
-      "description": "",
+      "description": "The instance group.",
       "schema": {
         "$ref": "#/definitions/InstanceGroup"
       }
     },
     "getInstanceResponse": {
-      "description": "",
+      "description": "The VM.",
       "schema": {
         "$ref": "#/definitions/InstanceV1"
       }
     },
     "getInstanceTemplateResponse": {
-      "description": "",
+      "description": "The instance template.",
       "schema": {
         "$ref": "#/definitions/InstanceTemplate"
       }
     },
     "getKubernetesClusterCredentialsResponse": {
-      "description": "",
+      "description": "Credentials for the cluster. With `auth_type` set, the response has `cluster_name` and `kube_config`. Without it, the response has the legacy client certificate fields and no `kube_config`.",
       "schema": {
         "$ref": "#/definitions/KubernetesAuthenticationDetails"
       }
     },
     "getKubernetesClusterPreflightResponse": {
-      "description": "",
+      "description": "For each location, how the control plane of a cluster you create now is hosted. Also lists the Kubernetes versions for the locations where `control_plane_type` is `pod`.",
       "schema": {
         "$ref": "#/definitions/KubernetesClusterPreflightResponse"
       }
     },
     "getKubernetesClusterResponse": {
-      "description": "",
+      "description": "The Kubernetes cluster.",
       "schema": {
         "$ref": "#/definitions/KubernetesCluster"
       }
     },
     "getKubernetesNodePoolNodeResponse": {
-      "description": "",
+      "description": "The node.",
       "schema": {
         "$ref": "#/definitions/KubernetesNodePoolNode"
       }
     },
     "getKubernetesNodePoolResponse": {
-      "description": "",
+      "description": "The node pool.",
       "schema": {
         "$ref": "#/definitions/KubernetesNodePool"
       }
     },
     "getLatestCompletedDiagnosticResponse": {
-      "description": "",
+      "description": "The VM's most recent completed diagnostic report, if it has one.",
       "schema": {
         "$ref": "#/definitions/LatestDiagnosticResponse"
       }
     },
     "getLoadBalancerResponse": {
-      "description": "",
+      "description": "The internal load balancer.",
       "schema": {
         "$ref": "#/definitions/LoadBalancer"
       }
     },
     "getNodePoolRotateStatusResponse": {
-      "description": "",
+      "description": "The node pool's state and the VMs still on an older configuration.",
       "schema": {
         "$ref": "#/definitions/KubernetesGetNodePoolRotateStatusResponse"
       }
     },
     "getOperationResponse": {
-      "description": "",
+      "description": "The operation.",
       "schema": {
         "$ref": "#/definitions/Operation"
       }
@@ -23695,19 +24541,19 @@
       }
     },
     "getS3BucketResponse": {
-      "description": "",
+      "description": "The S3 bucket.",
       "schema": {
         "$ref": "#/definitions/S3Bucket"
       }
     },
     "getS3BucketsCountResponse": {
-      "description": "",
+      "description": "The number of S3 buckets in the project.",
       "schema": {
         "$ref": "#/definitions/GetS3BucketsCountResponse"
       }
     },
     "getS3BucketsQuotaResponse": {
-      "description": "",
+      "description": "The project's S3 bucket quota and how much of it is used.",
       "schema": {
         "$ref": "#/definitions/QuotaValidationResult"
       }
@@ -23725,49 +24571,49 @@
       }
     },
     "getSlurmClusterResponse": {
-      "description": "",
+      "description": "The Slurm cluster.",
       "schema": {
         "$ref": "#/definitions/SlurmCluster"
       }
     },
     "getSlurmNodesetResponse": {
-      "description": "",
+      "description": "The nodeset.",
       "schema": {
         "$ref": "#/definitions/SlurmNodeset"
       }
     },
     "getSnapshotResponse": {
-      "description": "",
+      "description": "The disk snapshot.",
       "schema": {
         "$ref": "#/definitions/DiskSnapshot"
       }
     },
     "getSupportSettingsResponse": {
-      "description": "",
+      "description": "The cluster's support access settings and active support access requests.",
       "schema": {
         "$ref": "#/definitions/KubernetesClusterSupportSettingsResponse"
       }
     },
     "getVPCNetworkResponse": {
-      "description": "",
+      "description": "The VPC network.",
       "schema": {
         "$ref": "#/definitions/VPCNetwork"
       }
     },
     "getVpcFirewallRuleResponse": {
-      "description": "",
+      "description": "The VPC firewall rule.",
       "schema": {
         "$ref": "#/definitions/VPCFirewallRule"
       }
     },
     "getVpcSubnetResponse": {
-      "description": "",
+      "description": "The VPC subnet.",
       "schema": {
         "$ref": "#/definitions/VPCSubnet"
       }
     },
     "ibPartitionsPostResponse": {
-      "description": "",
+      "description": "The new InfiniBand partition.",
       "schema": {
         "$ref": "#/definitions/IBPartition"
       }
@@ -23791,19 +24637,19 @@
       }
     },
     "listAddonsResponse": {
-      "description": "",
+      "description": "The add-ons installed on the cluster, with each add-on's reconciled status.",
       "schema": {
         "$ref": "#/definitions/KubernetesListAddonsResponse"
       }
     },
     "listAutoClusterOperationsResponse": {
-      "description": "",
+      "description": "The AutoClusters operations in the project that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListOperationsResponseV1"
       }
     },
     "listAvailableAddonsResponse": {
-      "description": "",
+      "description": "One page of the add-ons you can install, for the requested Kubernetes version or the cluster's own version.",
       "schema": {
         "$ref": "#/definitions/KubernetesListAvailableAddonsResponse"
       }
@@ -23815,103 +24661,103 @@
       }
     },
     "listDiskSnapshotsResponse": {
-      "description": "",
+      "description": "The disk snapshots in the project.",
       "schema": {
         "$ref": "#/definitions/ListDiskSnapshotsResponseV1"
       }
     },
     "listDisksResponse": {
-      "description": "",
+      "description": "The disks in the project that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListDisksResponseV1"
       }
     },
     "listExternalLoadBalancersResponse": {
-      "description": "",
+      "description": "The external load balancers in the project that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListExternalLoadBalancersResponse"
       }
     },
     "listIBPartitionsResponse": {
-      "description": "",
+      "description": "The InfiniBand partitions in the project.",
       "schema": {
         "$ref": "#/definitions/ListIBPartitionsResponseV1"
       }
     },
     "listIbNetworksResponse": {
-      "description": "",
+      "description": "The InfiniBand networks available to you, with the capacity each has for the project.",
       "schema": {
         "$ref": "#/definitions/ListIBNetworksResponseV1"
       }
     },
     "listImagesResponse": {
-      "description": "",
+      "description": "The images that match the request.",
       "schema": {
         "$ref": "#/definitions/ListImagesResponseV1"
       }
     },
     "listInstanceGroupsResponse": {
-      "description": "",
+      "description": "The instance groups in the project.",
       "schema": {
         "$ref": "#/definitions/ListInstanceGroupsResponse"
       }
     },
     "listInstanceTemplatesResponse": {
-      "description": "",
+      "description": "The instance templates in the project.",
       "schema": {
         "$ref": "#/definitions/ListInstanceTemplatesResponseV1"
       }
     },
     "listInstancesResponse": {
-      "description": "",
+      "description": "The VMs in the project that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListInstancesResponseV1"
       }
     },
     "listKubernetesClustersResponse": {
-      "description": "",
+      "description": "The Kubernetes clusters in the project that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListKubernetesClustersResponse"
       }
     },
     "listKubernetesNodePoolNodesResponse": {
-      "description": "",
+      "description": "One page of the nodes backing the node pool that match the filters. The list is empty for node pools whose `node_pool_generation` isn't `2`.",
       "schema": {
         "$ref": "#/definitions/ListKubernetesNodePoolNodesResponse"
       }
     },
     "listKubernetesNodePoolVMsResponse": {
-      "description": "",
+      "description": "One page of the VMs in the node pool.",
       "schema": {
         "$ref": "#/definitions/ListKubernetesNodePoolVMsResponse"
       }
     },
     "listKubernetesNodePoolsResponse": {
-      "description": "",
+      "description": "The node pools in the project that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListKubernetesNodePoolsResponse"
       }
     },
     "listKubernetesVersionsResponse": {
-      "description": "",
+      "description": "The Kubernetes versions available for clusters and node pools in the project.",
       "schema": {
         "$ref": "#/definitions/ListKubernetesVersionsResponse"
       }
     },
     "listLoadBalancersResponse": {
-      "description": "",
+      "description": "The internal load balancers in the project.",
       "schema": {
         "$ref": "#/definitions/ListLoadBalancersResponseV1"
       }
     },
     "listNvlinkDomainsResponse": {
-      "description": "",
+      "description": "The NVLink domains that have nodes available to the project.",
       "schema": {
         "$ref": "#/definitions/NvlinkDomainsSummaryListResponse"
       }
     },
     "listOperationsResponse": {
-      "description": "",
+      "description": "The operations that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListOperationsResponseV1"
       }
@@ -23947,19 +24793,19 @@
       }
     },
     "listS3BucketsResponse": {
-      "description": "",
+      "description": "A page of the S3 buckets in the project.",
       "schema": {
         "$ref": "#/definitions/ListS3BucketsResponse"
       }
     },
     "listS3KeysResponse": {
-      "description": "",
+      "description": "Your S3 access keys in the organization.",
       "schema": {
         "$ref": "#/definitions/ListS3KeysResponse"
       }
     },
     "listS3SupportedLocationsResponse": {
-      "description": "",
+      "description": "The locations where object storage is available to you.",
       "schema": {
         "$ref": "#/definitions/ListS3SupportedLocationsResponse"
       }
@@ -23983,37 +24829,37 @@
       }
     },
     "listSlurmClustersResponse": {
-      "description": "",
+      "description": "The Slurm clusters in the project that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListSlurmClustersResponse"
       }
     },
     "listSlurmNodesetsResponse": {
-      "description": "",
+      "description": "The nodesets in the Slurm cluster that match the filters.",
       "schema": {
         "$ref": "#/definitions/ListSlurmNodesetsResponse"
       }
     },
     "listVPCNetworksResponse": {
-      "description": "",
+      "description": "The VPC networks in the project.",
       "schema": {
         "$ref": "#/definitions/ListVPCNetworksResponseV1"
       }
     },
     "listVpcFirewallRulesResponse": {
-      "description": "",
+      "description": "The VPC firewall rules in the project.",
       "schema": {
         "$ref": "#/definitions/ListVPCFirewallRulesResponseV1"
       }
     },
     "listVpcSubnetsResponse": {
-      "description": "",
+      "description": "The VPC subnets in the project.",
       "schema": {
         "$ref": "#/definitions/ListVPCSubnetsResponseV1"
       }
     },
     "locationsResponse": {
-      "description": "",
+      "description": "The active locations available to you.",
       "schema": {
         "$ref": "#/definitions/ListLocationsResponseV1"
       }
@@ -24041,7 +24887,7 @@
       }
     },
     "okEmpty": {
-      "description": ""
+      "description": "The request succeeded. The response has no body."
     },
     "organizationsGetResponse": {
       "description": "The organizations you belong to.",
@@ -24056,7 +24902,7 @@
       }
     },
     "patchInstanceGroupResponse": {
-      "description": "",
+      "description": "The updated instance group.",
       "schema": {
         "$ref": "#/definitions/InstanceGroup"
       }
@@ -24124,7 +24970,7 @@
       }
     },
     "scrapeMetricsResponse": {
-      "description": ""
+      "description": "The project's metrics in Prometheus text format, or in OpenMetrics 1.0 text format when `format` is `openmetrics`. The body is gzip-compressed when `compress` is `true`."
     },
     "serverError": {
       "description": "Error Internal Server",
@@ -24155,13 +25001,13 @@
       }
     },
     "syncOperationResponse": {
-      "description": "",
+      "description": "The completed operation.",
       "schema": {
         "$ref": "#/definitions/SyncOperationResponse"
       }
     },
     "timeseriesResponse": {
-      "description": "",
+      "description": "The query result, in the Prometheus query API format.",
       "schema": {
         "$ref": "#/definitions/ObservabilityMetrics"
       }
@@ -24179,13 +25025,13 @@
       }
     },
     "typesGetResponse": {
-      "description": "",
+      "description": "The VM types available to you.",
       "schema": {
         "$ref": "#/definitions/ListTypesResponseV1"
       }
     },
     "updateAutoClustersConfigResponse": {
-      "description": "",
+      "description": "The cluster's AutoClusters configuration after the update.",
       "schema": {
         "$ref": "#/definitions/AutoClustersConfigResponse"
       }
@@ -24197,7 +25043,7 @@
       }
     },
     "updateSupportSettingsResponse": {
-      "description": "",
+      "description": "The cluster's support access settings after the update, and active support access requests.",
       "schema": {
         "$ref": "#/definitions/KubernetesClusterSupportSettingsResponse"
       }
@@ -24224,13 +25070,13 @@
       }
     },
     "vpcNetworkPostResponse": {
-      "description": "",
+      "description": "The new VPC network.",
       "schema": {
         "$ref": "#/definitions/VPCNetworkPostResponse"
       }
     },
     "vpcSubnetPostResponse": {
-      "description": "",
+      "description": "The new VPC subnet.",
       "schema": {
         "$ref": "#/definitions/VPCSubnetPostResponse"
       }

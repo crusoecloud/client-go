@@ -10,9 +10,12 @@ package swagger
 
 // RemediationConfig represents a single remediation configuration in the API response.
 type RemediationConfig struct {
-	DefaultAction   string `json:"default_action,omitempty"`
+	// The system default action for this issue.
+	DefaultAction string `json:"default_action,omitempty"`
+	// The effective action that will be taken (user_override if set, otherwise default_action).
 	EffectiveAction string `json:"effective_action,omitempty"`
 	// The issue name / remediation type (e.g., \"XID_74\", \"GPU_FELL_OFF_THE_BUS\").
-	IssueName    string `json:"issue_name,omitempty"`
+	IssueName string `json:"issue_name,omitempty"`
+	// User-specific override for this issue. Empty if using default.
 	UserOverride string `json:"user_override,omitempty"`
 }

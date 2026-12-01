@@ -387,10 +387,10 @@ SlurmClustersApiService Retrieve information about slurm clusters belonging to t
  * @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  * @param projectId ID of the project that owns the Slurm clusters.
  * @param optional nil or *SlurmClustersApiListSlurmClustersOpts - Optional Parameters:
-     * @param "Names" (optional.Interface of []string) -
-     * @param "Location" (optional.String) -
+     * @param "Names" (optional.Interface of []string) -  Filters results to Slurm clusters with these names. Names must match exactly.
+     * @param "Location" (optional.String) -  Filters results to Slurm clusters in this location.
      * @param "State" (optional.String) -  Filters results to Slurm clusters in this state.
-     * @param "SlurmClusterIds" (optional.Interface of []string) -
+     * @param "SlurmClusterIds" (optional.Interface of []string) -  Filters results to the Slurm clusters with these IDs.
 @return ListSlurmClustersResponse
 */
 

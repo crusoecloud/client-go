@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The parts of a Kubernetes version.
 type VersionDetails struct {
 	// Build version component.
 	BuildVersion string `json:"BuildVersion,omitempty"`

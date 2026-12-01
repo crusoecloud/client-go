@@ -158,8 +158,8 @@ AutoClustersApiService Trigger VM remediation.
 Trigger remediation for a VM within a Kubernetes cluster with AutoClusters add-on enabled. This creates an AutoClusters operation and returns an asynchronous operation handle. Currently, this defaults to performing a replace node operation.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param projectId ID of the project that owns the cluster.
-  - @param clusterId
-  - @param vmId
+  - @param clusterId ID of the Kubernetes cluster the VM belongs to. The cluster must have AutoClusters enabled and can&#x27;t have a &#x60;control_plane_generation&#x60; of &#x60;2&#x60;.
+  - @param vmId ID of the VM to remediate. It must be a node in the cluster.
 
 @return AsyncOperationResponse
 */

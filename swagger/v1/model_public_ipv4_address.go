@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A public IPv4 address and how it's allocated.
 type PublicIpv4Address struct {
 	// Public IPv4 address.
 	Address string `json:"address"`

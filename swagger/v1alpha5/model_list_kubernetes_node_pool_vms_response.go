@@ -10,6 +10,7 @@ package swagger
 
 // ListKubernetesNodePoolVMsResponse is the response type for GET /projects/{project_id}/kubernetes/nodepools/{node_pool_id}/vms.
 type ListKubernetesNodePoolVmsResponse struct {
+	// VMs in the node pool, on this page.
 	Items []InstanceV1Alpha5 `json:"items"`
 	// Base64 encoded token representing the next page of instances. Empty if currently on the last page.
 	NextToken string `json:"next_token,omitempty"`

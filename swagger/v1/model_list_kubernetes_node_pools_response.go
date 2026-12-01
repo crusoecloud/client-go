@@ -8,6 +8,8 @@
  */
 package swagger
 
+// The node pools in a project that match the filters.
 type ListKubernetesNodePoolsResponse struct {
+	// Node pools that match the filters.
 	Items []KubernetesNodePool `json:"items"`
 }

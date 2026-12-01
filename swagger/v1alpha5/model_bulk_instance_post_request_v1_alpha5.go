@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A request to create one or more VMs from an instance template, given by ID or inline.
 type BulkInstancePostRequestV1Alpha5 struct {
 	// Number of VMs to create. If multiple locations are specified, this is the number of VMs created in each location.
 	Count int64 `json:"count"`

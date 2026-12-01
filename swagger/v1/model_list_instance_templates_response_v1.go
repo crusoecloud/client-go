@@ -10,5 +10,6 @@ package swagger
 
 // ListInstanceTemplatesResponseV1 is the resource response type for GET requests to the InstanceTemplates endpoint.
 type ListInstanceTemplatesResponseV1 struct {
+	// Instance templates in the project.
 	Items []InstanceTemplate `json:"items"`
 }

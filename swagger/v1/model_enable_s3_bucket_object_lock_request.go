@@ -11,6 +11,7 @@ package swagger
 // EnableS3BucketObjectLockRequest defines the body for enabling object lock.
 type EnableS3BucketObjectLockRequest struct {
 	// Length of the object lock retention period, in the unit given by retention_period_unit.
-	RetentionPeriod     int32  `json:"retention_period,omitempty"`
+	RetentionPeriod int32 `json:"retention_period,omitempty"`
+	// Unit of measurement for the retention period: days or years.
 	RetentionPeriodUnit string `json:"retention_period_unit,omitempty"`
 }

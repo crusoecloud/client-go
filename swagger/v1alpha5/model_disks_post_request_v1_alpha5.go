@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The disk to create. Set either `snapshot_id`, or `size` and `location`. A `persistent-ssd` disk is 1 GiB to 10 TiB. A `shared-volume` disk is at least 1 TiB and doesn't accept `block_size` or `snapshot_id`. When you set `snapshot_id`, the API ignores `size`, `location`, and `block_size`.
 type DisksPostRequestV1Alpha5 struct {
 	// Block size for the new disk, in bytes: 512 or 4096.
 	BlockSize int64 `json:"block_size,omitempty"`

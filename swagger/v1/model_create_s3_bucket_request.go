@@ -17,9 +17,11 @@ type CreateS3BucketRequest struct {
 	// Whether to enable object lock on the new bucket. Requires versioning to be enabled and cannot be disabled once enabled.
 	ObjectLockEnabled bool `json:"object_lock_enabled,omitempty"`
 	// Length of the object lock retention period, in the unit given by retention_period_unit.
-	RetentionPeriod     int32  `json:"retention_period,omitempty"`
+	RetentionPeriod int32 `json:"retention_period,omitempty"`
+	// Unit of measurement for the retention period: days or years.
 	RetentionPeriodUnit string `json:"retention_period_unit,omitempty"`
 	// Tags to apply to the new bucket as key-value pairs.
-	Tags            map[string]string `json:"tags,omitempty"`
-	VersioningState string            `json:"versioning_state,omitempty"`
+	Tags map[string]string `json:"tags,omitempty"`
+	// Versioning state for the new bucket: disabled or enabled. Versioning cannot be disabled once it is enabled.
+	VersioningState string `json:"versioning_state,omitempty"`
 }

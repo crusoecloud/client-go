@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The VPC network and subnet an internal load balancer is attached to.
 type LoadBalancerNetworkInterface struct {
 	// ID of the VPC network for the interface.
 	Network string `json:"network,omitempty"`

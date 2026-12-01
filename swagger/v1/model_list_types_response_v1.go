@@ -8,6 +8,8 @@
  */
 package swagger
 
+// The VM types available to you.
 type ListTypesResponseV1 struct {
+	// VM types available to you.
 	Items []ModelType `json:"items"`
 }

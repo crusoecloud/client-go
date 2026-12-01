@@ -8,6 +8,7 @@
  */
 package swagger
 
+// Details about the outcome of a node pool operation.
 type OperationDetails struct {
 	// Error associated with the operation. Populated if the operation was a partial success on a best-effort basis.
 	Error_ string `json:"error,omitempty"`

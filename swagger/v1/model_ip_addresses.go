@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The private and public IPv4 addresses assigned to a VM's network interface or an internal load balancer.
 type IpAddresses struct {
 	PrivateIpv4 *PrivateIpv4Address `json:"private_ipv4"`
 	PublicIpv4  *PublicIpv4Address  `json:"public_ipv4"`

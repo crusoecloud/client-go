@@ -10,6 +10,8 @@ package swagger
 
 // DiagnosticResponse is the REST response for creating a diagnostic.
 type DiagnosticResponse struct {
-	AlreadyPending bool   `json:"already_pending"`
-	Id             string `json:"id"`
+	// Whether the VM already had a pending diagnostic report, which the request returns instead of starting a new one.
+	AlreadyPending bool `json:"already_pending"`
+	// ID of the diagnostic report. When `already_pending` is `true`, it's the ID of the report that was already pending.
+	Id string `json:"id"`
 }

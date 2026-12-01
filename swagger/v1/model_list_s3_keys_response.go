@@ -10,5 +10,6 @@ package swagger
 
 // ListS3KeysResponse is the response type for GET requests to the S3 access keys endpoint.
 type ListS3KeysResponse struct {
+	// Your S3 access keys in the organization.
 	Items []S3Key `json:"items"`
 }

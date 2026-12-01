@@ -8,6 +8,8 @@
  */
 package swagger
 
+// The Slurm clusters in a project that match the filters.
 type ListSlurmClustersResponse struct {
+	// Slurm clusters that match the filters.
 	Items []SlurmCluster `json:"items"`
 }

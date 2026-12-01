@@ -10,5 +10,6 @@ package swagger
 
 // ListVPCNetworksResponseV1Alpha5 is the response type for GET requests to the VPC Networks endpoint.
 type ListVpcNetworksResponseV1Alpha5 struct {
+	// VPC networks in the project.
 	Items []VpcNetwork `json:"items"`
 }

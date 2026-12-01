@@ -8,6 +8,8 @@
  */
 package swagger
 
+// The disk snapshots in a project.
 type ListDiskSnapshotsResponseV1Alpha5 struct {
+	// Disk snapshots in the project.
 	Items []DiskSnapshot `json:"items"`
 }

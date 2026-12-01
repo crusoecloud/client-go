@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A backend of an internal load balancer: a CIDR block or the ID of a VM.
 type NetworkTarget struct {
 	// CIDR block, or an IP address that is converted to a CIDR. Mutually exclusive with resource_id.
 	Cidr string `json:"cidr,omitempty"`

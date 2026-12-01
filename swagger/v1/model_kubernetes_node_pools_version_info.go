@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A Kubernetes node pool version. Pass its `node_pool_version_name` as `node_pool_version` when you create or update a node pool.
 type KubernetesNodePoolsVersionInfo struct {
 	// Version name of the Crusoe Kubernetes node pool image.
 	NodePoolVersionName string `json:"node_pool_version_name"`

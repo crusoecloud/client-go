@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A VPC subnet, which covers part of a VPC network's address range in one location.
 type VpcSubnet struct {
 	// Address range of the VPC subnet, in CIDR notation.
 	Cidr string `json:"cidr"`

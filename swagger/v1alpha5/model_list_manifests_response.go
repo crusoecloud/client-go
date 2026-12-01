@@ -8,6 +8,7 @@
  */
 package swagger
 
+// A page of an image's manifests.
 type ListManifestsResponse struct {
 	// List of manifests.
 	Items []Manifest `json:"items,omitempty"`

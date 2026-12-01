@@ -10,14 +10,16 @@ package swagger
 
 // This is the standard format for prometheus query responses; see also https://prometheus.io/docs/prometheus/latest/querying/api/
 type ObservabilityMetrics struct {
+	// Result of the query, with its `resultType` (`matrix`, `vector`, `scalar`, or `string`) and the `result` itself.
 	Data *interface{} `json:"data"`
 	// Error message. Present only when status is error.
 	Error_ string `json:"error,omitempty"`
 	// Type of the error. Present only when status is error.
 	ErrorType string `json:"errorType,omitempty"`
 	// Info-level notes from running the query. Present only when there are notes.
-	Infos  []string `json:"infos,omitempty"`
-	Status string   `json:"status"`
+	Infos []string `json:"infos,omitempty"`
+	// Status of the query: `success`, or `error` if it failed.
+	Status string `json:"status"`
 	// Warnings from running the query. Present only when there are warnings; the response still includes data.
 	Warnings []string `json:"warnings,omitempty"`
 }

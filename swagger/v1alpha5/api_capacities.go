@@ -29,8 +29,8 @@ type CapacitiesApiService service
 CapacitiesApiService Lists available Crusoe Cloud capacity with optional filters on location and product name.
  * @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  * @param optional nil or *CapacitiesApiListSliceCapacitiesOpts - Optional Parameters:
-     * @param "ProductName" (optional.Interface of []string) -
-     * @param "Location" (optional.Interface of []string) -
+     * @param "ProductName" (optional.Interface of []string) -  Filters results to these VM types, such as &#x60;a100.2x&#x60;. The request fails if none of the names exists.
+     * @param "Location" (optional.Interface of []string) -  Filters results to these locations, such as &#x60;us-northcentral1-a&#x60;. The request fails if any of them doesn&#x27;t exist.
 @return ListCapacitiesResponseV1Alpha5
 */
 

@@ -8,6 +8,7 @@
  */
 package swagger
 
+// The new node count for a nodeset.
 type SlurmNodesetPatchRequest struct {
 	// Count of nodes in the nodeset.
 	Count int64 `json:"count"`
