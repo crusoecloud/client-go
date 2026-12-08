@@ -16,4 +16,6 @@ type KubernetesCreatedAddon struct {
 	AlreadyExists bool `json:"already_exists,omitempty"`
 	// Version the add-on was installed with (or the existing install's version when already_exists is true).
 	Version string `json:"version,omitempty"`
+	// Support warning for the version this call installed: \"unsupported after <date>\" when the version's end of support is announced but ahead, and \"unsupported\" when it has passed. Omitted when the version is supported or when already_exists is true.
+	Warning string `json:"warning,omitempty"`
 }

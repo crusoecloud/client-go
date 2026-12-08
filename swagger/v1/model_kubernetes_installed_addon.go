@@ -14,12 +14,16 @@ type KubernetesInstalledAddon struct {
 	AddonType string `json:"addon_type,omitempty"`
 	// Catalog category: core or optional (unknown when the add-on is present on the cluster but absent from the catalog).
 	Category string `json:"category,omitempty"`
+	// Last day the installed version is supported, inclusive, as a UTC calendar date. Omitted when no end of support is announced.
+	EndOfSupportDate string `json:"end_of_support_date,omitempty"`
 	// Version actually applied on the cluster. Empty before the first install completes; differs from version while an upgrade is in flight.
 	InstalledVersion string `json:"installed_version,omitempty"`
 	// Whether the add-on's Ready condition is currently true.
 	Ready bool `json:"ready,omitempty"`
 	// Reconciliation phase. Empty until the controller first reconciles.
 	Status string `json:"status,omitempty"`
+	// Support state of the installed version for the cluster's current Kubernetes version: SUPPORTED, DEPRECATED (end of support announced, date ahead) or UNSUPPORTED (end of support passed, or the version is not offered for the cluster's Kubernetes version). Omitted when the add-on is absent from the catalog.
+	SupportState string `json:"support_state,omitempty"`
 	// Requested (target) version.
 	Version string `json:"version,omitempty"`
 }

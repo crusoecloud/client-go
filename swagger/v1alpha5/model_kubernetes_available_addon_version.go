@@ -10,6 +10,12 @@ package swagger
 
 // KubernetesAvailableAddonVersion is one installable version of an available add-on.
 type KubernetesAvailableAddonVersion struct {
+	// Last day this version is supported, inclusive, as a UTC calendar date. Omitted when no end of support is announced.
+	EndOfSupportDate string `json:"end_of_support_date,omitempty"`
+	// Whether this is the version installed when a request names the add-on without a version. Exactly one version per add-on is the default, and it is never UNSUPPORTED.
+	IsDefault bool `json:"is_default"`
+	// Support state of this version for the requested Kubernetes version: SUPPORTED, DEPRECATED (end of support announced, date ahead) or UNSUPPORTED (end of support passed). UNSUPPORTED versions are listed only when include_unsupported=true is passed.
+	SupportState string `json:"support_state"`
 	// Installable version string for the add-on.
 	Version string `json:"version"`
 }

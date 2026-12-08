@@ -28,6 +28,7 @@ type KubernetesAddonsApiService service
 
 /*
 KubernetesAddonsApiService Installs one or more add-ons on a Kubernetes cluster.
+A version whose end of support is announced or passed still installs, and the add-on&#x27;s entry in the response carries a &#x60;warning&#x60; saying so. Omit &#x60;version&#x60; to install the catalog default for the cluster&#x27;s Kubernetes version.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param body KubernetesAddonsPostRequest is the request body for installing add-ons on a cluster.
   - @param projectId ID of the project that owns the cluster.
@@ -309,6 +310,7 @@ func (a *KubernetesAddonsApiService) DeleteAddon(ctx context.Context, projectId 
 
 /*
 KubernetesAddonsApiService Lists the add-ons installed on a Kubernetes cluster, including each add-on&#x27;s reconciled status.
+Each add-on also carries the &#x60;support_state&#x60; of its installed version for the cluster&#x27;s current Kubernetes version, and its &#x60;end_of_support_date&#x60; when one is announced.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param projectId ID of the project that owns the cluster.
   - @param clusterId ID of the cluster.
@@ -437,18 +439,21 @@ func (a *KubernetesAddonsApiService) ListAddons(ctx context.Context, projectId s
 
 /*
 KubernetesAddonsApiService Lists the add-ons available to install for a given Kubernetes version.
+Every version carries its &#x60;support_state&#x60; (&#x60;SUPPORTED&#x60;, &#x60;DEPRECATED&#x60; when an end of support is announced but ahead, &#x60;UNSUPPORTED&#x60; when it has passed), its &#x60;end_of_support_date&#x60; when one is announced, and &#x60;is_default&#x60;, the version installed when a request names the add-on without a version. &#x60;UNSUPPORTED&#x60; versions are left out unless &#x60;include_unsupported&#x3D;true&#x60; is passed.
  * @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  * @param projectId ID of the project.
  * @param kubernetesVersion Kubernetes version (major.minor) to list available add-ons for.
  * @param optional nil or *KubernetesAddonsApiListAvailableAddonsOpts - Optional Parameters:
+     * @param "IncludeUnsupported" (optional.Bool) -  Also list versions whose end of support has passed (support_state UNSUPPORTED). They are left out by default.
      * @param "PageSize" (optional.Int64) -  Maximum number of results per page (default 20, max 500).
      * @param "PageToken" (optional.String) -  Base64-encoded token for the next page of results.
 @return KubernetesListAvailableAddonsResponse
 */
 
 type KubernetesAddonsApiListAvailableAddonsOpts struct {
-	PageSize  optional.Int64
-	PageToken optional.String
+	IncludeUnsupported optional.Bool
+	PageSize           optional.Int64
+	PageToken          optional.String
 }
 
 func (a *KubernetesAddonsApiService) ListAvailableAddons(ctx context.Context, projectId string, kubernetesVersion string, localVarOptionals *KubernetesAddonsApiListAvailableAddonsOpts) (KubernetesListAvailableAddonsResponse, *http.Response, error) {
@@ -469,6 +474,9 @@ func (a *KubernetesAddonsApiService) ListAvailableAddons(ctx context.Context, pr
 	localVarFormParams := url.Values{}
 
 	localVarQueryParams.Add("kubernetes_version", parameterToString(kubernetesVersion, ""))
+	if localVarOptionals != nil && localVarOptionals.IncludeUnsupported.IsSet() {
+		localVarQueryParams.Add("include_unsupported", parameterToString(localVarOptionals.IncludeUnsupported.Value(), ""))
+	}
 	if localVarOptionals != nil && localVarOptionals.PageSize.IsSet() {
 		localVarQueryParams.Add("page_size", parameterToString(localVarOptionals.PageSize.Value(), ""))
 	}
@@ -579,18 +587,21 @@ func (a *KubernetesAddonsApiService) ListAvailableAddons(ctx context.Context, pr
 
 /*
 KubernetesAddonsApiService Lists the add-ons available to install on a cluster, using the cluster&#x27;s own Kubernetes version.
+Every version carries its &#x60;support_state&#x60; (&#x60;SUPPORTED&#x60;, &#x60;DEPRECATED&#x60; when an end of support is announced but ahead, &#x60;UNSUPPORTED&#x60; when it has passed), its &#x60;end_of_support_date&#x60; when one is announced, and &#x60;is_default&#x60;, the version installed when a request names the add-on without a version. &#x60;UNSUPPORTED&#x60; versions are left out unless &#x60;include_unsupported&#x3D;true&#x60; is passed.
  * @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  * @param projectId ID of the project that owns the cluster.
  * @param clusterId ID of the cluster.
  * @param optional nil or *KubernetesAddonsApiListClusterAvailableAddonsOpts - Optional Parameters:
+     * @param "IncludeUnsupported" (optional.Bool) -  Also list versions whose end of support has passed (support_state UNSUPPORTED). They are left out by default.
      * @param "PageSize" (optional.Int64) -  Maximum number of results per page (default 20, max 500).
      * @param "PageToken" (optional.String) -  Base64-encoded token for the next page of results.
 @return KubernetesListAvailableAddonsResponse
 */
 
 type KubernetesAddonsApiListClusterAvailableAddonsOpts struct {
-	PageSize  optional.Int64
-	PageToken optional.String
+	IncludeUnsupported optional.Bool
+	PageSize           optional.Int64
+	PageToken          optional.String
 }
 
 func (a *KubernetesAddonsApiService) ListClusterAvailableAddons(ctx context.Context, projectId string, clusterId string, localVarOptionals *KubernetesAddonsApiListClusterAvailableAddonsOpts) (KubernetesListAvailableAddonsResponse, *http.Response, error) {
@@ -611,6 +622,9 @@ func (a *KubernetesAddonsApiService) ListClusterAvailableAddons(ctx context.Cont
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if localVarOptionals != nil && localVarOptionals.IncludeUnsupported.IsSet() {
+		localVarQueryParams.Add("include_unsupported", parameterToString(localVarOptionals.IncludeUnsupported.Value(), ""))
+	}
 	if localVarOptionals != nil && localVarOptionals.PageSize.IsSet() {
 		localVarQueryParams.Add("page_size", parameterToString(localVarOptionals.PageSize.Value(), ""))
 	}

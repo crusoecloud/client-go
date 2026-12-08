@@ -5971,6 +5971,7 @@
     },
     "/projects/{project_id}/kubernetes/addons/available": {
       "get": {
+        "description": "Every version carries its `support_state` (`SUPPORTED`, `DEPRECATED` when an end of support is announced but ahead, `UNSUPPORTED`\nwhen it has passed), its `end_of_support_date` when one is announced, and `is_default`, the version installed when a request\nnames the add-on without a version. `UNSUPPORTED` versions are left out unless `include_unsupported=true` is passed.",
         "operationId": "listAvailableAddons",
         "parameters": [
           {
@@ -5990,6 +5991,14 @@
             "required": true,
             "type": "string",
             "x-go-name": "KubernetesVersion"
+          },
+          {
+            "description": "Also list versions whose end of support has passed (support_state UNSUPPORTED). They are left out by default.",
+            "example": true,
+            "in": "query",
+            "name": "include_unsupported",
+            "type": "boolean",
+            "x-go-name": "IncludeUnsupported"
           },
           {
             "description": "Maximum number of results per page (default 20, max 500).",
@@ -6623,6 +6632,7 @@
     },
     "/projects/{project_id}/kubernetes/clusters/{cluster_id}/addons": {
       "get": {
+        "description": "Each add-on also carries the `support_state` of its installed version for the cluster's current Kubernetes version, and its\n`end_of_support_date` when one is announced.",
         "operationId": "listAddons",
         "parameters": [
           {
@@ -6667,6 +6677,7 @@
         ]
       },
       "post": {
+        "description": "A version whose end of support is announced or passed still installs, and the add-on's entry in the response carries a `warning`\nsaying so. Omit `version` to install the catalog default for the cluster's Kubernetes version.",
         "operationId": "createAddons",
         "parameters": [
           {
@@ -6725,6 +6736,7 @@
     },
     "/projects/{project_id}/kubernetes/clusters/{cluster_id}/addons/available": {
       "get": {
+        "description": "Every version carries its `support_state` (`SUPPORTED`, `DEPRECATED` when an end of support is announced but ahead, `UNSUPPORTED`\nwhen it has passed), its `end_of_support_date` when one is announced, and `is_default`, the version installed when a request\nnames the add-on without a version. `UNSUPPORTED` versions are left out unless `include_unsupported=true` is passed.",
         "operationId": "listClusterAvailableAddons",
         "parameters": [
           {
@@ -6744,6 +6756,14 @@
             "required": true,
             "type": "string",
             "x-go-name": "ClusterID"
+          },
+          {
+            "description": "Also list versions whose end of support has passed (support_state UNSUPPORTED). They are left out by default.",
+            "example": true,
+            "in": "query",
+            "name": "include_unsupported",
+            "type": "boolean",
+            "x-go-name": "IncludeUnsupported"
           },
           {
             "description": "Maximum number of results per page (default 20, max 500).",
@@ -16864,7 +16884,7 @@
           "x-go-name": "Removable"
         },
         "versions": {
-          "description": "Installable versions for the requested Kubernetes version.",
+          "description": "Installable versions for the requested Kubernetes version, each with its\nsupport state. Versions whose end of support has passed are left out\nunless include_unsupported=true is passed; an add-on with no version left\nto list is omitted from the response.",
           "items": {
             "$ref": "#/definitions/KubernetesAvailableAddonVersion"
           },
@@ -16881,6 +16901,29 @@
     "KubernetesAvailableAddonVersion": {
       "description": "KubernetesAvailableAddonVersion is one installable version of an available add-on.",
       "properties": {
+        "end_of_support_date": {
+          "description": "Last day this version is supported, inclusive, as a UTC calendar date.\nOmitted when no end of support is announced.",
+          "example": "2026-11-24",
+          "type": "string",
+          "x-go-name": "EndOfSupportDate"
+        },
+        "is_default": {
+          "description": "Whether this is the version installed when a request names the add-on\nwithout a version. Exactly one version per add-on is the default, and it\nis never UNSUPPORTED.",
+          "example": true,
+          "type": "boolean",
+          "x-go-name": "IsDefault"
+        },
+        "support_state": {
+          "description": "Support state of this version for the requested Kubernetes version:\nSUPPORTED, DEPRECATED (end of support announced, date ahead) or\nUNSUPPORTED (end of support passed). UNSUPPORTED versions are listed only\nwhen include_unsupported=true is passed.",
+          "enum": [
+            "SUPPORTED",
+            "DEPRECATED",
+            "UNSUPPORTED"
+          ],
+          "example": "SUPPORTED",
+          "type": "string",
+          "x-go-name": "SupportState"
+        },
         "version": {
           "description": "Installable version string for the add-on.",
           "example": "v1.19.1",
@@ -16889,7 +16932,9 @@
         }
       },
       "required": [
-        "version"
+        "version",
+        "support_state",
+        "is_default"
       ],
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
@@ -17577,6 +17622,12 @@
           "example": "v1.19.1",
           "type": "string",
           "x-go-name": "Version"
+        },
+        "warning": {
+          "description": "Support warning for the version this call installed: \"unsupported after\n\u003cdate\u003e\" when the version's end of support is announced but ahead, and\n\"unsupported\" when it has passed. Omitted when the version is supported\nor when already_exists is true.",
+          "example": "unsupported after 2026-11-24",
+          "type": "string",
+          "x-go-name": "Warning"
         }
       },
       "type": "object",
@@ -17650,6 +17701,12 @@
           "type": "string",
           "x-go-name": "Category"
         },
+        "end_of_support_date": {
+          "description": "Last day the installed version is supported, inclusive, as a UTC\ncalendar date. Omitted when no end of support is announced.",
+          "example": "2026-11-24",
+          "type": "string",
+          "x-go-name": "EndOfSupportDate"
+        },
         "installed_version": {
           "description": "Version actually applied on the cluster. Empty before the first install\ncompletes; differs from version while an upgrade is in flight.",
           "example": "v1.19.1",
@@ -17675,6 +17732,17 @@
           "example": "Running",
           "type": "string",
           "x-go-name": "Status"
+        },
+        "support_state": {
+          "description": "Support state of the installed version for the cluster's current\nKubernetes version: SUPPORTED, DEPRECATED (end of support announced,\ndate ahead) or UNSUPPORTED (end of support passed, or the version is not\noffered for the cluster's Kubernetes version). Omitted when the add-on\nis absent from the catalog.",
+          "enum": [
+            "SUPPORTED",
+            "DEPRECATED",
+            "UNSUPPORTED"
+          ],
+          "example": "DEPRECATED",
+          "type": "string",
+          "x-go-name": "SupportState"
         },
         "version": {
           "description": "Requested (target) version.",
