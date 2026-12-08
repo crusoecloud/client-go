@@ -6844,6 +6844,88 @@
         ]
       }
     },
+    "/projects/{project_id}/kubernetes/clusters/{cluster_id}/addons/{addon_type}:upgrade": {
+      "post": {
+        "operationId": "upgradeAddon",
+        "parameters": [
+          {
+            "description": "ID of the project that owns the cluster.",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "type": "string",
+            "x-example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab"
+          },
+          {
+            "description": "ID of the cluster whose add-on is being upgraded.",
+            "in": "path",
+            "name": "cluster_id",
+            "required": true,
+            "type": "string",
+            "x-example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab"
+          },
+          {
+            "description": "Catalog identifier of the add-on to upgrade.",
+            "in": "path",
+            "name": "addon_type",
+            "required": true,
+            "type": "string",
+            "x-example": "cluster-autoscaler"
+          },
+          {
+            "description": "UpgradeAddonRequest is the request to upgrade an installed add-on to a new version.",
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpgradeAddonBody"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "The addon upgrade was accepted.",
+            "schema": {
+              "$ref": "#/definitions/UpgradeAddonResponse"
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "schema": {}
+          },
+          "401": {
+            "description": "Authentication required",
+            "schema": {}
+          },
+          "403": {
+            "description": "Permission denied",
+            "schema": {}
+          },
+          "404": {
+            "description": "Not found",
+            "schema": {}
+          },
+          "409": {
+            "description": "Conflict",
+            "schema": {}
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {}
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "summary": "Upgrades an installed add-on to a new version.",
+        "tags": [
+          "Kubernetes Addons"
+        ]
+      }
+    },
     "/projects/{project_id}/kubernetes/clusters/{cluster_id}/autoclusters/config": {
       "get": {
         "description": "Returns the cluster's Autoclusters configuration including alert handling defaults and any customer overrides.",
@@ -23135,6 +23217,71 @@
       ],
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
+    "UpgradeAddonBody": {
+      "description": "UpgradeAddonRequest is the request to upgrade an installed add-on to a new version.",
+      "properties": {
+        "version": {
+          "description": "Target version for the upgrade.",
+          "example": "v0.0.2",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "type": "object"
+    },
+    "UpgradeAddonMetadata": {
+      "description": "UpgradeAddonMetadata carries identifying information about an in-progress or completed upgrade.",
+      "properties": {
+        "addon_type": {
+          "description": "Catalog identifier of the add-on being upgraded.",
+          "example": "cluster-autoscaler",
+          "type": "string"
+        },
+        "cluster_id": {
+          "description": "ID of the cluster whose add-on is being upgraded.",
+          "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+          "type": "string"
+        },
+        "current_version": {
+          "description": "Version the add-on is upgrading from.",
+          "example": "v0.0.1",
+          "type": "string"
+        },
+        "new_version": {
+          "description": "Version the add-on is upgrading to.",
+          "example": "v0.0.2",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UpgradeAddonResponse": {
+      "description": "UpgradeAddonResponse is the 202 response returned when an upgrade is accepted by the server.",
+      "properties": {
+        "metadata": {
+          "$ref": "#/definitions/UpgradeAddonMetadata",
+          "description": "Metadata identifying the cluster, add-on, and versions involved."
+        },
+        "operation_id": {
+          "description": "Correlation ID for this upgrade operation.",
+          "example": "20a1e053-d9fa-4c70-bef1-95cf6c7741f8",
+          "type": "string"
+        },
+        "state": {
+          "description": "State of the upgrade operation; always \"accepted\" on a 202 response.",
+          "example": "accepted",
+          "type": "string"
+        },
+        "updated_at": {
+          "description": "Timestamp when the upgrade was accepted.",
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "type": "object"
     },
     "UpstreamRegistry": {
       "description": "The upstream registry that a pull-through-cache repository caches images from.",
