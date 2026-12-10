@@ -12922,6 +12922,12 @@
           "type": "string",
           "x-go-name": "CreatedAt"
         },
+        "dns_name": {
+          "description": "DNS name used to mount the disk, as on the disk itself. Set only on shared-volume disks in an\nattach operation's result.",
+          "example": "nfs.crusoecloudcompute.com",
+          "type": "string",
+          "x-go-name": "DNSName"
+        },
         "id": {
           "description": "ID of the disk.",
           "example": "123e4567-e89b-12d3-a456-426614174000",
@@ -12939,6 +12945,9 @@
           "example": "read-write | read-only",
           "type": "string",
           "x-go-name": "Mode"
+        },
+        "mount_spec": {
+          "$ref": "#/definitions/MountSpecV1"
         },
         "name": {
           "description": "Name of the disk.",
@@ -12969,6 +12978,18 @@
           "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "UpdatedAt"
+        },
+        "vips": {
+          "description": "Virtual IP addresses used to mount the disk, as on the disk itself. Set only on shared-volume\ndisks in an attach operation's result, so a client can mount them without reading the disk.",
+          "example": [
+            "1.2.3.4",
+            "1.2.3.8"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-go-name": "VIPAddrs"
         }
       },
       "required": [
@@ -14542,6 +14563,9 @@
           "example": "us-northcentral1-a",
           "type": "string",
           "x-go-name": "Location"
+        },
+        "mount_spec": {
+          "$ref": "#/definitions/MountSpecV1"
         },
         "name": {
           "description": "Name of the disk.",
@@ -20437,6 +20461,29 @@
       "required": [
         "vm_id",
         "status"
+      ],
+      "type": "object",
+      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
+    "MountSpecV1": {
+      "description": "The NFS mount options for one shared-volume disk, from its storage cluster's configuration.\nOmitted when the cluster has none; clients then use their default options.",
+      "properties": {
+        "options": {
+          "description": "Mount options, each \"key\" or \"key=value\", to pass to mount -o in order. Never includes options\nthe client sets itself, such as ro, rw and remoteports; the client still mounts the disk's\ndns_name or vips.",
+          "example": [
+            "vers=3",
+            "nconnect=16",
+            "hard"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-go-name": "Options"
+        }
+      },
+      "required": [
+        "options"
       ],
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"

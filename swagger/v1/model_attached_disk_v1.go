@@ -16,12 +16,15 @@ type AttachedDiskV1 struct {
 	BlockSize int64 `json:"block_size"`
 	// Creation timestamp of the disk, in RFC3339 format.
 	CreatedAt string `json:"created_at"`
+	// DNS name used to mount the disk, as on the disk itself. Set only on shared-volume disks in an attach operation's result.
+	DnsName string `json:"dns_name,omitempty"`
 	// ID of the disk.
 	Id string `json:"id"`
 	// Location of the disk.
 	Location string `json:"location"`
 	// Access mode the disk is attached with: read-write or read-only.
-	Mode string `json:"mode"`
+	Mode      string       `json:"mode"`
+	MountSpec *MountSpecV1 `json:"mount_spec,omitempty"`
 	// Name of the disk.
 	Name string `json:"name"`
 	// Serial number of the disk.
@@ -32,4 +35,6 @@ type AttachedDiskV1 struct {
 	Type_ string `json:"type"`
 	// Last update timestamp of the disk, in RFC3339 format.
 	UpdatedAt string `json:"updated_at"`
+	// Virtual IP addresses used to mount the disk, as on the disk itself. Set only on shared-volume disks in an attach operation's result, so a client can mount them without reading the disk.
+	Vips []string `json:"vips,omitempty"`
 }
