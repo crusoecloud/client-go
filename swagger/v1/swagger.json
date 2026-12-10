@@ -6864,6 +6864,71 @@
         ]
       }
     },
+    "/projects/{project_id}/kubernetes/clusters/{cluster_id}/addons/{addon_type}/health": {
+      "get": {
+        "description": "The verdict is the worst result across the add-on's health checks: `healthy` when every check passes, `degraded` when at least one\ncheck fails, `progressing` when a workload is still rolling out, and `unknown` when there is no data or a check could not be\nevaluated. `checks` carries every check's own result and `issues` explains the verdict. The add-on's entry in the cluster's add-on\nlist carries the same verdict and issues without the per-check detail. A 404 means the add-on is not installed on this cluster, a\n409 that the cluster's control plane does not support managed add-ons, and a 503 that add-on health checks are unavailable right\nnow.",
+        "operationId": "getAddonHealth",
+        "parameters": [
+          {
+            "description": "ID of the project that owns the cluster.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "ProjectID"
+          },
+          {
+            "description": "ID of the cluster.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "cluster_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "ClusterID"
+          },
+          {
+            "description": "Catalog identifier of the add-on to report the health of.",
+            "example": "cert-manager",
+            "in": "path",
+            "name": "addon_type",
+            "required": true,
+            "type": "string",
+            "x-go-name": "AddonType"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/getAddonHealthResponse"
+          },
+          "400": {
+            "$ref": "#/responses/badReqError"
+          },
+          "401": {
+            "$ref": "#/responses/authError"
+          },
+          "403": {
+            "$ref": "#/responses/permissionsError"
+          },
+          "404": {
+            "$ref": "#/responses/notFoundError"
+          },
+          "409": {
+            "$ref": "#/responses/conflictError"
+          },
+          "500": {
+            "$ref": "#/responses/serverError"
+          },
+          "503": {
+            "$ref": "#/responses/serverError"
+          }
+        },
+        "summary": "Reports the health of one add-on installed on a Kubernetes cluster.",
+        "tags": [
+          "Kubernetes Addons"
+        ]
+      }
+    },
     "/projects/{project_id}/kubernetes/clusters/{cluster_id}/addons/{addon_type}:upgrade": {
       "post": {
         "operationId": "upgradeAddon",
@@ -16783,6 +16848,156 @@
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
+    "KubernetesAddonHealth": {
+      "description": "KubernetesAddonHealth reports the health of an installed add-on. The\nadd-on's health checks are evaluated on every request.\nOn the cluster's add-on list the field is omitted (absent, not null) when\nhealth cannot be reported: add-on health checks are turned off for the\nservice, the metrics the checks read could not be reached, or the add-on\nis not in the catalog. When it is omitted for one of those first two\nreasons it is omitted for every add-on in the response. Call the add-on's\nhealth endpoint for the result of each individual check.\n\nThe verdict is the worst result across the add-on's health checks: healthy\nwhen every check passes, degraded when at least one check fails,\nprogressing when a workload is still rolling out, and unknown when there is\nno data or a check could not be evaluated.",
+      "properties": {
+        "evaluated_at": {
+          "description": "Time the add-on's health checks were evaluated, in RFC3339 format.",
+          "example": "2026-12-02T11:30:46Z",
+          "type": "string",
+          "x-go-name": "EvaluatedAt"
+        },
+        "issues": {
+          "description": "Issues explaining the verdict, one for each health check that is not\nhealthy: it failed, its workload is still rolling out, or it could not be\nevaluated. Present but empty when the add-on is healthy.",
+          "items": {
+            "$ref": "#/definitions/KubernetesAddonHealthIssue"
+          },
+          "type": "array",
+          "x-go-name": "Issues"
+        },
+        "verdict": {
+          "description": "Overall health verdict for the add-on: the worst result across its\nhealth checks.",
+          "enum": [
+            "healthy",
+            "degraded",
+            "progressing",
+            "unknown"
+          ],
+          "example": "degraded",
+          "type": "string",
+          "x-go-name": "Verdict"
+        }
+      },
+      "required": [
+        "verdict",
+        "issues",
+        "evaluated_at"
+      ],
+      "type": "object",
+      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
+    "KubernetesAddonHealthCheck": {
+      "description": "KubernetesAddonHealthCheck is the result of one of an add-on's health checks.",
+      "properties": {
+        "message": {
+          "description": "Human-readable detail about this check's result. Omitted when the check\npassed and there is nothing to report.",
+          "example": "cilium-operator Deployment is not Available: MinimumReplicasUnavailable",
+          "type": "string",
+          "x-go-name": "Message"
+        },
+        "name": {
+          "description": "Name of the health check, as defined for the add-on in the catalog.",
+          "example": "cilium-operator status",
+          "type": "string",
+          "x-go-name": "Name"
+        },
+        "verdict": {
+          "description": "Result of this health check: healthy when the check passes, degraded\nwhen it fails, progressing when a workload is still rolling out, and\nunknown when there is no data or the check could not be evaluated.",
+          "enum": [
+            "healthy",
+            "degraded",
+            "progressing",
+            "unknown"
+          ],
+          "example": "degraded",
+          "type": "string",
+          "x-go-name": "Verdict"
+        }
+      },
+      "required": [
+        "name",
+        "verdict"
+      ],
+      "type": "object",
+      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
+    "KubernetesAddonHealthIssue": {
+      "description": "KubernetesAddonHealthIssue is one current issue on an installed add-on.",
+      "properties": {
+        "message": {
+          "description": "Human-readable description of the issue.",
+          "example": "cilium-operator Deployment is not Available: MinimumReplicasUnavailable",
+          "type": "string",
+          "x-go-name": "Message"
+        },
+        "name": {
+          "description": "Name of the health check that raised the issue, matching the name of the\ncheck in the add-on's health response.",
+          "example": "cilium-operator status",
+          "type": "string",
+          "x-go-name": "Name"
+        }
+      },
+      "required": [
+        "name",
+        "message"
+      ],
+      "type": "object",
+      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
+    "KubernetesAddonHealthResponse": {
+      "description": "KubernetesAddonHealthResponse is the health of one add-on installed on a\ncluster, with the result of each of the add-on's health checks.",
+      "properties": {
+        "addon_type": {
+          "description": "Catalog identifier of the add-on the health belongs to.",
+          "example": "cilium",
+          "type": "string",
+          "x-go-name": "AddonType"
+        },
+        "checks": {
+          "description": "Result of every health check defined for the add-on, in catalog order.\nPresent but empty when the add-on defines no health checks, in which\ncase the verdict is unknown.",
+          "items": {
+            "$ref": "#/definitions/KubernetesAddonHealthCheck"
+          },
+          "type": "array",
+          "x-go-name": "Checks"
+        },
+        "evaluated_at": {
+          "description": "Time the add-on's health checks were evaluated, in RFC3339 format.",
+          "example": "2026-12-02T11:30:46Z",
+          "type": "string",
+          "x-go-name": "EvaluatedAt"
+        },
+        "issues": {
+          "description": "Issues explaining the verdict, one for each health check that is not\nhealthy: it failed, its workload is still rolling out, or it could not be\nevaluated. Present but empty when the add-on is healthy.",
+          "items": {
+            "$ref": "#/definitions/KubernetesAddonHealthIssue"
+          },
+          "type": "array",
+          "x-go-name": "Issues"
+        },
+        "verdict": {
+          "description": "Overall health verdict for the add-on: the worst result across its\nhealth checks. healthy means every check passes, degraded that at least\none check fails, progressing that a workload is still rolling out, and\nunknown that there is no data or a check could not be evaluated.",
+          "enum": [
+            "healthy",
+            "degraded",
+            "progressing",
+            "unknown"
+          ],
+          "example": "degraded",
+          "type": "string",
+          "x-go-name": "Verdict"
+        }
+      },
+      "required": [
+        "addon_type",
+        "verdict",
+        "issues",
+        "checks",
+        "evaluated_at"
+      ],
+      "type": "object",
+      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
     "KubernetesAddonSpec": {
       "description": "KubernetesAddonSpec identifies one add-on to install on a cluster.",
       "properties": {
@@ -17730,6 +17945,9 @@
           "example": "2026-11-24",
           "type": "string",
           "x-go-name": "EndOfSupportDate"
+        },
+        "health": {
+          "$ref": "#/definitions/KubernetesAddonHealth"
         },
         "installed_version": {
           "description": "Version actually applied on the cluster. Empty before the first install\ncompletes; differs from version while an upgrade is in flight.",
@@ -24659,6 +24877,12 @@
       "description": "The update's status on each cluster it targets, and the ID of the operation that tracks the request.",
       "schema": {
         "$ref": "#/definitions/UpdateModelResponse"
+      }
+    },
+    "getAddonHealthResponse": {
+      "description": "The add-on's overall health verdict, the issues explaining it, and the result of each of the add-on's health checks.",
+      "schema": {
+        "$ref": "#/definitions/KubernetesAddonHealthResponse"
       }
     },
     "getAutoClusterOperationResponse": {
