@@ -6862,6 +6862,87 @@
         "tags": [
           "Kubernetes Addons"
         ]
+      },
+      "patch": {
+        "description": "Replaces the add-on's customer configuration (YAML or JSON, full replace; empty resets to Crusoe defaults). The update is applied asynchronously.",
+        "operationId": "updateAddon",
+        "parameters": [
+          {
+            "description": "ID of the project that owns the cluster.",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "type": "string",
+            "x-example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab"
+          },
+          {
+            "description": "ID of the cluster the add-on is installed on.",
+            "in": "path",
+            "name": "cluster_id",
+            "required": true,
+            "type": "string",
+            "x-example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab"
+          },
+          {
+            "description": "Catalog identifier of the add-on to configure.",
+            "in": "path",
+            "name": "addon_type",
+            "required": true,
+            "type": "string",
+            "x-example": "cluster-autoscaler"
+          },
+          {
+            "description": "UpdateAddonRequest is the request to replace an installed add-on's customer configuration.",
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpdateAddonBody"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "The configuration update was accepted.",
+            "schema": {
+              "$ref": "#/definitions/UpdateAddonResponse"
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "schema": {}
+          },
+          "401": {
+            "description": "Authentication required",
+            "schema": {}
+          },
+          "403": {
+            "description": "Permission denied",
+            "schema": {}
+          },
+          "404": {
+            "description": "Not found",
+            "schema": {}
+          },
+          "409": {
+            "description": "Conflict",
+            "schema": {}
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {}
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "summary": "Updates the configuration of an installed add-on.",
+        "tags": [
+          "Kubernetes Addons"
+        ]
       }
     },
     "/projects/{project_id}/kubernetes/clusters/{cluster_id}/addons/{addon_type}/health": {
@@ -23303,6 +23384,62 @@
       ],
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
+    "UpdateAddonBody": {
+      "description": "UpdateAddonRequest is the request to replace an installed add-on's customer configuration.",
+      "properties": {
+        "configuration_values": {
+          "description": "Add-on configuration as YAML or JSON. Replaces the whole customer configuration; empty resets to Crusoe defaults. At most 64 KiB. Do not put secrets here.",
+          "example": "{\"extraArgs\":{\"max-node-provision-time\":\"20m\"}}",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UpdateAddonMetadata": {
+      "description": "UpdateAddonMetadata carries identifying information about a configuration update.",
+      "properties": {
+        "addon_type": {
+          "description": "Catalog identifier of the add-on being configured.",
+          "example": "cluster-autoscaler",
+          "type": "string"
+        },
+        "clears_configuration": {
+          "description": "True when the request resets the add-on to Crusoe's defaults.",
+          "type": "boolean"
+        },
+        "cluster_id": {
+          "description": "ID of the cluster whose add-on is being configured.",
+          "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UpdateAddonResponse": {
+      "description": "UpdateAddonResponse is the 202 response returned when a configuration update is accepted.",
+      "properties": {
+        "metadata": {
+          "$ref": "#/definitions/UpdateAddonMetadata",
+          "description": "Metadata identifying the cluster and add-on."
+        },
+        "operation_id": {
+          "description": "Correlation ID for this configuration update.",
+          "example": "20a1e053-d9fa-4c70-bef1-95cf6c7741f8",
+          "type": "string"
+        },
+        "state": {
+          "description": "Initial state of the update; always IN_PROGRESS on acceptance.",
+          "example": "IN_PROGRESS",
+          "type": "string"
+        },
+        "updated_at": {
+          "description": "Timestamp when the update was accepted.",
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "type": "object"
     },
     "UpdateAutoClustersConfigRequest": {
       "description": "UpdateAutoClustersConfigRequest represents the request body for updating cluster config.",
