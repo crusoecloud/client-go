@@ -17,8 +17,7 @@ type KubernetesInstalledAddon struct {
 	// Customer configuration the add-on currently runs with, as a JSON object. Omitted when the add-on runs on Crusoe's defaults.
 	ConfigurationValues map[string]interface{} `json:"configuration_values,omitempty"`
 	// Last day the installed version is supported, inclusive, as a UTC calendar date. Omitted when no end of support is announced.
-	EndOfSupportDate string                 `json:"end_of_support_date,omitempty"`
-	Health           *KubernetesAddonHealth `json:"health,omitempty"`
+	EndOfSupportDate string `json:"end_of_support_date,omitempty"`
 	// Version actually applied on the cluster. Empty before the first install completes; differs from version while an upgrade is in flight.
 	InstalledVersion string                        `json:"installed_version,omitempty"`
 	LastOperation    *KubernetesAddonLastOperation `json:"last_operation,omitempty"`
