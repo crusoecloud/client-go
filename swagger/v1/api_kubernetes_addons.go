@@ -471,7 +471,7 @@ func (a *KubernetesAddonsApiService) GetAddonHealth(ctx context.Context, project
 
 /*
 KubernetesAddonsApiService Lists the add-ons installed on a Kubernetes cluster, including each add-on&#x27;s reconciled status.
-Each add-on also carries the &#x60;support_state&#x60; of its installed version for the cluster&#x27;s current Kubernetes version, and its &#x60;end_of_support_date&#x60; when one is announced.
+Each add-on also carries the &#x60;support_state&#x60; of its installed version for the cluster&#x27;s current Kubernetes version, and its &#x60;end_of_support_date&#x60; when one is announced.  An add-on installed or configured with customer configuration also carries it as &#x60;configuration_values&#x60;, and &#x60;last_operation&#x60; reports the outcome of the most recent configuration request on the add-on.
   - @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
   - @param projectId ID of the project that owns the cluster.
   - @param clusterId ID of the cluster.

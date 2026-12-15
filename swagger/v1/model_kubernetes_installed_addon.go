@@ -14,11 +14,14 @@ type KubernetesInstalledAddon struct {
 	AddonType string `json:"addon_type,omitempty"`
 	// Catalog category: core or optional (unknown when the add-on is present on the cluster but absent from the catalog).
 	Category string `json:"category,omitempty"`
+	// Customer configuration the add-on currently runs with, as a JSON object. Omitted when the add-on runs on Crusoe's defaults.
+	ConfigurationValues map[string]interface{} `json:"configuration_values,omitempty"`
 	// Last day the installed version is supported, inclusive, as a UTC calendar date. Omitted when no end of support is announced.
 	EndOfSupportDate string                 `json:"end_of_support_date,omitempty"`
 	Health           *KubernetesAddonHealth `json:"health,omitempty"`
 	// Version actually applied on the cluster. Empty before the first install completes; differs from version while an upgrade is in flight.
-	InstalledVersion string `json:"installed_version,omitempty"`
+	InstalledVersion string                        `json:"installed_version,omitempty"`
+	LastOperation    *KubernetesAddonLastOperation `json:"last_operation,omitempty"`
 	// Whether the add-on's Ready condition is currently true.
 	Ready bool `json:"ready,omitempty"`
 	// Reconciliation phase. Empty until the controller first reconciles.

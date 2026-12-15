@@ -6632,7 +6632,7 @@
     },
     "/projects/{project_id}/kubernetes/clusters/{cluster_id}/addons": {
       "get": {
-        "description": "Each add-on also carries the `support_state` of its installed version for the cluster's current Kubernetes version, and its\n`end_of_support_date` when one is announced.",
+        "description": "Each add-on also carries the `support_state` of its installed version for the cluster's current Kubernetes version, and its\n`end_of_support_date` when one is announced.\n\nAn add-on installed or configured with customer configuration also carries it as `configuration_values`, and\n`last_operation` reports the outcome of the most recent configuration request on the add-on.",
         "operationId": "listAddons",
         "parameters": [
           {
@@ -17079,6 +17079,52 @@
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
+    "KubernetesAddonLastOperation": {
+      "description": "KubernetesAddonLastOperation is the outcome of the most recent configuration\nrequest on an add-on: its install with configuration values, a configuration\nupdate, or the rollout an upgrade starts. Omitted from the add-on until one\nhas been reported.",
+      "properties": {
+        "message": {
+          "description": "Explains state, for example why the configuration was rejected.",
+          "example": "configuration rolled out",
+          "type": "string",
+          "x-go-name": "Message"
+        },
+        "operation": {
+          "description": "CREATE for an add-on that was not installed yet, UPDATE otherwise.",
+          "enum": [
+            "CREATE",
+            "UPDATE"
+          ],
+          "example": "UPDATE",
+          "type": "string",
+          "x-go-name": "Operation"
+        },
+        "operation_id": {
+          "description": "Correlation ID of the request; matches the operation_id the write\nreturned.",
+          "example": "ddd394cd-0204-47b3-8bcd-feb78c599f07",
+          "type": "string",
+          "x-go-name": "OperationID"
+        },
+        "state": {
+          "description": "Progress of the request.",
+          "enum": [
+            "IN_PROGRESS",
+            "SUCCEEDED",
+            "FAILED"
+          ],
+          "example": "SUCCEEDED",
+          "type": "string",
+          "x-go-name": "State"
+        },
+        "updated_at": {
+          "description": "When state or message last changed, in RFC 3339 UTC.",
+          "example": "2026-12-11T02:06:01Z",
+          "type": "string",
+          "x-go-name": "UpdatedAt"
+        }
+      },
+      "type": "object",
+      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
     "KubernetesAddonSpec": {
       "description": "KubernetesAddonSpec identifies one add-on to install on a cluster.",
       "properties": {
@@ -17087,6 +17133,12 @@
           "example": "cert-manager",
           "type": "string",
           "x-go-name": "AddonType"
+        },
+        "configuration_values": {
+          "description": "Customer configuration for the add-on, as one YAML or JSON document with\nan object at the top level. Merged over Crusoe's defaults, with the\ncustomer value winning on keys both set. Omit it to install with Crusoe's\ndefaults. At most 64 KiB and 32 levels of nesting. Do not put secrets here: the value is stored as\nplain configuration and returned by the list of installed add-ons. Not\napplied when the add-on is already installed (already_exists).",
+          "example": "{\"extraArgs\":{\"max-node-provision-time\":\"20m\"}}",
+          "type": "string",
+          "x-go-name": "ConfigurationValues"
         },
         "version": {
           "description": "Version to install. If omitted, the catalog default for the cluster's\nKubernetes version is used.",
@@ -18021,6 +18073,17 @@
           "type": "string",
           "x-go-name": "Category"
         },
+        "configuration_values": {
+          "additionalProperties": {},
+          "description": "Customer configuration the add-on currently runs with, as a JSON object.\nOmitted when the add-on runs on Crusoe's defaults.",
+          "example": {
+            "extraArgs": {
+              "max-node-provision-time": "20m"
+            }
+          },
+          "type": "object",
+          "x-go-name": "ConfigurationValues"
+        },
         "end_of_support_date": {
           "description": "Last day the installed version is supported, inclusive, as a UTC\ncalendar date. Omitted when no end of support is announced.",
           "example": "2026-11-24",
@@ -18035,6 +18098,9 @@
           "example": "v1.19.1",
           "type": "string",
           "x-go-name": "InstalledVersion"
+        },
+        "last_operation": {
+          "$ref": "#/definitions/KubernetesAddonLastOperation"
         },
         "ready": {
           "description": "Whether the add-on's Ready condition is currently true.",
