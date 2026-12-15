@@ -10104,6 +10104,161 @@
         ]
       }
     },
+    "/projects/{project_id}/networking/vpc-firewall-rules/{vpc_firewall_rule_id}/flow-log": {
+      "delete": {
+        "description": "Turning them off for a rule that does not have them on changes nothing. Deleting the rule turns its flow logs off\ntoo. A 409 means flow logs are not available for the project, or they are on for the rule's whole VPC network or\nproject, so the rule's own setting cannot be changed.",
+        "operationId": "deleteVPCFirewallRuleFlowLog",
+        "parameters": [
+          {
+            "description": "ID of the project that owns the VPC firewall rule.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "ProjectID"
+          },
+          {
+            "description": "ID of the VPC firewall rule.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "vpc_firewall_rule_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "VPCFirewallRuleID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/emptyResponse"
+          },
+          "401": {
+            "$ref": "#/responses/authError"
+          },
+          "403": {
+            "$ref": "#/responses/permissionsError"
+          },
+          "404": {
+            "$ref": "#/responses/notFoundError"
+          },
+          "409": {
+            "$ref": "#/responses/conflictError"
+          },
+          "500": {
+            "$ref": "#/responses/serverError"
+          }
+        },
+        "summary": "Turns flow logs off for a VPC firewall rule.",
+        "tags": [
+          "VPC Firewall Rules"
+        ]
+      },
+      "get": {
+        "description": "A rule with flow logs on has a sample of the connections it matches recorded: the first packet of each new connection,\nat the rule's sample rate. `enabled` is false when flow logs are off for the rule, including when they are not available\nfor the project. `set_by` is `vpc_network` or `project` when Crusoe turned flow logs on for the rule's whole VPC network or\nproject, in which case the rule's own setting cannot be changed.",
+        "operationId": "getVPCFirewallRuleFlowLog",
+        "parameters": [
+          {
+            "description": "ID of the project that owns the VPC firewall rule.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "ProjectID"
+          },
+          {
+            "description": "ID of the VPC firewall rule.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "vpc_firewall_rule_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "VPCFirewallRuleID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/getVpcFirewallRuleFlowLogResponse"
+          },
+          "401": {
+            "$ref": "#/responses/authError"
+          },
+          "403": {
+            "$ref": "#/responses/permissionsError"
+          },
+          "404": {
+            "$ref": "#/responses/notFoundError"
+          },
+          "500": {
+            "$ref": "#/responses/serverError"
+          }
+        },
+        "summary": "Returns whether flow logs are on for a VPC firewall rule, and at what sample rate.",
+        "tags": [
+          "VPC Firewall Rules"
+        ]
+      },
+      "put": {
+        "description": "Takes effect on new connections; the rule's traffic is not interrupted. Calling it again with the same sample rate\nchanges nothing. A 409 means flow logs are not available for the project, or they are on for the rule's whole VPC\nnetwork or project (`set_by` is not `vpc_firewall_rule`), so the rule's own setting cannot be changed.",
+        "operationId": "updateVPCFirewallRuleFlowLog",
+        "parameters": [
+          {
+            "description": "ID of the project that owns the VPC firewall rule.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "ProjectID"
+          },
+          {
+            "description": "ID of the VPC firewall rule.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "vpc_firewall_rule_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "VPCFirewallRuleID"
+          },
+          {
+            "description": "VPCFirewallRuleFlowLogPutRequest is the request type for PUT requests to a VPC firewall rule's flow log.",
+            "in": "body",
+            "name": "Body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/VPCFirewallRuleFlowLogPutRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/getVpcFirewallRuleFlowLogResponse"
+          },
+          "400": {
+            "$ref": "#/responses/badReqError"
+          },
+          "401": {
+            "$ref": "#/responses/authError"
+          },
+          "403": {
+            "$ref": "#/responses/permissionsError"
+          },
+          "404": {
+            "$ref": "#/responses/notFoundError"
+          },
+          "409": {
+            "$ref": "#/responses/conflictError"
+          },
+          "500": {
+            "$ref": "#/responses/serverError"
+          }
+        },
+        "summary": "Turns flow logs on for a VPC firewall rule, or changes the sample rate of a rule that already has them on.",
+        "tags": [
+          "VPC Firewall Rules"
+        ]
+      }
+    },
     "/projects/{project_id}/networking/vpc-networks": {
       "get": {
         "operationId": "listVPCNetworks",
@@ -24133,6 +24288,67 @@
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
+    "VPCFirewallRuleFlowLog": {
+      "description": "VPCFirewallRuleFlowLog is whether flow logs are on for a VPC firewall rule, and at what sample rate.",
+      "properties": {
+        "enabled": {
+          "description": "Whether flow logs are on for the rule.",
+          "example": true,
+          "type": "boolean",
+          "x-go-name": "Enabled"
+        },
+        "sample_rate": {
+          "description": "Fraction of the rule's new connections that are recorded, greater than 0 and at most 1. Rounded to the\nnearest multiple of 0.05 when applied. Omitted when flow logs are off.",
+          "example": 0.5,
+          "format": "double",
+          "type": "number",
+          "x-go-name": "SampleRate"
+        },
+        "set_by": {
+          "description": "What turned flow logs on for the rule: vpc_firewall_rule when they were turned on for the rule itself,\nvpc_network or project when Crusoe turned them on for the rule's whole VPC network or project. Omitted when\nflow logs are off.",
+          "enum": [
+            "vpc_firewall_rule",
+            "vpc_network",
+            "project"
+          ],
+          "example": "vpc_firewall_rule",
+          "type": "string",
+          "x-go-name": "SetBy"
+        },
+        "vpc_firewall_rule_id": {
+          "description": "ID of the VPC firewall rule.",
+          "example": "1ce839b7-3fab-46f9-8e54-7a6bb4ac1ffc",
+          "type": "string",
+          "x-go-name": "VPCFirewallRuleID"
+        }
+      },
+      "required": [
+        "vpc_firewall_rule_id",
+        "enabled"
+      ],
+      "type": "object",
+      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
+    "VPCFirewallRuleFlowLogPutRequest": {
+      "description": "VPCFirewallRuleFlowLogPutRequest is the request type for PUT requests to a VPC firewall rule's flow log.",
+      "properties": {
+        "sample_rate": {
+          "description": "Fraction of the rule's new connections to record, greater than 0 and at most 1. Rounded to the nearest\nmultiple of 0.05 when applied.",
+          "example": 0.5,
+          "exclusiveMinimum": true,
+          "format": "double",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number",
+          "x-go-name": "SampleRate"
+        }
+      },
+      "required": [
+        "sample_rate"
+      ],
+      "type": "object",
+      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
     "VPCFirewallRulesPatchRequest": {
       "description": "VPCFirewallRulesPatchRequest is the request type for PATCH requests to the VPC Firewall Rules endpoint.",
       "properties": {
@@ -25287,6 +25503,12 @@
       "description": "The VPC network.",
       "schema": {
         "$ref": "#/definitions/VPCNetwork"
+      }
+    },
+    "getVpcFirewallRuleFlowLogResponse": {
+      "description": "Whether flow logs are on for the VPC firewall rule, and at what sample rate.",
+      "schema": {
+        "$ref": "#/definitions/VPCFirewallRuleFlowLog"
       }
     },
     "getVpcFirewallRuleResponse": {
