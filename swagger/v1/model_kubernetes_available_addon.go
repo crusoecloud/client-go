@@ -18,6 +18,6 @@ type KubernetesAvailableAddon struct {
 	Description string `json:"description,omitempty"`
 	// Whether the customer may remove the add-on once installed. Optional add-ons are removable; preinstalled ones are not, unless explicitly marked removable.
 	Removable bool `json:"removable,omitempty"`
-	// Installable versions for the requested Kubernetes version.
+	// Installable versions for the requested Kubernetes version, each with its support state. Versions whose end of support has passed are left out unless include_unsupported=true is passed; an add-on with no version left to list is omitted from the response.
 	Versions []KubernetesAvailableAddonVersion `json:"versions"`
 }

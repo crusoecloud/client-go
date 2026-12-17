@@ -5971,6 +5971,7 @@
     },
     "/projects/{project_id}/kubernetes/addons/available": {
       "get": {
+        "description": "Every version carries its `support_state` (`SUPPORTED`, `DEPRECATED` when an end of support is announced but ahead, `UNSUPPORTED`\nwhen it has passed), its `end_of_support_date` when one is announced, and `is_default`, the version installed when a request\nnames the add-on without a version. `UNSUPPORTED` versions are left out unless `include_unsupported=true` is passed.",
         "operationId": "listAvailableAddons",
         "parameters": [
           {
@@ -5990,6 +5991,14 @@
             "required": true,
             "type": "string",
             "x-go-name": "KubernetesVersion"
+          },
+          {
+            "description": "Also list versions whose end of support has passed (support_state UNSUPPORTED). They are left out by default.",
+            "example": true,
+            "in": "query",
+            "name": "include_unsupported",
+            "type": "boolean",
+            "x-go-name": "IncludeUnsupported"
           },
           {
             "description": "Maximum number of results per page (default 20, max 500).",
@@ -6623,6 +6632,7 @@
     },
     "/projects/{project_id}/kubernetes/clusters/{cluster_id}/addons": {
       "get": {
+        "description": "Each add-on also carries the `support_state` of its installed version for the cluster's current Kubernetes version, and its\n`end_of_support_date` when one is announced.\n\nAn add-on installed or configured with customer configuration also carries it as `configuration_values`, and\n`last_operation` reports the outcome of the most recent configuration request on the add-on.",
         "operationId": "listAddons",
         "parameters": [
           {
@@ -6667,6 +6677,7 @@
         ]
       },
       "post": {
+        "description": "A version whose end of support is announced or passed still installs, and the add-on's entry in the response carries a `warning`\nsaying so. Omit `version` to install the catalog default for the cluster's Kubernetes version.",
         "operationId": "createAddons",
         "parameters": [
           {
@@ -6725,6 +6736,7 @@
     },
     "/projects/{project_id}/kubernetes/clusters/{cluster_id}/addons/available": {
       "get": {
+        "description": "Every version carries its `support_state` (`SUPPORTED`, `DEPRECATED` when an end of support is announced but ahead, `UNSUPPORTED`\nwhen it has passed), its `end_of_support_date` when one is announced, and `is_default`, the version installed when a request\nnames the add-on without a version. `UNSUPPORTED` versions are left out unless `include_unsupported=true` is passed.",
         "operationId": "listClusterAvailableAddons",
         "parameters": [
           {
@@ -6744,6 +6756,14 @@
             "required": true,
             "type": "string",
             "x-go-name": "ClusterID"
+          },
+          {
+            "description": "Also list versions whose end of support has passed (support_state UNSUPPORTED). They are left out by default.",
+            "example": true,
+            "in": "query",
+            "name": "include_unsupported",
+            "type": "boolean",
+            "x-go-name": "IncludeUnsupported"
           },
           {
             "description": "Maximum number of results per page (default 20, max 500).",
@@ -6839,6 +6859,87 @@
           }
         },
         "summary": "Removes an add-on from a Kubernetes cluster.",
+        "tags": [
+          "Kubernetes Addons"
+        ]
+      },
+      "patch": {
+        "description": "Replaces the add-on's customer configuration (YAML or JSON, full replace; empty resets to Crusoe defaults). The update is applied asynchronously.",
+        "operationId": "updateAddon",
+        "parameters": [
+          {
+            "description": "ID of the project that owns the cluster.",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "type": "string",
+            "x-example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab"
+          },
+          {
+            "description": "ID of the cluster the add-on is installed on.",
+            "in": "path",
+            "name": "cluster_id",
+            "required": true,
+            "type": "string",
+            "x-example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab"
+          },
+          {
+            "description": "Catalog identifier of the add-on to configure.",
+            "in": "path",
+            "name": "addon_type",
+            "required": true,
+            "type": "string",
+            "x-example": "cluster-autoscaler"
+          },
+          {
+            "description": "UpdateAddonRequest is the request to replace an installed add-on's customer configuration.",
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/UpdateAddonBody"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "The configuration update was accepted.",
+            "schema": {
+              "$ref": "#/definitions/UpdateAddonResponse"
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "schema": {}
+          },
+          "401": {
+            "description": "Authentication required",
+            "schema": {}
+          },
+          "403": {
+            "description": "Permission denied",
+            "schema": {}
+          },
+          "404": {
+            "description": "Not found",
+            "schema": {}
+          },
+          "409": {
+            "description": "Conflict",
+            "schema": {}
+          },
+          "500": {
+            "description": "Internal server error",
+            "schema": {}
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "summary": "Updates the configuration of an installed add-on.",
         "tags": [
           "Kubernetes Addons"
         ]
@@ -9938,6 +10039,161 @@
         ]
       }
     },
+    "/projects/{project_id}/networking/vpc-firewall-rules/{vpc_firewall_rule_id}/flow-log": {
+      "delete": {
+        "description": "Turning them off for a rule that does not have them on changes nothing. Deleting the rule turns its flow logs off\ntoo. A 409 means flow logs are not available for the project, or they are on for the rule's whole VPC network or\nproject, so the rule's own setting cannot be changed.",
+        "operationId": "deleteVPCFirewallRuleFlowLog",
+        "parameters": [
+          {
+            "description": "ID of the project that owns the VPC firewall rule.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "ProjectID"
+          },
+          {
+            "description": "ID of the VPC firewall rule.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "vpc_firewall_rule_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "VPCFirewallRuleID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/emptyResponse"
+          },
+          "401": {
+            "$ref": "#/responses/authError"
+          },
+          "403": {
+            "$ref": "#/responses/permissionsError"
+          },
+          "404": {
+            "$ref": "#/responses/notFoundError"
+          },
+          "409": {
+            "$ref": "#/responses/conflictError"
+          },
+          "500": {
+            "$ref": "#/responses/serverError"
+          }
+        },
+        "summary": "Turns flow logs off for a VPC firewall rule.",
+        "tags": [
+          "VPC Firewall Rules"
+        ]
+      },
+      "get": {
+        "description": "A rule with flow logs on has a sample of the connections it matches recorded: the first packet of each new connection,\nat the rule's sample rate. `enabled` is false when flow logs are off for the rule, including when they are not available\nfor the project. `set_by` is `vpc_network` or `project` when Crusoe turned flow logs on for the rule's whole VPC network or\nproject, in which case the rule's own setting cannot be changed.",
+        "operationId": "getVPCFirewallRuleFlowLog",
+        "parameters": [
+          {
+            "description": "ID of the project that owns the VPC firewall rule.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "ProjectID"
+          },
+          {
+            "description": "ID of the VPC firewall rule.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "vpc_firewall_rule_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "VPCFirewallRuleID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/getVpcFirewallRuleFlowLogResponse"
+          },
+          "401": {
+            "$ref": "#/responses/authError"
+          },
+          "403": {
+            "$ref": "#/responses/permissionsError"
+          },
+          "404": {
+            "$ref": "#/responses/notFoundError"
+          },
+          "500": {
+            "$ref": "#/responses/serverError"
+          }
+        },
+        "summary": "Returns whether flow logs are on for a VPC firewall rule, and at what sample rate.",
+        "tags": [
+          "VPC Firewall Rules"
+        ]
+      },
+      "put": {
+        "description": "Takes effect on new connections; the rule's traffic is not interrupted. Calling it again with the same sample rate\nchanges nothing. A 409 means flow logs are not available for the project, or they are on for the rule's whole VPC\nnetwork or project (`set_by` is not `vpc_firewall_rule`), so the rule's own setting cannot be changed.",
+        "operationId": "updateVPCFirewallRuleFlowLog",
+        "parameters": [
+          {
+            "description": "ID of the project that owns the VPC firewall rule.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "ProjectID"
+          },
+          {
+            "description": "ID of the VPC firewall rule.",
+            "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+            "in": "path",
+            "name": "vpc_firewall_rule_id",
+            "required": true,
+            "type": "string",
+            "x-go-name": "VPCFirewallRuleID"
+          },
+          {
+            "description": "VPCFirewallRuleFlowLogPutRequest is the request type for PUT requests to a VPC firewall rule's flow log.",
+            "in": "body",
+            "name": "Body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/VPCFirewallRuleFlowLogPutRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/responses/getVpcFirewallRuleFlowLogResponse"
+          },
+          "400": {
+            "$ref": "#/responses/badReqError"
+          },
+          "401": {
+            "$ref": "#/responses/authError"
+          },
+          "403": {
+            "$ref": "#/responses/permissionsError"
+          },
+          "404": {
+            "$ref": "#/responses/notFoundError"
+          },
+          "409": {
+            "$ref": "#/responses/conflictError"
+          },
+          "500": {
+            "$ref": "#/responses/serverError"
+          }
+        },
+        "summary": "Turns flow logs on for a VPC firewall rule, or changes the sample rate of a rule that already has them on.",
+        "tags": [
+          "VPC Firewall Rules"
+        ]
+      }
+    },
     "/projects/{project_id}/networking/vpc-networks": {
       "get": {
         "operationId": "listVPCNetworks",
@@ -12902,6 +13158,12 @@
           "type": "string",
           "x-go-name": "CreatedAt"
         },
+        "dns_name": {
+          "description": "DNS name used to mount the disk, as on the disk itself. Set only on shared-volume disks in an\nattach operation's result.",
+          "example": "nfs.crusoecloudcompute.com",
+          "type": "string",
+          "x-go-name": "DNSName"
+        },
         "id": {
           "description": "ID of the disk.",
           "example": "123e4567-e89b-12d3-a456-426614174000",
@@ -12919,6 +13181,9 @@
           "example": "read-write | read-only",
           "type": "string",
           "x-go-name": "Mode"
+        },
+        "mount_spec": {
+          "$ref": "#/definitions/MountSpecV1Alpha5"
         },
         "name": {
           "description": "Name of the disk.",
@@ -12949,6 +13214,18 @@
           "example": "2021-12-03T19:58:34Z",
           "type": "string",
           "x-go-name": "UpdatedAt"
+        },
+        "vips": {
+          "description": "Virtual IP addresses used to mount the disk, as on the disk itself. Set only on shared-volume\ndisks in an attach operation's result, so a client can mount them without reading the disk.",
+          "example": [
+            "1.2.3.4",
+            "1.2.3.8"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-go-name": "VIPAddrs"
         }
       },
       "required": [
@@ -14522,6 +14799,9 @@
           "example": "us-northcentral1-a",
           "type": "string",
           "x-go-name": "Location"
+        },
+        "mount_spec": {
+          "$ref": "#/definitions/MountSpecV1Alpha5"
         },
         "name": {
           "description": "Name of the disk.",
@@ -16739,6 +17019,52 @@
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
+    "KubernetesAddonLastOperation": {
+      "description": "KubernetesAddonLastOperation is the outcome of the most recent configuration\nrequest on an add-on: its install with configuration values, a configuration\nupdate, or the rollout an upgrade starts. Omitted from the add-on until one\nhas been reported.",
+      "properties": {
+        "message": {
+          "description": "Explains state, for example why the configuration was rejected.",
+          "example": "configuration rolled out",
+          "type": "string",
+          "x-go-name": "Message"
+        },
+        "operation": {
+          "description": "CREATE for an add-on that was not installed yet, UPDATE otherwise.",
+          "enum": [
+            "CREATE",
+            "UPDATE"
+          ],
+          "example": "UPDATE",
+          "type": "string",
+          "x-go-name": "Operation"
+        },
+        "operation_id": {
+          "description": "Correlation ID of the request; matches the operation_id the write\nreturned.",
+          "example": "ddd394cd-0204-47b3-8bcd-feb78c599f07",
+          "type": "string",
+          "x-go-name": "OperationID"
+        },
+        "state": {
+          "description": "Progress of the request.",
+          "enum": [
+            "IN_PROGRESS",
+            "SUCCEEDED",
+            "FAILED"
+          ],
+          "example": "SUCCEEDED",
+          "type": "string",
+          "x-go-name": "State"
+        },
+        "updated_at": {
+          "description": "When state or message last changed, in RFC 3339 UTC.",
+          "example": "2026-12-11T02:06:01Z",
+          "type": "string",
+          "x-go-name": "UpdatedAt"
+        }
+      },
+      "type": "object",
+      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
     "KubernetesAddonSpec": {
       "description": "KubernetesAddonSpec identifies one add-on to install on a cluster.",
       "properties": {
@@ -16747,6 +17073,12 @@
           "example": "cert-manager",
           "type": "string",
           "x-go-name": "AddonType"
+        },
+        "configuration_values": {
+          "description": "Customer configuration for the add-on, as one YAML or JSON document with\nan object at the top level. Merged over Crusoe's defaults, with the\ncustomer value winning on keys both set. Omit it to install with Crusoe's\ndefaults. At most 64 KiB and 32 levels of nesting. Do not put secrets here: the value is stored as\nplain configuration and returned by the list of installed add-ons. Not\napplied when the add-on is already installed (already_exists).",
+          "example": "{\"extraArgs\":{\"max-node-provision-time\":\"20m\"}}",
+          "type": "string",
+          "x-go-name": "ConfigurationValues"
         },
         "version": {
           "description": "Version to install. If omitted, the catalog default for the cluster's\nKubernetes version is used.",
@@ -16864,7 +17196,7 @@
           "x-go-name": "Removable"
         },
         "versions": {
-          "description": "Installable versions for the requested Kubernetes version.",
+          "description": "Installable versions for the requested Kubernetes version, each with its\nsupport state. Versions whose end of support has passed are left out\nunless include_unsupported=true is passed; an add-on with no version left\nto list is omitted from the response.",
           "items": {
             "$ref": "#/definitions/KubernetesAvailableAddonVersion"
           },
@@ -16881,6 +17213,29 @@
     "KubernetesAvailableAddonVersion": {
       "description": "KubernetesAvailableAddonVersion is one installable version of an available add-on.",
       "properties": {
+        "end_of_support_date": {
+          "description": "Last day this version is supported, inclusive, as a UTC calendar date.\nOmitted when no end of support is announced.",
+          "example": "2026-11-24",
+          "type": "string",
+          "x-go-name": "EndOfSupportDate"
+        },
+        "is_default": {
+          "description": "Whether this is the version installed when a request names the add-on\nwithout a version. Exactly one version per add-on is the default, and it\nis never UNSUPPORTED.",
+          "example": true,
+          "type": "boolean",
+          "x-go-name": "IsDefault"
+        },
+        "support_state": {
+          "description": "Support state of this version for the requested Kubernetes version:\nSUPPORTED, DEPRECATED (end of support announced, date ahead) or\nUNSUPPORTED (end of support passed). UNSUPPORTED versions are listed only\nwhen include_unsupported=true is passed.",
+          "enum": [
+            "SUPPORTED",
+            "DEPRECATED",
+            "UNSUPPORTED"
+          ],
+          "example": "SUPPORTED",
+          "type": "string",
+          "x-go-name": "SupportState"
+        },
         "version": {
           "description": "Installable version string for the add-on.",
           "example": "v1.19.1",
@@ -16889,7 +17244,9 @@
         }
       },
       "required": [
-        "version"
+        "version",
+        "support_state",
+        "is_default"
       ],
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
@@ -17577,6 +17934,12 @@
           "example": "v1.19.1",
           "type": "string",
           "x-go-name": "Version"
+        },
+        "warning": {
+          "description": "Support warning for the version this call installed: \"unsupported after\n\u003cdate\u003e\" when the version's end of support is announced but ahead, and\n\"unsupported\" when it has passed. Omitted when the version is supported\nor when already_exists is true.",
+          "example": "unsupported after 2026-11-24",
+          "type": "string",
+          "x-go-name": "Warning"
         }
       },
       "type": "object",
@@ -17650,11 +18013,31 @@
           "type": "string",
           "x-go-name": "Category"
         },
+        "configuration_values": {
+          "additionalProperties": {},
+          "description": "Customer configuration the add-on currently runs with, as a JSON object.\nOmitted when the add-on runs on Crusoe's defaults.",
+          "example": {
+            "extraArgs": {
+              "max-node-provision-time": "20m"
+            }
+          },
+          "type": "object",
+          "x-go-name": "ConfigurationValues"
+        },
+        "end_of_support_date": {
+          "description": "Last day the installed version is supported, inclusive, as a UTC\ncalendar date. Omitted when no end of support is announced.",
+          "example": "2026-11-24",
+          "type": "string",
+          "x-go-name": "EndOfSupportDate"
+        },
         "installed_version": {
           "description": "Version actually applied on the cluster. Empty before the first install\ncompletes; differs from version while an upgrade is in flight.",
           "example": "v1.19.1",
           "type": "string",
           "x-go-name": "InstalledVersion"
+        },
+        "last_operation": {
+          "$ref": "#/definitions/KubernetesAddonLastOperation"
         },
         "ready": {
           "description": "Whether the add-on's Ready condition is currently true.",
@@ -17675,6 +18058,17 @@
           "example": "Running",
           "type": "string",
           "x-go-name": "Status"
+        },
+        "support_state": {
+          "description": "Support state of the installed version for the cluster's current\nKubernetes version: SUPPORTED, DEPRECATED (end of support announced,\ndate ahead) or UNSUPPORTED (end of support passed, or the version is not\noffered for the cluster's Kubernetes version). Omitted when the add-on\nis absent from the catalog.",
+          "enum": [
+            "SUPPORTED",
+            "DEPRECATED",
+            "UNSUPPORTED"
+          ],
+          "example": "DEPRECATED",
+          "type": "string",
+          "x-go-name": "SupportState"
         },
         "version": {
           "description": "Requested (target) version.",
@@ -20373,6 +20767,29 @@
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
+    "MountSpecV1Alpha5": {
+      "description": "The NFS mount options for one shared-volume disk, from its storage cluster's configuration.\nOmitted when the cluster has none; clients then use their default options.",
+      "properties": {
+        "options": {
+          "description": "Mount options, each \"key\" or \"key=value\", to pass to mount -o in order. Never includes options\nthe client sets itself, such as ro, rw and remoteports; the client still mounts the disk's\ndns_name or vips.",
+          "example": [
+            "vers=3",
+            "nconnect=16",
+            "hard"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-go-name": "Options"
+        }
+      },
+      "required": [
+        "options"
+      ],
+      "type": "object",
+      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
     "NATGateway": {
       "description": "A NAT gateway that routes outbound internet traffic from the subnet's VMs that have no public IP address.",
       "properties": {
@@ -22971,6 +23388,62 @@
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
     },
+    "UpdateAddonBody": {
+      "description": "UpdateAddonRequest is the request to replace an installed add-on's customer configuration.",
+      "properties": {
+        "configuration_values": {
+          "description": "Add-on configuration as YAML or JSON. Replaces the whole customer configuration; empty resets to Crusoe defaults. At most 64 KiB. Do not put secrets here.",
+          "example": "{\"extraArgs\":{\"max-node-provision-time\":\"20m\"}}",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UpdateAddonMetadata": {
+      "description": "UpdateAddonMetadata carries identifying information about a configuration update.",
+      "properties": {
+        "addon_type": {
+          "description": "Catalog identifier of the add-on being configured.",
+          "example": "cluster-autoscaler",
+          "type": "string"
+        },
+        "clears_configuration": {
+          "description": "True when the request resets the add-on to Crusoe's defaults.",
+          "type": "boolean"
+        },
+        "cluster_id": {
+          "description": "ID of the cluster whose add-on is being configured.",
+          "example": "ab4a6b00-aa5f-408e-a9fb-ac6de5eb45ab",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "UpdateAddonResponse": {
+      "description": "UpdateAddonResponse is the 202 response returned when a configuration update is accepted.",
+      "properties": {
+        "metadata": {
+          "$ref": "#/definitions/UpdateAddonMetadata",
+          "description": "Metadata identifying the cluster and add-on."
+        },
+        "operation_id": {
+          "description": "Correlation ID for this configuration update.",
+          "example": "20a1e053-d9fa-4c70-bef1-95cf6c7741f8",
+          "type": "string"
+        },
+        "state": {
+          "description": "Initial state of the update; always IN_PROGRESS on acceptance.",
+          "example": "IN_PROGRESS",
+          "type": "string"
+        },
+        "updated_at": {
+          "description": "Timestamp when the update was accepted.",
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "UpdateAutoClustersConfigRequest": {
       "description": "UpdateAutoClustersConfigRequest represents the request body for updating cluster config.",
       "properties": {
@@ -23593,6 +24066,67 @@
         "destinations",
         "destination_ports",
         "protocols"
+      ],
+      "type": "object",
+      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
+    "VPCFirewallRuleFlowLog": {
+      "description": "VPCFirewallRuleFlowLog is whether flow logs are on for a VPC firewall rule, and at what sample rate.",
+      "properties": {
+        "enabled": {
+          "description": "Whether flow logs are on for the rule.",
+          "example": true,
+          "type": "boolean",
+          "x-go-name": "Enabled"
+        },
+        "sample_rate": {
+          "description": "Fraction of the rule's new connections that are recorded, greater than 0 and at most 1. Rounded to the\nnearest multiple of 0.05 when applied. Omitted when flow logs are off.",
+          "example": 0.5,
+          "format": "double",
+          "type": "number",
+          "x-go-name": "SampleRate"
+        },
+        "set_by": {
+          "description": "What turned flow logs on for the rule: vpc_firewall_rule when they were turned on for the rule itself,\nvpc_network or project when Crusoe turned them on for the rule's whole VPC network or project. Omitted when\nflow logs are off.",
+          "enum": [
+            "vpc_firewall_rule",
+            "vpc_network",
+            "project"
+          ],
+          "example": "vpc_firewall_rule",
+          "type": "string",
+          "x-go-name": "SetBy"
+        },
+        "vpc_firewall_rule_id": {
+          "description": "ID of the VPC firewall rule.",
+          "example": "1ce839b7-3fab-46f9-8e54-7a6bb4ac1ffc",
+          "type": "string",
+          "x-go-name": "VPCFirewallRuleID"
+        }
+      },
+      "required": [
+        "vpc_firewall_rule_id",
+        "enabled"
+      ],
+      "type": "object",
+      "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
+    },
+    "VPCFirewallRuleFlowLogPutRequest": {
+      "description": "VPCFirewallRuleFlowLogPutRequest is the request type for PUT requests to a VPC firewall rule's flow log.",
+      "properties": {
+        "sample_rate": {
+          "description": "Fraction of the rule's new connections to record, greater than 0 and at most 1. Rounded to the nearest\nmultiple of 0.05 when applied.",
+          "example": 0.5,
+          "exclusiveMinimum": true,
+          "format": "double",
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number",
+          "x-go-name": "SampleRate"
+        }
+      },
+      "required": [
+        "sample_rate"
       ],
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
@@ -24745,6 +25279,12 @@
       "description": "The VPC network.",
       "schema": {
         "$ref": "#/definitions/VPCNetwork"
+      }
+    },
+    "getVpcFirewallRuleFlowLogResponse": {
+      "description": "Whether flow logs are on for the VPC firewall rule, and at what sample rate.",
+      "schema": {
+        "$ref": "#/definitions/VPCFirewallRuleFlowLog"
       }
     },
     "getVpcFirewallRuleResponse": {

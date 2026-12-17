@@ -12,6 +12,8 @@ package swagger
 type KubernetesAddonSpec struct {
 	// Catalog identifier of the add-on.
 	AddonType string `json:"addon_type"`
+	// Customer configuration for the add-on, as one YAML or JSON document with an object at the top level. Merged over Crusoe's defaults, with the customer value winning on keys both set. Omit it to install with Crusoe's defaults. At most 64 KiB and 32 levels of nesting. Do not put secrets here: the value is stored as plain configuration and returned by the list of installed add-ons. Not applied when the add-on is already installed (already_exists).
+	ConfigurationValues string `json:"configuration_values,omitempty"`
 	// Version to install. If omitted, the catalog default for the cluster's Kubernetes version is used.
 	Version string `json:"version,omitempty"`
 }

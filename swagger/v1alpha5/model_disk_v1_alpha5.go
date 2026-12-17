@@ -21,7 +21,8 @@ type DiskV1Alpha5 struct {
 	// ID of the disk.
 	Id string `json:"id"`
 	// Location where the disk is provisioned.
-	Location string `json:"location"`
+	Location  string             `json:"location"`
+	MountSpec *MountSpecV1Alpha5 `json:"mount_spec,omitempty"`
 	// Name of the disk.
 	Name string `json:"name"`
 	// Serial number assigned to the disk.
