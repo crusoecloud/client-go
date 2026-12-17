@@ -14,8 +14,6 @@ type KubernetesNodePoolsVersionInfo struct {
 	NodePoolVersionName string `json:"node_pool_version_name"`
 	// Features supported by this node pool version. Possible values today: \"node_taints\", \"ephemeral_storage_for_containerd\". New feature names may be added over time. API consumers should ignore unrecognized feature names.
 	SupportedFeatures []string `json:"supported_features"`
-	// Names of the products this node pool version can be used with, for example \"h100-80gb-sxm-ib.8x\". The single value \"all\" means the version is not restricted to particular products. Never null.
-	SupportedProducts []string `json:"supported_products"`
 	// Tags associated with the version.
 	Tags           []string        `json:"tags"`
 	VersionDetails *VersionDetails `json:"version_details"`

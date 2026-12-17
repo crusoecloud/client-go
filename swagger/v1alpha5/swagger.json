@@ -18927,17 +18927,6 @@
           "type": "array",
           "x-go-name": "SupportedFeatures"
         },
-        "supported_products": {
-          "description": "Names of the products this node pool version can be used with, for example\n\"h100-80gb-sxm-ib.8x\". The single value \"all\" means the version is not restricted\nto particular products. Never null.",
-          "example": [
-            "h100-80gb-sxm-ib.8x"
-          ],
-          "items": {
-            "type": "string"
-          },
-          "type": "array",
-          "x-go-name": "SupportedProducts"
-        },
         "tags": {
           "description": "Tags associated with the version.",
           "example": [
@@ -18957,8 +18946,7 @@
         "node_pool_version_name",
         "tags",
         "version_details",
-        "supported_features",
-        "supported_products"
+        "supported_features"
       ],
       "type": "object",
       "x-go-package": "gitlab.com/crusoeenergy/island/rest-gateway/internal/models"
